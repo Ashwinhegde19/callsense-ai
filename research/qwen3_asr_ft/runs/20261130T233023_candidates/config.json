@@ -1,0 +1,21 @@
+{
+  "run_id": "20261130T233023_candidates",
+  "gpu": "H100",
+  "conditions": [
+    "clean",
+    "telephony_g711u",
+    "telephony_gsm",
+    "noise_white_snr5_s0",
+    "noise_pink_snr0_s0",
+    "mp3_8k",
+    "opus_6k",
+    "loss_20pct_s0",
+    "clip_0.1"
+  ],
+  "language": "Hindi / hi-IN / mixed-code (Tara)",
+  "models": [
+    "Trelis/tara",
+    "Reson8/Rumble-2-Flash",
+    "nvidia/nemotron-3.5-asr-streaming-0.6b"
+  ]
+}

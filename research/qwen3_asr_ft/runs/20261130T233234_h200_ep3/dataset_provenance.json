@@ -1,0 +1,23 @@
+{
+  "dataset": "google/fleurs",
+  "config": "hi_in",
+  "split": "train",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "source_url": "https://huggingface.co/datasets/google/fleurs",
+  "train_tsv_sha256": "fa15b11ca73fd4e8ccb6403f58cde3ac5bbdf27d9654799b3c85c26375489c78",
+  "train_tar_sha256": "bb6f52bfb27ca91c54539480111163eb9245305008cfe0526c6f4af3bfdd04e9",
+  "n_utterances": 2120,
+  "text_field": "raw_transcription (column 3)",
+  "prefix": "language Hindi<asr_text>",
+  "degraded_variant": "75% degraded (telephony / noise 0-20 dB / MP3-Opus / packet loss 5-30%), 25% clean; seeds 10000+idx",
+  "overlap_with_eval": "none: eval uses synthetic TTS batch 1 and MUCS SLR104 test clips",
+  "prep_seconds": 117.4,
+  "degradation_counts": {
+    "compression": 369,
+    "telephony": 375,
+    "packet_loss": 432,
+    "clean": 527,
+    "noise": 417
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "model": "qwen3-asr-0.6b",
+  "variant": "degraded",
+  "returncode": 1,
+  "train_seconds": 18.8,
+  "gpu": "H100",
+  "gpu_name": "NVIDIA H100 80GB HBM3",
+  "train_args": {
+    "batch_size": 16,
+    "grad_acc": 2,
+    "lr": 2e-05,
+    "epochs": 1,
+    "log_steps": 5,
+    "save_steps": 20,
+    "save_total_limit": 3,
+    "num_workers": 6
+  },
+  "train_file": "/ft/data/fleurs_hi_in/train_degraded.jsonl",
+  "checkpoints": [],
+  "log_history": [],
+  "train_log_tail": "The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n\nGenerating train split: 0 examples [00:00, ? examples/s]\nGenerating train split: 2120 examples [00:00, 155420.62 examples/s]\n\nMap:   0%|          | 0/2120 [00:00<?, ? examples/s]\nMap:  41%|████▏     | 878/2120 [00:00<00:00, 8728.50 examples/s]\nMap: 100%|██████████| 2120/2120 [00:00<00:00, 8408.71 examples/s]\nMap: 100%|██████████| 2120/2120 [00:00<00:00, 8364.50 examples/s]\n/root/qwen3_asr_sft.py:304: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `CastFloatInputsTrainer.__init__`. Use `processing_class` instead.\n  trainer = CastFloatInputsTrainer(\nTraceback (most recent call last):\n  File \"/root/qwen3_asr_sft.py\", line 327, in <module>\n    main()\n  File \"/root/qwen3_asr_sft.py\", line 304, in main\n    trainer = CastFloatInputsTrainer(\n              ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/transformers/utils/deprecation.py\", line 172, in wrapped_func\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/site-packages/transformers/trainer.py\", line 440, in __init__\n    raise ValueError(\nValueError: You have set `args.eval_strategy` to IntervalStrategy.STEPS but you didn't pass an `eval_dataset` to `Trainer`. Either set `args.eval_strategy` to `no` or pass an `eval_dataset`. \n",
+  "gpu_util_csv": "timestamp, utilization.gpu [%], memory.used [MiB], power.draw [W]\n2026/11/30 18:01:38.752, 0 %, 6 MiB, 71.49 W\n2026/11/30 18:01:43.790, 0 %, 6 MiB, 71.52 W\n2026/11/30 18:01:48.796, 0 %, 6 MiB, 71.46 W\n2026/11/30 18:01:53.799, 0 %, 6 MiB, 71.44 W\n"
+}
