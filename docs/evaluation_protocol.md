@@ -4,7 +4,7 @@ This document defines the format of the two manifests used to evaluate the resea
 
 **Status on 2026-11-30**
 
-- The development manifest is being filled locally with trial clips. A person has checked one synthetic sentence and rejected it. No row is `verified`, so none is scored officially.
+- The development manifest is being filled locally. One listener has verified eight real speech clips and rejected one synthetic sentence. Eight more real clips are machine-checked; see [dev_dataset_real_speech.md](dev_dataset_real_speech.md). No row is `double_checked`, so none is scored officially.
 - The final test manifest contains only the header row.
 - No recordings of real people have been collected for this project.
 - The final test is **not locked**. See [Locking the final test](#locking-the-final-test).
@@ -55,6 +55,15 @@ clip_id,source_dataset,source_reference,audio_path,audio_sha256,license,permissi
 | `clip_id` | Yes | Lowercase letters, digits, and hyphens | Identifier assigned by this project. Unique across both manifests and never reused. |
 | `source_dataset` | Yes | Lowercase slug | Where the clip comes from. Current slugs: `mucs-slr104`, `coshe-eval`, `vaani-benchmark-v1`, `project-recording`, `synthetic-indus-pocket-tts`. A new slug is added here before it is used. |
 | `source_reference` | Yes | Free text | The identifier of the clip inside its source, such as the original file or utterance name, so the clip can be traced back. For `project-recording`, the recording session identifier. |
+
+#### Adjusted segment boundaries
+
+MUCS segment timestamps are often misaligned: a clip cut at the source times can start or end inside a neighbouring sentence.
+
+- Where this project moves the cut points, `source_reference` gives the new times, the words "boundaries adjusted by this project", and the source segment times.
+- The transcript is still the source's text. Moving a boundary never changes it.
+- Where a listener finds a word of the source transcript wrong, the transcript is corrected to what was said and `source_reference` adds "transcript corrected at verification". A model's output is never used to correct a transcript without a listener confirming it.
+- A clip cut at source times that a listener finds misaligned is marked `rejected`. The re-cut clip gets a new `clip_id`.
 
 #### Synthetic clips
 
@@ -112,19 +121,27 @@ Identifiers are the source's own speaker IDs where they exist. For project recor
 | `verification_status` | Yes | `unverified`, `machine_checked`, `verified`, `double_checked`, or `rejected` | How far checking has gone for both the transcript and the amounts. |
 
 - `unverified`: nothing has checked the row against the audio. A transcript taken from the source dataset starts here, even if the source describes it as verified.
-- `machine_checked`: speech recognition models agree that the audio contains the intended amounts. No person has listened. Synthetic clips only; see below.
+- `machine_checked`: speech recognition output agrees with the row. No person has listened. What counts as agreement is set out below, separately for synthetic and real speech.
 - `verified`: one person has listened to the whole clip and confirmed the transcript and amounts.
 - `double_checked`: a second person has independently confirmed them.
 - `rejected`: a person has listened and found that the audio does not say what the transcript or amounts claim. The row is kept only to record the decision and is never scored. Every clip made from the same recording is rejected with it. Results reported before the rejection are kept, and scores without the clip are reported separately beside them.
 
 **Machine check.** This status exists because, for a synthetic clip, the intended amounts are known from the sentence it was generated from. The only open question is whether the synthetic voice said them, and models can give evidence on that.
 
-- It applies only to rows with a synthetic `source_dataset`. For real speech the reference itself comes from listening, so a model's output cannot confirm it.
+- The rule in this list is for rows with a synthetic `source_dataset`. Real speech has its own rule below.
 - A clip passes when at least two models from different developers each recover every intended amount, using the lenient reading described under [Scoring](#scoring). Two versions or sizes of the same model count as one.
 - A clip that does not pass stays `unverified` and is listed for a person to listen to. A failure can mean the voice mis-spoke, a model misheard, or the scorer could not read the transcript.
 - The models used and the result for every clip are saved with the batch's outputs.
 - A machine check confirms the amounts, not every word of the transcript.
 - Results on `machine_checked` rows are preliminary and are labelled as machine-checked wherever they are reported. Models that took part in the check are favoured by it, because clips they misheard are the ones left out.
+
+**Machine check for real speech.** Decided by the project owner on 2026-11-30.
+
+- A real speech clip whose transcript comes from its source dataset can be `machine_checked` when one model, given only the audio, writes the same words as that transcript, ignoring spelling, script, and punctuation.
+- The source transcript and the model's output are independent, so agreement is evidence that the transcript fits the clip.
+- One model is enough here, unlike synthetic clips. Agreement is judged by reading, because a word written in the other script still counts as a WER error.
+- A transcript corrected from a model's output cannot be machine-checked this way. It needs a listener.
+- The status is not human verification, and results on these rows are labelled machine-checked and favour the model that took part.
 
 A change of speaker inside the transcript is marked with `[S1]`, `[S2]`, and so on, numbered in the order given in `speaker_ids`.
 
@@ -175,6 +192,40 @@ Some of these words are also ordinary English or Hindi words: "do", "so", "teen"
 - The lenient reading is deliberately cautious. A person reading the transcript may still recover amounts that it misses.
 - Latin letters do not separate some Hindi sounds. "saat" is read as 7 and "saath" as 60, so a model that writes "saath so" for seven hundred is scored as a miss.
 
+**Clips without amounts.** A clip whose `amount_mention_count` is `0` takes no part in the exact amount match rate. Its amount accuracy is reported as "not applicable", never as 0% or 100%. Such clips are kept for the general measures below.
+
+**Word and character error rate.** Word error rate (WER) and character error rate (CER) are reported for every scored clip, with or without amounts, as general measures of transcription quality. They are reported beside the amount scores and never combined with them. They are implemented in `scripts/text_scoring.py`.
+
+- **Counts.** Each score gives the substitutions, deletions, and insertions, and the rate: errors divided by the length of the reference. A rate can exceed 100% when a transcript has many extra words. A clip with an empty reference has no rate.
+- **Words and characters.** Words are split at whitespace. Characters are Unicode code points, with one space between words, so a Hindi consonant and its vowel sign are two characters.
+- **Corpus level.** The counts of all clips are added before dividing, so a long clip weighs more than a short one. It is not the mean of the per-clip rates.
+- **Ties.** Where several alignments have the same number of errors, the one with the most matching words is used.
+
+Every clip is scored twice.
+
+| Score | Text used |
+| --- | --- |
+| Raw | Exactly as written. Case, punctuation, and digit style all count. |
+| Normalized | After the changes listed below. |
+
+Normalization changes only what is not a recognition error:
+
+- Latin letters are lowercased, and punctuation is removed. A hyphen becomes a space and an apostrophe is dropped.
+- Devanagari digits become ASCII digits, and grouping commas inside a number are dropped: "२,५५०" and "2,550" both read as "2550".
+- The nukta is dropped and chandrabindu becomes anusvara, so हज़ार and हजार read the same.
+- Zero-width characters are dropped, and runs of whitespace become one space.
+
+Normalization keeps every other Hindi character, every digit, a decimal point between digits ("2.5" stays different from "25"), the percent sign, and currency symbols.
+
+Two differences are not normalized and count as errors in both scores:
+
+- The same English word in two scripts, such as "tab" and "टैब".
+- The same number as digits and as words, such as "15" and "पंद्रह".
+
+**Reporting by verification status.** Results are reported separately for each `verification_status` and are never merged into one figure. Human-verified clips (`verified`, `double_checked`) and `machine_checked` clips each get their own corpus score. Rows that are `unverified` or `rejected` are not scored.
+
+**Cross-check.** The unit tests compare this scorer with the `jiwer` library on over 400 English, Hindi, and mixed cases. The number of errors and the rates match exactly, per clip and per corpus. The split between substitutions and deletion-insertion pairs can differ where alignments tie.
+
 A result is official only for rows that are `cleared` and `double_checked`. Until then both scores are preliminary, including results on `machine_checked` rows.
 
 ## Locking the final test
@@ -208,6 +259,7 @@ If a locked manifest has to change, for example because a clip turns out not to 
 
 - Script convention for the transcript: Devanagari for Hindi with Latin for English, or fully romanized.
 - The number-reading rules in `scripts/amount_scoring.py` are a first version and are not frozen. Not handled yet: digit shorthand such as "36-50" for 3,650, and approximate amounts.
+- How to treat the same English word written in Latin and in Devanagari letters (`tab` and `टैब`). WER and CER count it as an error today, which penalises a model for its choice of script. A script-neutral comparison would need a transliteration step that does not exist yet.
 - Which reserved sources will make up the final test. The licensing and rights questions for CoSHE-Eval in [data_inventory.md](data_inventory.md) must be resolved before any of its clips can be `cleared`.
 - How development clips containing spoken monetary amounts will be obtained, since no reviewed dataset documents them.
 - Whether per-mention details, such as which speaker said each amount, need a second file. The current format records values and order only.

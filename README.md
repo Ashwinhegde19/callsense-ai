@@ -22,6 +22,13 @@ The inspector reports the sample rate, number of channels, frame count, sample w
 
 Only 16-bit PCM is supported. Files with another sample width are rejected with an error.
 
+## Score transcripts
+
+Two scorers compare a model's transcript with a reference. Both use the standard library only, and their rules are defined in [docs/evaluation_protocol.md](docs/evaluation_protocol.md).
+
+- `scripts/amount_scoring.py` reads the numbers in a transcript and reports the exact amount match rate, strict and lenient.
+- `scripts/text_scoring.py` reports word error rate and character error rate, raw and normalized, with substitutions, deletions, and insertions, per clip and per corpus.
+
 ## Run tests
 
 ```bash
@@ -30,10 +37,16 @@ python -m unittest discover -s tests -v
 
 Tests generate audio in temporary directories. No example recordings or external datasets are needed.
 
+Two tests cross-check the WER and CER scorer against the `jiwer` library. They are skipped when `jiwer` is not installed. To run them:
+
+```bash
+pip install jiwer
+```
+
 ## Data handling
 
 Keep local recordings, dataset manifests, model weights, credentials, and generated artifacts outside version control. Only publish audio or annotations when licensing and consent allow it.
 
 ## Status
 
-Initial audio inspection utilities are available. ASR model evaluation and streaming functionality are not implemented yet.
+Audio inspection and transcript scoring are available. First results on synthetic clips are in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); they are preliminary. No benchmark on real speech has been run, and streaming is not implemented yet.
