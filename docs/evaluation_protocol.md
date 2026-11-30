@@ -2,9 +2,9 @@
 
 This document defines the format of the two manifests used to evaluate the research problem in [problem.md](problem.md). A manifest is a CSV file with one row per audio clip. It records where the clip came from, whether the project may use it, and the human-verified reference used for scoring.
 
-**Status on 2026-11-23**
+**Status on 2026-11-30**
 
-- The development manifest is being filled locally with trial clips. None of its rows has been checked by a person yet, so none is scored officially.
+- The development manifest is being filled locally with trial clips. A person has checked one synthetic sentence and rejected it. No row is `verified`, so none is scored officially.
 - The final test manifest contains only the header row.
 - No recordings of real people have been collected for this project.
 - The final test is **not locked**. See [Locking the final test](#locking-the-final-test).
@@ -64,6 +64,7 @@ clip_id,source_dataset,source_reference,audio_path,audio_sha256,license,permissi
 - Results on synthetic clips are reported separately from results on real speech and are not combined with them.
 - `source_reference` gives the case ID, the audio condition, and the random seed, so a clip can be regenerated.
 - `transcript` holds the words the speech model was asked to say, after its own number expansion. The model can mis-speak, so the row starts as `unverified`. It can become `machine_checked` under the rule in the transcript section, and `verified` only when a person has listened.
+- A clip a person finds mis-spoken is marked `rejected`. Its audio is kept as it is and is not regenerated in place. A corrected take is a new clip with a new `clip_id`.
 - `spoken_amounts_inr` holds the amounts the sentence was written to contain.
 - `speaker_ids` holds the synthetic voice name with a `tts-` prefix.
 - The audio condition is `clean`, or `phone_noise` for the same clip limited to the telephone band with noise added.
@@ -108,12 +109,13 @@ Identifiers are the source's own speaker IDs where they exist. For project recor
 | Column | Required | Format | Meaning |
 | --- | --- | --- | --- |
 | `transcript` | Yes for scored rows | Single line of text | What was said, word for word. No translation, no correction of the speakers, and no line breaks. |
-| `verification_status` | Yes | `unverified`, `machine_checked`, `verified`, or `double_checked` | How far checking has gone for both the transcript and the amounts. |
+| `verification_status` | Yes | `unverified`, `machine_checked`, `verified`, `double_checked`, or `rejected` | How far checking has gone for both the transcript and the amounts. |
 
 - `unverified`: nothing has checked the row against the audio. A transcript taken from the source dataset starts here, even if the source describes it as verified.
 - `machine_checked`: speech recognition models agree that the audio contains the intended amounts. No person has listened. Synthetic clips only; see below.
 - `verified`: one person has listened to the whole clip and confirmed the transcript and amounts.
 - `double_checked`: a second person has independently confirmed them.
+- `rejected`: a person has listened and found that the audio does not say what the transcript or amounts claim. The row is kept only to record the decision and is never scored. Every clip made from the same recording is rejected with it. Results reported before the rejection are kept, and scores without the clip are reported separately beside them.
 
 **Machine check.** This status exists because, for a synthetic clip, the intended amounts are known from the sentence it was generated from. The only open question is whether the synthetic voice said them, and models can give evidence on that.
 

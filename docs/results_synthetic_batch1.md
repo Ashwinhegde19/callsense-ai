@@ -1,12 +1,12 @@
 # First results: synthetic batch 1 (preliminary)
 
-**Status: preliminary, synthetic speech only, not human-verified.**
+**Status: preliminary, synthetic speech only. One sentence (C03) has been checked by a person and found invalid. No other clip is human-verified.**
 
 This document records the first measurements made for the research problem in [problem.md](problem.md). They were produced on 2026-11-23 and 2026-11-24.
 
 The scores were recalculated on 2026-11-24 from the saved transcripts, after the scorer learned to read Hindi written in Latin letters. No model was run again. Only the Nemotron row changed.
 
-**Read this first.** These results are preliminary. Every clip is synthetic speech from one text-to-speech voice. No person has listened to any clip. The results say how some models handle clear, generated speech containing rupee amounts. They do not test the project's hypothesis, which is about natural two-speaker conversations.
+**Read this first.** These results are preliminary. Every clip is synthetic speech from one text-to-speech voice. A person has listened to one sentence only, C03, and found it mis-spoken; see [Human check of clip C03](#human-check-of-clip-c03). The results say how some models handle clear, generated speech containing rupee amounts. They do not test the project's hypothesis, which is about natural two-speaker conversations.
 
 ## What was tested
 
@@ -30,7 +30,7 @@ The scores were recalculated on 2026-11-24 from the saved transcripts, after the
 
 ## Results
 
-Every number in this section is preliminary: synthetic speech, scored against the amounts each sentence was written to contain, with no clip checked by a person.
+Every number in this section is preliminary: synthetic speech, scored against the amounts each sentence was written to contain. These are the results as first reported, with clip C03 included. C03 has since been found invalid, and the scores without it are under [Adjusted scores, excluding clip C03](#adjusted-scores-excluding-clip-c03).
 
 Exact amount match, out of 52 intended amounts per condition.
 
@@ -57,19 +57,47 @@ Clean audio by category, shown as strict / lenient matches out of the category t
 
 ## What the misses were
 
-- **Clip C03 ("साढ़े तीन हज़ार", 3,500).** Every model wrote a form of "टाडे तीन हज़ार" and so read 3,000. Four models agreeing on the same wrong sound suggests the synthetic voice mis-spoke the sentence. This clip should be listened to by a person. It is a miss for every model in the tables above; without it each total is out of 51.
+- **Clip C03 ("साढ़े तीन हज़ार", 3,500).** Every model wrote a form of "टाडे तीन हज़ार" and so read 3,000. Four models agreeing on the same wrong sound suggested the synthetic voice mis-spoke the sentence. A person has now confirmed this; see the next section. It is a miss for every model in the tables above.
 - **Clip D04 ("ninety nine").** Both Whisper models wrote "Menti 9". Sarvam and Nemotron wrote it correctly, so the recording appears sound and this is a recognition error.
 - **Clip D02 ("thirty six fifty").** Sarvam's as-spoken mode wrote "टर्डी सिक्स फिफ्टी" on clean audio. Its digits mode wrote 3,650.
 - **Whisper large-v3 spelling.** Six of its strict misses on clean audio are number words spelled non-standardly, such as "सो" for "सौ" and "साथ" for "सात". The lenient score accepts them.
 - **Whisper small.** Most number words are misspelled, run together, or partly dropped. The lenient score recovers 9 of its 36 strict misses on clean audio. Many of the rest have a word missing, for example "एक हजार सो पतास" for 1,450.
 - **Nemotron 3 Nano Omni.** It wrote Hindi in Latin letters for all 42 clips, for example "bara hazar panch so rupe" for 12,500. Before the scorer read Latin-script Hindi its score was 9 of 52; it is now 22 strict and 23 lenient. Most of its remaining misses are number words with a changed or missing sound, such as "patas" for pachas (50) and "ni nanve" for ninyanve (99), which neither reading repairs. In clip A03 it wrote "saade saath so" where 750 was intended; the scorer reads "saath" as 60, so this counts as a miss although a person would probably accept it.
 
+## Human check of clip C03
+
+On 2026-11-30 the project owner listened to all three C03 files: the speech model's original 24 kHz output, the `clean` clip, and the `phone_noise` clip.
+
+- **Heard:** "tol taarde teen hazaar" in all three.
+- **Intended:** "total saadhe teen hazaar" (3,500). The word that makes the amount 3,500 is not spoken.
+- **Decision:** C03 is invalid for evaluation against its intended transcript. Both manifest rows are marked `rejected`.
+
+The three files are one recording. The speech model was run once for this sentence (seed 20261138). The `clean` clip is that output resampled to 16 kHz, and the `phone_noise` clip is the `clean` clip with the telephone band and noise applied. Their waveforms confirm it: the original, resampled again, matches the `clean` clip with a correlation of 0.99999.
+
+One further run supports the listener. Sarvam Saaras v4, given the original 24 kHz file, wrote "टोल टार्डे तीन हज़ार" and 3,000.
+
+The audio was not regenerated or edited, and the first results above are kept as reported.
+
+## Adjusted scores, excluding clip C03
+
+These are still preliminary. They are the same saved scores with C03 left out, so each total is out of 51 amounts. No model was run again.
+
+| Model | Clean, strict | Clean, lenient | Phone and noise, strict | Phone and noise, lenient |
+| --- | --- | --- | --- | --- |
+| Sarvam Saaras v4, digits mode | 51 (100%) | 51 (100%) | 50 (98%) | 50 (98%) |
+| Sarvam Saaras v4, as-spoken mode | 50 (98%) | 50 (98%) | 50 (98%) | 50 (98%) |
+| Whisper large-v3 | 44 (86%) | 50 (98%) | 40 (78%) | 49 (96%) |
+| Whisper small | 16 (31%) | 25 (49%) | 17 (33%) | 23 (45%) |
+| Nemotron 3 Nano Omni | 22 (43%) | 23 (45%) | Not run | Not run |
+
+No model's matched count changed, because C03 was a miss for all of them. Only the totals fell from 52 to 51. In the category table, "Hindi compound forms" becomes 5 amounts: Saaras v4 5 / 5 in both modes, Whisper large-v3 4 / 5, Whisper small 1 / 2.
+
 ## Machine check
 
 Following the rule in [evaluation_protocol.md](evaluation_protocol.md), a clean clip was marked `machine_checked` when both Whisper large-v3 and Sarvam Saaras v4 (digits mode) recovered every intended amount under the lenient reading.
 
 - 40 of the 42 clean clips passed.
-- C03 failed for both models and D04 failed for Whisper large-v3. Both stay `unverified`.
+- C03 failed for both models and D04 failed for Whisper large-v3. D04 stays `unverified`. C03 was later marked `rejected` after the human check.
 - The `phone_noise` clips were not marked.
 
 `machine_checked` is not human verification. No row is `verified` or `double_checked`, so under the protocol none of these results is official.
@@ -89,6 +117,7 @@ Following the rule in [evaluation_protocol.md](evaluation_protocol.md), a clean 
 - The speech model's authors used Whisper large-v3 to check its output, so this audio is likely to suit that model.
 - There is one take per sentence and 52 amounts in total. Categories hold five to ten amounts, so one clip changes a category by 10 to 20 points.
 - The machine check favours the two models that performed it, because clips they misheard are the ones left unmarked.
+- Only one sentence has been checked by a person. Other clips may be mis-spoken in ways the models did not reveal.
 - The noise treatment was mild and was not calibrated to a measured signal-to-noise ratio.
 
 ## Known gaps in the scorer
