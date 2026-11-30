@@ -1,0 +1,4 @@
+# Generated run artifacts (predictions, scores, logs) and the data-derived source list stay local,
+# like outputs/ and manifests/*.csv. Recreate sources.json with build_sources.py.
+runs/
+sources.json
