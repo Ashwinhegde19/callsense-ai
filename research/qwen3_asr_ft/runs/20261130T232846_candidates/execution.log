@@ -1,0 +1,20 @@
+2026-11-30T17:59:56.278418+00:00 tara-mixedcode: 0 records; error: aceback (most recent call last):
+  File "/root/bench_candidates.py", line 65, in _wrap
+    return {"tag": tag, "records": body(), "error": None}
+                                   ^^^^^^
+  File "/root/bench_candidates.py", line 87, in body
+    return _loop("tara-mixedcode", sources, fn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/bench_candidates.py", line 44, in _loop
+    fn(degrade.read_wav(first), first)
+  File "/root/bench_candidates.py", line 85, in fn
+    out = model.generate(input_features=feats, forced_decoder_ids=[(1, hi), (2, mc), (3, trn), (4, nts)], max_new_tokens=444)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/transformers/models/whisper/generation_whisper.py", line 665, in generate
+    self._set_max_new_tokens_and_length(
+  File "/usr/local/lib/python3.11/site-packages/transformers/models/whisper/generation_whisper.py", line 1721, in _set_max_new_tokens_and_length
+    raise ValueError(
+ValueError: The length of `decoder_input_ids`, including special start tokens, prompt tokens, and previous tokens, is 5,  and `max_new_tokens` is 444. Thus, the combined length of `decoder_input_ids` and `max_new_tokens` is: 449. This exceeds the `max_target_positions` of the Whisper model: 448. You should either reduce the length of your prompt, or reduce the value of `max_new_tokens`, so that their combined length is less than 448.
+
+2026-11-30T18:04:07.580380+00:00 rumble-2-flash: 522 records; error: none
+2026-11-30T18:04:09.703155+00:00 nemotron-3.5-asr-0.6b: 522 records; error: none

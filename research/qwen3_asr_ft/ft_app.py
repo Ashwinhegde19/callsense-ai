@@ -301,3 +301,43 @@ def main(max_utts: int = 0, models: str = "qwen3-asr-0.6b,qwen3-asr-1.7b"):
             say(f"BASE EVAL FAILED: {str(e)[:2000]}")
     say(f"done in {time.time() - t:.0f}s; training GPU time {gpu_seconds / 3600:.3f} h (~${gpu_seconds / 3600 * GPU_RATE:.2f} excl. eval/cold start)")
     log.close()
+
+
+@app.function(volumes={"/ft": ft_vol, "/vol": eval_vol, "/hf": hf_vol}, gpu="H100", cpu=8, memory=65536, timeout=420)
+def eval_checkpoint(ckpt: str, base_key: str, tag: str, run_id: str, sources: list[dict]) -> dict:
+    """Copy non-weight processor/tokenizer files from the base model into a checkpoint that lacks them, then evaluate."""
+    import shutil
+    from huggingface_hub import snapshot_download
+    ft_vol.reload()
+    base = Path(snapshot_download(MODELS[base_key], allow_patterns=["*.json", "*.txt", "*.model", "*.jinja", "*.tiktoken"]))
+    copied = []
+    for f in base.iterdir():
+        dst = Path(ckpt) / f.name
+        if f.is_file() and not dst.exists() and not f.name.endswith(".safetensors.index.json"):
+            shutil.copy(f, dst)
+            copied.append(f.name)
+    ft_vol.commit()
+    res = _evaluate(ckpt, tag, run_id, sources)
+    res["copied_from_base"] = copied
+    return res
+
+
+@app.local_entrypoint()
+def evalonly(ckpts: str):
+    """ckpts: comma list of run_id/model_variant/checkpoint-N"""
+    sources = json.loads((AR / "sources.json").read_text(encoding="utf-8"))["sources"]
+    calls = []
+    for c in ckpts.split(","):
+        run_id, mv, ck = c.split("/")
+        model_key, variant = mv.rsplit("_", 1)
+        calls.append((f"/ft/runs/{c}", model_key, f"{model_key}-ft-{variant}-{run_id.split('_', 1)[1]}", run_id, sources))
+    for res in eval_checkpoint.starmap(calls, return_exceptions=True, order_outputs=False):
+        if isinstance(res, Exception):
+            print("EVAL FAILED", str(res)[-1500:], flush=True)
+            continue
+        out = HERE / "runs" / res["records"][0]["run_id"] / "predictions"
+        out.mkdir(parents=True, exist_ok=True)
+        with (out / f"{res['tag']}.jsonl").open("w", encoding="utf-8") as f:
+            for r in res["records"]:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(f"evaluated {res['tag']}: {len(res['records'])} records; copied {res['copied_from_base']}", flush=True)

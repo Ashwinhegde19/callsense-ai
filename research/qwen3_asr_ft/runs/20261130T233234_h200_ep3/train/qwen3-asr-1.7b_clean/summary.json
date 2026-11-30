@@ -1,0 +1,24 @@
+{
+  "model": "qwen3-asr-1.7b",
+  "variant": "clean",
+  "returncode": -1,
+  "stopped_at_deadline": true,
+  "train_seconds": 60.2,
+  "gpu": "H200",
+  "gpu_name": "NVIDIA H200",
+  "train_args": {
+    "batch_size": 16,
+    "grad_acc": 2,
+    "lr": 2e-05,
+    "epochs": 3.0,
+    "log_steps": 5,
+    "save_steps": 20,
+    "save_total_limit": 3,
+    "num_workers": 6
+  },
+  "train_file": "/ft/data/fleurs_hi_in/train_clean.jsonl",
+  "checkpoints": [],
+  "log_history": [],
+  "train_log_tail": "\nLoading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]\nLoading checkpoint shards:  50%|\u2588\u2588\u2588\u2588\u2588     | 1/2 [00:01<00:01,  1.79s/it]\nLoading checkpoint shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:02<00:00,  1.11it/s]\nLoading checkpoint shards: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2/2 [00:02<00:00,  1.03s/it]\nThe following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.\n\nMap:   0%|          | 0/2120 [00:00<?, ? examples/s]\nMap:  40%|\u2588\u2588\u2588\u2589      | 847/2120 [00:00<00:00, 8410.35 examples/s]\nMap:  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589  | 1692/2120 [00:00<00:00, 8429.30 examples/s]\nMap: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 2120/2120 [00:00<00:00, 7442.17 examples/s]\n\nMap:   0%|          | 0/32 [00:00<?, ? examples/s]\nMap: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 32/32 [00:00<00:00, 1517.84 examples/s]\n/root/qwen3_asr_sft.py:304: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `CastFloatInputsTrainer.__init__`. Use `processing_class` instead.\n  trainer = CastFloatInputsTrainer(\nDetected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.\nThe tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 151645, 'pad_token_id': 151643}.\n\n  0%|          | 0/201 [00:00<?, ?it/s]/usr/local/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.\n  warn_once(FP_FUSION_DEFAULT_WARNING)\n\n  0%|          | 1/201 [00:12<40:42, 12.21s/it]\n  1%|          | 2/201 [00:16<25:11,  7.60s/it]\n  1%|\u258f         | 3/201 [00:20<20:00,  6.06s/it]\n  2%|\u258f         | 4/201 [00:24<17:13,  5.25s/it]\n  2%|\u258f         | 5/201 [00:28<15:19,  4.69s/it]\n                                               \n\n  2%|\u258f         | 5/201 [00:28<15:19,  4.69s/it]\n  3%|\u258e         | 6/201 [00:31<13:22,  4.12s/it]\n  3%|\u258e         | 7/201 [00:34<11:57,  3.70s/it]\n  4%|\u258d         | 8/201 [00:37<11:08,  3.47s/it]\n  4%|\u258d         | 9/201 [00:40<10:23,  3.25s/it]",
+  "gpu_util_csv": "timestamp, utilization.gpu [%], memory.used [MiB], power.draw [W]\n2026/11/30 18:14:35.246, 0 %, 2045 MiB, 114.12 W\n2026/11/30 18:14:40.251, 0 %, 2045 MiB, 113.92 W\n2026/11/30 18:14:45.253, 0 %, 2045 MiB, 113.95 W\n2026/11/30 18:14:50.256, 0 %, 2045 MiB, 113.95 W\n2026/11/30 18:14:55.264, 0 %, 6477 MiB, 114.01 W\n2026/11/30 18:15:00.268, 3 %, 10067 MiB, 117.17 W\n2026/11/30 18:15:05.275, 8 %, 50707 MiB, 227.15 W\n2026/11/30 18:15:10.278, 12 %, 58197 MiB, 240.70 W\n2026/11/30 18:15:15.284, 25 %, 70229 MiB, 165.55 W\n2026/11/30 18:15:20.291, 42 %, 103013 MiB, 241.97 W\n2026/11/30 18:15:25.297, 66 %, 103019 MiB, 266.24 W\n2026/11/30 18:15:30.299, 14 %, 123639 MiB, 301.84 W\n2026/11/30 18:15:35.305, 48 %, 123645 MiB, 218.27 W\n"
+}

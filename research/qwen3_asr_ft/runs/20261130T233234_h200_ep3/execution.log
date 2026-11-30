@@ -1,0 +1,8 @@
+2026-11-30T18:02:34.049452+00:00 run 20261130T233234_h200_ep3: models ['qwen3-asr-0.6b', 'qwen3-asr-1.7b'], gpu H200
+2026-11-30T18:02:34.049520+00:00 pretrained evals spawned; preparing FLEURS hi_in
+2026-11-30T18:03:49.576963+00:00 prep done: 2120 utterances, {'compression': 369, 'telephony': 375, 'packet_loss': 432, 'clean': 527, 'noise': 417}
+2026-11-30T18:14:35.315706+00:00 TRAIN FAILED: Can't load feature extractor for '/ft/runs/20261130T233234_h200_ep3/qwen3-asr-0.6b_clean/checkpoint-201'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/ft/runs/20261130T233234_h200_ep3/qwen3-asr-0.6b_clean/checkpoint-201' is the correct path to a directory containing a preprocessor_config.json file
+2026-11-30T18:14:38.938830+00:00 TRAIN FAILED: Can't load feature extractor for '/ft/runs/20261130T233234_h200_ep3/qwen3-asr-0.6b_degraded/checkpoint-201'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same name. Otherwise, make sure '/ft/runs/20261130T233234_h200_ep3/qwen3-asr-0.6b_degraded/checkpoint-201' is the correct path to a directory containing a preprocessor_config.json file
+2026-11-30T18:15:38.689118+00:00 trained qwen3-asr-1.7b_clean: rc -1, 60.2s, steps None/None, loss first [] last []
+2026-11-30T18:15:42.424149+00:00 trained qwen3-asr-1.7b_degraded: rc -1, 60.1s, steps None/None, loss first [] last []
+2026-11-30T18:15:42.425770+00:00 done in 713s; training GPU time 0.033 h (~$0.15 excl. eval/cold start)
