@@ -52,4 +52,4 @@ Keep local recordings, dataset manifests, model weights, credentials, and genera
 
 ## Status
 
-Audio inspection and transcript scoring are available. First results on synthetic clips are in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); a first benchmark on 16 real clips is in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md). Both are preliminary. Streaming is not implemented yet.
+Audio inspection and transcript scoring are available. First results on synthetic clips are in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); a first benchmark on 16 real clips is in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md). Both are preliminary. A second set of 13 real clips, prepared without any speech model, is described in [docs/dev_dataset_real_speech.md](docs/dev_dataset_real_speech.md) and has not been benchmarked. Streaming is not implemented yet.

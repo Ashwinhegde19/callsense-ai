@@ -2,7 +2,10 @@
 
 This document records the real speech clips prepared for development, and which of them a person has checked. The manifest format and status values are defined in [evaluation_protocol.md](evaluation_protocol.md).
 
-**Status on 2026-11-30:** 16 clips prepared. 8 are verified by one listener. 8 are machine-checked: one model agreed with the MUCS transcript, and no person has listened. The first benchmark on them is in [results_real_speech_benchmark1.md](results_real_speech_benchmark1.md).
+**Status on 2026-12-01:** 29 clips prepared, in two sets. 14 are verified by one listener. 14 are machine-checked: one model agreed with the MUCS transcript, and no person has listened. 1 is unverified and not scored.
+
+- **First set, 16 clips.** Their boundaries were found with the help of a speech model. The first benchmark on them is in [results_real_speech_benchmark1.md](results_real_speech_benchmark1.md).
+- **Second set, 13 fresh clips.** Chosen and cut without any speech model; see [Second set](#second-set-fresh-clips-prepared-without-speech-models). No benchmark has been run on them.
 
 ## Purpose and limits
 
@@ -18,7 +21,7 @@ This document records the real speech clips prepared for development, and which 
 - **Not in this repository:** the audio and the MUCS transcripts. Both stay in the local `data/` folder and the local manifest. This document lists identifiers and times only.
 - **Final test data:** no reserved dataset was downloaded, listened to, or read.
 
-## Clips
+## First set: clips with adjusted boundaries
 
 Times are seconds from the start of the MUCS recording. "Source segment" is the time range given by MUCS; "Clip" is the range actually cut.
 
@@ -48,9 +51,72 @@ Rows not in this set:
 - `mucs-slr104-0002`, `0003`, `0004`: the first three sentences cut at the source times. A listener found them misaligned, so they are `rejected`. Clips `0005` to `0007` replace them.
 - `mucs-slr104-0001`: the first trial clip, cut at the source times and never checked by a person. Clip `0020` is the same sentence cut at its pauses and is used instead.
 
+## Second set: fresh clips, prepared without speech models
+
+The first set cannot compare systems fairly, because one of the systems helped prepare it. This set was prepared on 2026-12-01 to avoid that.
+
+- **Fresh recordings.** Every clip comes from a MUCS recording that has no clip in `main`, in any research branch, or in any local working copy. 25 of the 30 test recordings were unused before this set, and 22 after its first three clips.
+- **MUCS text and times, unchanged.** The reference is the MUCS transcript as published. The clip is cut exactly at the MUCS segment times.
+- **No speech model before the checks.** No model was used to choose a clip, set a boundary, or correct a transcript.
+
+| Clip ID | MUCS utterance | Speaker | Clip, same as the source segment | Length | Status | Amount accuracy |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mucs-slr104-0021` | `103725_UO5ZLDtkc8QMi9Hk_0001` | 103725 | 7.0-15.0 | 8.0 s | `verified` | Not applicable |
+| `mucs-slr104-0022` | `347099_K5BlLYB9ynemLTVa_0021` | 347099 | 138.0-143.0 | 5.0 s | `verified` | Not applicable |
+| `mucs-slr104-0023` | `598753_406yMKxIdSDHRf8H_0075` | 598753 | 387.0-392.0 | 5.0 s | `verified` | Not applicable |
+| `mucs-slr104-0024` | `161768_ZQC2TFqLsvNDq9bP_0076` | 161768 | 424.0-429.0 | 5.0 s | `verified` | Not applicable |
+| `mucs-slr104-0025` | `323507_HgEJsLGKNWSFl8T7_0024` | 323507 | 154.0-160.0 | 6.0 s | `verified` | Not applicable |
+| `mucs-slr104-0026` | `360746_4oLp3bc9OSJbDrwM_0040` | 360746 | 290.0-295.0 | 5.0 s | `verified` | Not applicable |
+| `mucs-slr104-0027` | `453832_n3lwFhZkSdbJkOa0_0071` | 453832 | 429.0-437.0 | 8.0 s | `machine_checked` | Not applicable |
+| `mucs-slr104-0028` | `478254_aVTioioyNUVPGF4t_0075` | 478254 | 406.0-414.0 | 8.0 s | `unverified` | Not applicable |
+| `mucs-slr104-0029` | `508088_RRrEfkw4Rh5TdJkS_0052` | 508088 | 350.0-355.0 | 5.0 s | `machine_checked` | Not applicable |
+| `mucs-slr104-0030` | `521245_Psh5UDSFbhWLZ3gk_0142` | 521245 | 736.0-741.0 | 5.0 s | `machine_checked` | Not applicable |
+| `mucs-slr104-0031` | `791308_kGQKLyQ1HtnUNL1d_0056` | 791308 | 263.0-267.0 | 4.0 s | `machine_checked` | Not applicable |
+| `mucs-slr104-0032` | `834022_lHGLSlYIb1clRBRF_0041` | 834022 | 220.0-228.0 | 8.0 s | `machine_checked` | Not applicable |
+| `mucs-slr104-0033` | `957491_4xyIm2P6Xzlin341_0119` | 957491 | 630.0-638.0 | 8.0 s | `machine_checked` | Not applicable |
+
+The 13 clips come from 13 recordings and 13 speaker IDs, none shared with the first set. All are 16 kHz mono, 16-bit. The lengths include silence before and after the speech, because the source boundaries were kept.
+
+### How the fresh clips were chosen
+
+MUCS segment times are often wrong, so a clip cut at them needs some evidence that it holds the right sentence. Only the loudness of the audio was used for this.
+
+An utterance qualified when:
+
+1. Both of its MUCS times fall inside a pause of 0.2 seconds or more, so no word is cut at either end.
+2. It lasts 3 to 10 seconds.
+3. Its transcript has at least 7 words, with at least 2 in Latin letters and at least 3 in Devanagari.
+4. The amount of text fits the amount of speech: letters per second of speech within 20% of the middle value for that recording.
+5. The speech starts within 1.5 seconds of the first time and ends within 2 seconds of the last, and no sample is clipped.
+
+- **Clips `0024` to `0033`.** 14 of the 22 unused recordings had at least one qualifying utterance. Ten recordings, and one qualifying utterance from each, were drawn at random with a fixed seed. The wording played no part in the draw.
+- **Clips `0021` to `0023`.** Made earlier the same day from three other recordings, with a simpler form of the same check: both times inside a pause and a plausible amount of text. The project picked them from the utterances that passed. The pick was not random.
+
+Limits of this method:
+
+- **It does not prove the words match.** That is what the listener's check is for.
+- **It favours tidy speech.** Sentences with clear pauses on both sides are probably easier than average.
+- **Every clip mixes both languages by rule 3.** The set says nothing about how often speakers switch.
+
+### Checks on the fresh clips
+
+| Clips | Check | Result |
+| --- | --- | --- |
+| `0021`, `0022`, `0023` | One listener, the project owner, on 2026-12-01 | All three matched. `verified` |
+| `0024`, `0025`, `0026` | The same listener, on 2026-12-01 | All three matched. `verified` |
+| `0027`, `0029`, `0030`, `0031`, `0032`, `0033` | Sarvam Saaras v4, `codemix` mode, audio only. No person listened. | Same words as the MUCS transcript. `machine_checked` |
+| `0028` | Sarvam Saaras v4, `codemix` mode, audio only. No person listened. | One word differs. Left `unverified`, not scored |
+
+- **The six verified clips are the model-free part of this set.** When the listener checked them, no speech model had heard them.
+- **Sarvam heard `0021` to `0023` afterwards,** at the project owner's request. It wrote the same words for two clips. For `0022` it wrote a different first word. The listener was not sure which is right, so the MUCS transcript stands. A second listener would settle it.
+- **No speech model has heard `0024` to `0026`.**
+- **The six machine-checked clips favour Sarvam.** The project owner decided on 2026-12-01 to accept Sarvam's agreement for the clips not yet heard, under the rule for real speech in [evaluation_protocol.md](evaluation_protocol.md). Agreement was judged from the error labels and by reading the two texts. The differences were script, the spelling of one Hindi word, and words joined or split ("toolbar" and "tool bar").
+- **Clip `0028` shows the bias.** It is the clip Sarvam did not match, and it is the one left out. Its transcript was not changed.
+- **Whisper has not heard any clip in this set.**
+
 ## Human verification
 
-One listener, the project owner, on 2026-11-30.
+First set. One listener, the project owner, on 2026-11-30. Checks on the second set are listed [above](#checks-on-the-fresh-clips).
 
 | Clips | What was heard | Result |
 | --- | --- | --- |
@@ -62,7 +128,7 @@ The five corrections were: a mistyped first word, "we" written for "view" (twice
 
 No clip has been checked by a second listener, so none is `double_checked` and no result on them would be official.
 
-## How the clip boundaries were set
+## How the clip boundaries were set in the first set
 
 The MUCS paper lists misaligned segment timestamps as a known defect, and all three clips first cut at source times showed it. The error is not constant: one clip was late, one early, one loose.
 

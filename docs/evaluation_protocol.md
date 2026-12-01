@@ -2,9 +2,9 @@
 
 This document defines the format of the two manifests used to evaluate the research problem in [problem.md](problem.md). A manifest is a CSV file with one row per audio clip. It records where the clip came from, whether the project may use it, and the human-verified reference used for scoring.
 
-**Status on 2026-11-30**
+**Status on 2026-12-01**
 
-- The development manifest is being filled locally. One listener has verified eight real speech clips and rejected one synthetic sentence. Eight more real clips are machine-checked; see [dev_dataset_real_speech.md](dev_dataset_real_speech.md). No row is `double_checked`, so none is scored officially.
+- The development manifest is being filled locally. One listener has verified 14 real speech clips and rejected one synthetic sentence. 14 more real clips are machine-checked; see [dev_dataset_real_speech.md](dev_dataset_real_speech.md). No row is `double_checked`, so none is scored officially.
 - The final test manifest contains only the header row.
 - No recordings of real people have been collected for this project.
 - The final test is **not locked**. See [Locking the final test](#locking-the-final-test).
@@ -139,7 +139,7 @@ Identifiers are the source's own speaker IDs where they exist. For project recor
 
 - A real speech clip whose transcript comes from its source dataset can be `machine_checked` when one model, given only the audio, writes the same words as that transcript, ignoring spelling, script, and punctuation.
 - The source transcript and the model's output are independent, so agreement is evidence that the transcript fits the clip.
-- One model is enough here, unlike synthetic clips. Agreement is judged by reading, because a word written in the other script still counts as a WER error.
+- One model is enough here, unlike synthetic clips. Agreement is judged by reading, because a word written in the other script still counts as a WER error. The error labels can point to the differences, but a person reads them.
 - A transcript corrected from a model's output cannot be machine-checked this way. It needs a listener.
 - The status is not human verification, and results on these rows are labelled machine-checked and favour the model that took part.
 
