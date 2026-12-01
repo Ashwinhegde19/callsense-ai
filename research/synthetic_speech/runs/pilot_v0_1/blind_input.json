@@ -1,0 +1,669 @@
+[
+ {
+  "id": "conv_2026_00000",
+  "turns": [
+   "0. agent: Thank you for calling Ola support, मैं Suresh बोल रहा हूँ। How can I help you madam?",
+   "1. customer: जी, कल रात की ride का problem है। booking के time तीन सौ बाईस रुपये दिखा रहा था, और account से चार सौ इकतीस cut हो गए।",
+   "2. agent: अरे, Sorry for the inconvenience madam. ज़रा line पर रहिए, मैं details check कर रहा हूँ... ride डेढ़ बजे की थी ना?",
+   "3. customer: हाँ, रात को ही थी।",
+   "4. agent: route में toll था madam, पचासी रुपये toll और चौबीस waiting charge add हुआ है, इसलिए amount बढ़ गया।",
+   "5. customer: ok, waiting कैसी? driver खुद late आया, मैं तो गेट पर खड़ी थी।",
+   "6. agent: समझ गया ma'am. GPS में भी driver late दिख रहा है, तो waiting charge reverse कर देता हूँ। toll तो as per policy लगेगा।",
+   "7. customer: ठीक है. तो कुल कितना वापस आएगा?",
+   "8. agent: चौबीस रुपये वापस आएँगे madam, पाँच दिन में account में आ जाएगा।",
+   "9. customer: ok, thank you।"
+  ]
+ },
+ {
+  "id": "conv_2026_00001",
+  "turns": [
+   "0. customer: भैया, आलू कैसे दिए?",
+   "1. shopkeeper: बीस किलो, एकदम ताज़ा है।",
+   "2. customer: ok, twenty, ना?",
+   "3. shopkeeper: जी हाँ, बिल्कुल",
+   "4. customer: बीस? बहुत ज़्यादा है! ten लगा लो।",
+   "5. shopkeeper: दस नहीं पड़ता, पंद्रह ले लो, बस।",
+   "6. customer: हम्म, तीन किलो दे दो।",
+   "7. shopkeeper: लो जी, पैंतालीस हुए।",
+   "8. customer: जी, पचास का नोट है, खुले हैं?",
+   "9. shopkeeper: पाँच रुपये वापस।"
+  ]
+ },
+ {
+  "id": "conv_2026_00002",
+  "turns": [
+   "0. customer: भैया जी, ये सामान पैक कर दो, खाते में लिख लेना।",
+   "1. shopkeeper: sir, पहले वाला ही दो हज़ार नब्बे बाकी है, डेढ़ महीने से नहीं आया।",
+   "2. customer: हाँ हाँ, पगार सात तारीख को आने वाली है। आज का कितना हुआ?",
+   "3. shopkeeper: ये सामान आठ सौ रुपये का है, तो total दो हज़ार आठ सौ नब्बे बनेगा।",
+   "4. customer: अभी बारह सौ ले लो, बाकी अगले हफ़्ते।",
+   "5. shopkeeper: चलो, तो सोलह सौ नब्बे रुपये रह गए। पर इस बार पूरा साफ़ कर देना।",
+   "6. customer: पक्का, पंद्रह तारीख तक पूरा कर दूँगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00003",
+  "turns": [
+   "0. customer: देखिए, भैया, कॉलेज चलोगे? meter से?",
+   "1. driver: meter से चलेंगे, पर साढ़े दस बजे के बाद तीस रुपये ऊपर देना पड़ेगा।",
+   "2. customer: तीस बहुत है, बीस ऊपर दे दूँगी, चलना है तो चलो।",
+   "3. driver: हम्म, तीस से कम नहीं जाएगा दीदी, रात है।",
+   "4. customer: अच्छा ठीक है, चलो।",
+   "5. driver: अच्छा, पहुँच गए, meter में एक सौ अट्ठावन रुपये आया, ऊपर का तीस, एक सौ अट्ठानवे... नहीं नहीं, एक सौ अट्ठासी हुए।",
+   "6. customer: ये लो, पूरे हैं।"
+  ]
+ },
+ {
+  "id": "conv_2026_00004",
+  "turns": [
+   "0. tenant: देखिए, दीदी, मैं एक तारीख को flat खाली कर रहा हूँ, deposit का हिसाब कर दीजिए।",
+   "1. landlord: हाँ, deposit नब्बे हज़ार रुपये था ना। उसमें से painting के इक्कीस हज़ार रुपये काटूँगी, और बिजली का bill ग्यारह सौ इक्कीस रुपए बाकी है।",
+   "2. tenant: हाँ जी, मतलब इक्कीस हज़ार रुपए, है ना?",
+   "3. landlord: हाँ, सही",
+   "4. tenant: बिजली का सही है, वो दे दूँगा। पर painting का तो agreement में कुछ नहीं लिखा, उसके पैसे क्यों?",
+   "5. landlord: देखो, painting के इक्कीस हज़ार रुपये तो कटेंगे ही, ये तो rule है।",
+   "6. tenant: जी, चलिए, तो कुल कितना वापस आएगा?",
+   "7. landlord: सड़सठ हज़ार आठ सौ उनासी बनता है, account में डाल दूँगी।",
+   "8. tenant: ठीक है, चाबी देते ही पैसे कर दीजिए।"
+  ]
+ },
+ {
+  "id": "conv_2026_00005",
+  "turns": [
+   "0. staff: Hello, Indian Bank Station Road branch, बताइए जी।",
+   "1. customer: madam, मेरा इसी branch में savings account है। कल SMS आया कि account से one hundred eighteen rupees कट गए, किस चीज़ का charge है?",
+   "2. staff: ok, account number के आख़िरी चार अंक बताइए।",
+   "3. customer: four eight six five।",
+   "4. staff: देखिए जी, ये minimum balance penalty है। आपके account में average monthly balance तीन हज़ार रुपये रखना होता है, पिछले महीने कम था, तो एक सौ रुपये penalty और GST मिला के एक सौ अठारह कटा।",
+   "5. customer: लेकिन मेरे account में तो हमेशा पंद्रह-बीस सौ ही रहता है, किसी ने बताया ही नहीं।",
+   "6. staff: अच्छा, पहली बार है तो मैं manager से बात करके one-time reversal की request डाल देती हूँ। three working days में एक सौ अठारह वापस आ जाएँगे।",
+   "7. customer: अच्छा, thank you। आगे से तीन हज़ार से ऊपर रखने की कोशिश करूँगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00006",
+  "turns": [
+   "0. agent: uh, Good morning जी, मैं HDFC से बोल रहा हूँ। आपके लिए pre-approved personal loan है, two lakh rupees तक का।",
+   "1. customer: हाँ, बोलिए... interest rate क्या है?",
+   "2. agent: सिर्फ़ ग्यारह प्रतिशत per annum sir। चौबीस महीने के लिए लेंगे तो EMI नौ हज़ार तीन सौ बाईस आएगी।",
+   "3. customer: अच्छा, और processing fee? और क्या क्या कटेगा?",
+   "4. agent: Processing fee दो प्रतिशत है, यानी four thousand rupees plus GST। बस।",
+   "5. customer: तो हाथ में total कितना credit होगा?",
+   "6. agent: GST लगाकर four thousand seven hundred twenty rupees कटेंगे, तो account में एक लाख पंचानवे हज़ार दो सौ अस्सी आएँगे।",
+   "7. customer: अच्छा... मैं सोच के बताता हूँ, अभी नहीं चाहिए।",
+   "8. agent: ठीक है sir, offer इस महीने तक valid है। धन्यवाद।"
+  ]
+ },
+ {
+  "id": "conv_2026_00007",
+  "turns": [
+   "0. delivery: दीदी, Meesho से parcel है, Rekha जी? COD है, एक हज़ार एक सौ निन्यानवे देने हैं।",
+   "1. customer: ग्यारह सौ निन्यानवे? app पर तो एक हज़ार एक सौ नवासी रुपये था।",
+   "2. delivery: दस COD fee है दीदी, bill पर लिखा है।",
+   "3. customer: हम्म, रुको, डेढ़ हज़ार ले लो, खुले हैं?",
+   "4. delivery: हाँ, तीन सौ एक वापस, गिन लो। और OTP बता दीजिए delivery confirm करने के लिए।",
+   "5. customer: हाँ, आठ सात आठ ज़ीरो।",
+   "6. delivery: धन्यवाद madam, rating दे देना।"
+  ]
+ },
+ {
+  "id": "conv_2026_00008",
+  "turns": [
+   "0. customer: Hello, मेरा personal loan चल रहा है, उसे close करना है। Amount बता दीजिए.",
+   "1. agent: जी madam, loan account number बताइए।",
+   "2. customer: ok, nine eight six eight seven four six two।",
+   "3. agent: देखिए, Thank you। ma'am, loan two lakh का था, अभी तक अट्ठाईस EMI pay हुई हैं।",
+   "4. customer: जी। तो अब कितना बाकी है?",
+   "5. agent: Principal outstanding ninety six thousand nine hundred eighty nine rupees है ma'am।",
+   "6. customer: जी, one minute, network खराब है... कितना बोला आपने?",
+   "7. agent: uh, ninety six thousand nine hundred eighty nine rupees",
+   "8. customer: और foreclosure charge कितना लगेगा?",
+   "9. agent: चौबीस EMI के बाद foreclosure charge नहीं लगता ma'am। बस इस महीने का interest three hundred seventy seven rupees जुड़ेगा, total सत्तानवे हज़ार तीन सौ छियासठ होगा।",
+   "10. customer: हम्म, मतलब सत्तानवे हज़ार तीन सौ छियासठ, है ना?",
+   "11. agent: हाँ जी",
+   "12. customer: ठीक है, मैं बीस तारीख तक सत्तानवे हज़ार तीन सौ छियासठ pay कर दूँगी। NOC भेज दीजिएगा।",
+   "13. agent: जी ma'am, payment होते ही NOC आपकी email पे आ जाएगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00009",
+  "turns": [
+   "0. recovery_agent: sir, आपकी दो EMI नहीं आई हैं, total पच्चीस हज़ार छह सौ रुपये बाकी है। कब तक clear करेंगे?",
+   "1. customer: sir, अभी salary नहीं आई है। अभी नौ हज़ार छह सौ रुपये दे सकता हूँ, बाकी अगले महीने।",
+   "2. recovery_agent: हम्म, इतने से नहीं होगा sir, कम से कम एक EMI तो डालिए, बारह हज़ार आठ सौ रुपये।",
+   "3. customer: अच्छा ठीक है, बारह हज़ार आठ सौ कर दूँगा आठ तारीख को।"
+  ]
+ },
+ {
+  "id": "conv_2026_00010",
+  "turns": [
+   "0. supplier: राम राम आंटी, order लेने आई हूँ। पिछला हिसाब अड़तीस सौ रुपये बाकी है, पच्चीस दिन हो गए।",
+   "1. shopkeeper: हाँ भाई, इस हफ़्ते बिक्री कम है। अभी हज़ार ले जाओ, बाकी अगली बार दे दूँगी।",
+   "2. supplier: हाँ, आंटी, इतने से क्या होगा, थोड़ा तो पच्चीस सौ रुपये दे दो, ऊपर से बहुत pressure है।",
+   "3. shopkeeper: ढाई हज़ार नहीं है अभी... दो हज़ार रुपए ले लो, बस।",
+   "4. supplier: ok, तो balance अठारह सौ रुपये बचा। लिख लेती हूँ, अगली बार clear कर देना।",
+   "5. shopkeeper: पक्का, हो जाएगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00011",
+  "turns": [
+   "0. staff: नमस्ते sir, मैं IIFL से बोल रही हूँ। आपके two lakh वाले gold loan का पाँच महीने से interest नहीं आया है।",
+   "1. customer: हाँ, काम ठीक नहीं चल रहा। कितना हो गया?",
+   "2. staff: सोलह हज़ार छह सौ सड़सठ interest बाकी है। आपकी monthly scheme थी, ग्यारह परसेंट वाली, पर time पे नहीं भरा तो अब बीस percent के हिसाब से लगा है।",
+   "3. customer: सोलह हज़ार छह सौ सड़सठ? ok?",
+   "4. staff: जी हाँ, बिल्कुल",
+   "5. customer: बीस परसेंट? ये तो बहुत है!",
+   "6. staff: scheme में ऐसा ही लिखा है sir, हर महीने भरते तो कम लगता। कब तक भर रहे हैं?",
+   "7. customer: अभी पूरा नहीं हो पाएगा जी, आठ हज़ार पाँच सौ रुपये दे सकता हूँ अभी।",
+   "8. staff: साढ़े आठ हज़ार से नहीं होगा, कम से कम साढ़े बारह हज़ार डालिए, वरना notice चला जाएगा।",
+   "9. customer: साढ़े बारह हज़ार नहीं हो पाएगा, साढ़े दस हज़ार रुपये कर देता हूँ, पक्का।",
+   "10. staff: ठीक है, साढ़े दस हज़ार इसी हफ़्ते, बाकी अगले महीने ज़रूर।"
+  ]
+ },
+ {
+  "id": "conv_2026_00012",
+  "turns": [
+   "0. customer: जी, पाँच किलो आलू, डेढ़ दर्जन अंडे और पाँच किलो चीनी दे दो।",
+   "1. shopkeeper: अरे, अभी लो, और कुछ?",
+   "2. customer: बस इतना ही। और आलू किस भाव दिए?",
+   "3. shopkeeper: चौंतीस रुपये किलो।",
+   "4. customer: पिछले हफ़्ते तो अट्ठाईस था!",
+   "5. shopkeeper: uh, मंडी में ही महँगा हो गया है जी, हम क्या करें। कुल पाँच सौ बहत्तर... नहीं नहीं, पाँच सौ बाईस बने।",
+   "6. customer: दो रुपए छोड़ दो दीदी, पाँच सौ बीस लगा लो।",
+   "7. shopkeeper: चलो, दे दो। cash या UPI?",
+   "8. customer: UPI कर देता हूँ... भेज दिए, देख लो।"
+  ]
+ },
+ {
+  "id": "conv_2026_00013",
+  "turns": [
+   "0. worker: भैया, आपसे बात करनी थी... खाना बनाने का काम करते पूरा साल हो गया। पैसे बढ़ा दो, तीन हज़ार पाँच सौ कर दो इस महीने से।",
+   "1. employer: ok, साढ़े तीन हज़ार? अभी three thousand दे रहे हैं ना, इतना ज़्यादा? तैंतीस सौ कर देता हूँ।",
+   "2. worker: चलो ठीक है जी, तैंतीस सौ ही सही।",
+   "3. employer: चलो, तीन हज़ार तीन सौ from next month। पर छुट्टियाँ कम करना।",
+   "4. worker: मतलब तीन हज़ार तीन सौ रुपये?",
+   "5. employer: हाँ, सही",
+   "6. worker: हाँ भैया, बच्चे की fees भरनी है, एक हज़ार advance दे दो?",
+   "7. employer: ले लेना, पर हर महीने पाँच सौ कटेंगे, दो महीने तक।",
+   "8. worker: हाँ sir, ठीक है।"
+  ]
+ },
+ {
+  "id": "conv_2026_00014",
+  "turns": [
+   "0. staff: ok, राम राम madam, मैं Grameen Sahyog से Rekha बोल रही हूँ, आपके centre का field officer।",
+   "1. customer: हाँ जी जी, बोलिए।",
+   "2. staff: जी, पिछली बार की kist सात सौ सोलह रुपये नहीं आई, इस बार की मिला के चौदह सौ बत्तीस हो गई है।",
+   "3. customer: देखिए, madam, पति का काम बंद है, अभी साढ़े तीन सौ ही हैं।",
+   "4. staff: देखिए ma'am, group meeting में सबको पूरा भरना होता है, नहीं तो बाकी members को आपका भरना पड़ेगा। कम से कम इस बार की पूरी seven hundred sixteen rupees ले आइए, पिछली वाली अगली बार।",
+   "5. customer: हाँ, ठीक है, कल meeting में सात सौ सोलह रुपये दे दूँगी।",
+   "6. staff: ठीक है, कल आठ बजे centre meeting है, time पे आ जाना।"
+  ]
+ },
+ {
+  "id": "conv_2026_00015",
+  "turns": [
+   "0. customer: हैलो, gold loan के बारे में पूछना था।",
+   "1. staff: हाँ जी, बोलिए जी, कितना gold है आपके पास?",
+   "2. customer: eight gram के झुमके हैं, बाईस carat।",
+   "3. staff: आज हमारा per gram rate सात हज़ार चार सौ सत्तर रुपये है, तो eight gram पे आपको तकरीबन पचपन हज़ार तक मिल जाएगा।",
+   "4. customer: मुझे इतना नहीं चाहिए, पचास हज़ार चाहिए। interest कितना लगेगा?",
+   "5. staff: interest आपके payment पे depend करता है ma'am। हर महीने interest भरेंगे तो बारह प्रतिशत per annum, तीन महीने में एक बार भरेंगे तो चौबीस परसेंट।",
+   "6. customer: महीने का कितना बनेगा फिर?",
+   "7. staff: पचास हज़ार रुपये पे twelve percent के हिसाब से हर महीने पाँच सौ interest बनेगा।",
+   "8. customer: sorry, आवाज़ कट रही है, कितना बोला?",
+   "9. staff: पाँच सौ रुपए... सुनाई दिया?",
+   "10. customer: ठीक है, कल gold और Aadhaar लेकर आ जाती हूँ।"
+  ]
+ },
+ {
+  "id": "conv_2026_00016",
+  "turns": [
+   "0. customer: Hello, आप ये number use करते हैं? मैं Naveen बोल रहा हूँ।",
+   "1. trader: जी, बोलिए, क्या काम है?",
+   "2. customer: भाई साहब, मैंने ग़लती से आपके number पे fourteen thousand eighty nine transfer कर दिए। supplier को भेजने थे।",
+   "3. trader: क्या? रुकिए, check करता हूँ... हाँ, ढाई बजे के आसपास चौदह हज़ार नवासी रुपये आए तो हैं। पर आजकल बहुत fraud होता है?",
+   "4. customer: मैं screenshot भेज देता हूँ, please वापस कर दीजिए, दुकान का payment था।",
+   "5. trader: वापस तो कर दूँगा, पर bank के चक्कर लगेंगे। one thousand four hundred रख रहा हूँ, बारह हज़ार छह सौ नवासी रुपये भेज देता हूँ।",
+   "6. customer: fourteen hundred क्यों? ये गलत बात है... चलिए ठीक है, बारह हज़ार छह सौ नवासी रुपये ही भेज दीजिए।"
+  ]
+ },
+ {
+  "id": "conv_2026_00017",
+  "turns": [
+   "0. agent: नमस्ते sir, मैं SBI Life से बोल रहा हूँ। आपकी term insurance policy का renewal due है।",
+   "1. customer: हाँ जी, बोलिए। हर साल तो लगभग सोलह हज़ार ही कटता है ना?",
+   "2. agent: जी, exactly fifteen thousand five hundred forty three है, GST मिलाकर, due date इक्कीस तारीख है। डेढ़ करोड़ रुपए का cover है आपका।",
+   "3. customer: देखिए, इस बार हाथ थोड़ा tight है... monthly का option है क्या?",
+   "4. agent: जी sir, monthly mode में तेरह-चौदह सौ के आसपास पड़ता है... रुकिए... exact thirteen hundred forty seven per month।",
+   "5. customer: ठीक है, monthly ही कर दीजिए, तेरह सौ सैंतालीस हर महीने कट जाएगा ना?",
+   "6. agent: जी, mandate लग जाएगा, हर महीने दस तारीख को कटेगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00018",
+  "turns": [
+   "0. agent: Good morning, HDFC Bank customer care में आपका स्वागत है, मैं Harpreet बोल रहा हूँ। बताइए ma'am, क्या मदद कर सकता हूँ?",
+   "1. customer: sir, कल शाम मैंने ATM से साढ़े सात हज़ार withdraw किए, cash नहीं निकला पर account से पैसे कट गए। message भी आया है।",
+   "2. agent: मतलब साढ़े सात हज़ार?",
+   "3. customer: हाँ जी",
+   "4. agent: Sorry for the inconvenience madam। अपने debit card के last four digits बता दीजिए।",
+   "5. customer: जी, zero one seven three।",
+   "6. agent: Thank you। हाँ, दो तारीख को साढ़े सात हज़ार रुपए का debit दिख रहा है। मैंने complaint register कर दी है, seven thousand five hundred rupees five working days में आपके account में reverse हो जाएँगे।",
+   "7. customer: इतने दिन? अभी account में सिर्फ़ बत्तीस सौ सत्तासी बचे हैं, मुझे अभी ज़रूरत है।",
+   "8. agent: समझ सकता हूँ ma'am। RBI का rule है, अगर time पे नहीं आया तो bank आपको per day one hundred compensation देगा।",
+   "9. customer: चलिए ठीक है, धन्यवाद।"
+  ]
+ },
+ {
+  "id": "conv_2026_00019",
+  "turns": [
+   "0. farmer: नमस्ते जी, गेहूँ की ट्रॉली लाया हूँ। आज रेट क्या है?",
+   "1. trader: भाई साहब, सरकारी खरीद अभी शुरू नहीं हुई। मैं चौबीस सौ पचासी क्विंटल दे दूँगा।",
+   "2. farmer: अच्छा, चौबीस सौ पचासी? सरकारी भाव तो पच्चीस सौ पचासी है अंकल, इतने में नहीं दूँगा।",
+   "3. trader: ठीक है, पच्चीस सौ पचासी ही सही, पर नमी ज़्यादा नहीं होनी चाहिए। कितना माल है?",
+   "4. farmer: पंद्रह क्विंटल है, साफ़ माल है।",
+   "5. trader: पंद्रह क्विंटल का हिसाब अड़तीस हज़ार सात सौ पचहत्तर रुपये बनता है।",
+   "6. farmer: पैसे अभी मिलेंगे? खाद वाले का उधार चुकाना है।",
+   "7. trader: अभी पंद्रह हज़ार रुपए नकद ले लो, बाकी पंद्रह दिन में दे दूँगा।",
+   "8. farmer: ठीक है, पर बाकी समय पे आ जाना चाहिए अंकल।"
+  ]
+ },
+ {
+  "id": "conv_2026_00020",
+  "turns": [
+   "0. agent: नमस्ते, Axis Bank customer care, मैं Swati बात कर रही हूँ। बताइए जी, कैसे मदद करूँ?",
+   "1. customer: हाँ जी, मैंने तेरह तारीख को online सत्रह हज़ार पाँच सौ उनहत्तर का UPI payment किया था, पैसे दोबारा कट गए। app में pending दिखा रहा था।",
+   "2. agent: हाँ जी, सत्रह हज़ार पाँच सौ उनहत्तर?",
+   "3. customer: yes",
+   "4. agent: Ok जी, UTR number बताइए ज़रा.",
+   "5. customer: चार नौ चार सात छह नौ तीन दो पाँच तीन ज़ीरो सात।",
+   "6. agent: रुकिए, check कर रही हूँ... हाँ sir, transaction failed दिख रहा है। ये auto-reverse हो जाता है पाँच दिन में।",
+   "7. customer: पर आज आठ दिन हो गए, पैसा नहीं आया!",
+   "8. agent: हाँ, माफ़ी चाहते हैं sir। RBI rule के हिसाब से delay के लिए सौ per day compensation मिलता है, आपके case में तीन सौ रुपये बनता है, refund के साथ आ जाएगा।",
+   "9. customer: मतलब seventeen thousand five hundred sixty nine और three hundred, total सत्रह हज़ार आठ सौ उनहत्तर मिलेंगे?",
+   "10. agent: हाँ जी, बिल्कुल। Complaint number double दो आठ तीन नौ सात है, SMS पे भी आ जाएगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00021",
+  "turns": [
+   "0. customer: देखिए, भाई साहब, आज सोने का rate क्या है?",
+   "1. shopkeeper: बाईस carat का आज पच्चीस हज़ार सात सौ का दस ग्राम चल रहा है।",
+   "2. customer: बीस ग्राम के कंगन चाहिए। making कितना लगेगा?",
+   "3. shopkeeper: making दस percent लगेगा, ऊपर से GST तीन परसेंट।",
+   "4. customer: तो total कितना बनेगा?",
+   "5. shopkeeper: gold इक्यावन हज़ार चार सौ का, making पाँच हज़ार एक सौ चालीस रुपये, GST लगा के कुल तिरपन हज़ार दो सौ छत्तीस... sorry sorry, अट्ठावन हज़ार दो सौ छत्तीस रुपये हुआ।",
+   "6. customer: जी, ten percent ज़्यादा है भैया जी, making सात प्रतिशत कर दो, पुराने customer हैं।",
+   "7. shopkeeper: अरे, चलो, आपके लिए सात प्रतिशत लगा देता हूँ। सब मिला के छप्पन हज़ार छह सौ रुपये हो गया।",
+   "8. customer: ठीक है, cash कर देती हूँ।"
+  ]
+ },
+ {
+  "id": "conv_2026_00022",
+  "turns": [
+   "0. customer: Hello जी, मैं Farah बोल रही हूँ। अगस्त में आपने मेरा ITR file किया था, refund अभी तक नहीं आया।",
+   "1. staff: रुकिए, file देख रही हूँ... हाँ, आपकी salary से साल भर में total sixty four thousand nineteen TDS कटा था।",
+   "2. customer: हाँ, हर महीने पाँच-छह हज़ार कटता था।",
+   "3. staff: अरे, deductions लगा के सैंतीस हज़ार रुपए का refund claim किया था।",
+   "4. customer: हाँ, तो वो कब तक आएगा?",
+   "5. staff: अच्छा, department ने intimation भेजा है, आपका PPF वाला thirty k का deduction नहीं माना। तो refund अब thirty five thousand four hundred forty rupees ही आएगा।",
+   "6. customer: हाँ, thirty seven k से सीधा पैंतीस हज़ार चार सौ चालीस? ये तो गलत है! मेरे पास proof है।",
+   "7. staff: जी, तो हम rectification डाल देंगे, proof mail कर दीजिए, फिर पूरा सैंतीस हज़ार रुपए मिल सकता है।",
+   "8. customer: ठीक है, कल भेज देती हूँ।"
+  ]
+ },
+ {
+  "id": "conv_2026_00023",
+  "turns": [
+   "0. parent: हाँ जी, नमस्ते जी, बच्चे की fee जमा करनी है, इस quarter की कितनी बनती है?",
+   "1. staff: roll number बताइए sir?",
+   "2. parent: four five seven five zero।",
+   "3. staff: जी, tuition चार हज़ार चार सौ रुपये per month है, तो quarter का तेरह हज़ार दो सौ बनता है।",
+   "4. parent: पूरा अभी नहीं हो पाएगा, instalment में दे सकता हूँ?",
+   "5. staff: ठीक है, अभी आठ हज़ार रुपये दे दीजिए, बाकी पाँच हज़ार दो सौ पंद्रह तारीख तक। उसके बाद पचास रोज़ का late fine लगेगा।",
+   "6. parent: ठीक है, आठ हज़ार cash में दे रहा हूँ, receipt दे दीजिए।"
+  ]
+ },
+ {
+  "id": "conv_2026_00024",
+  "turns": [
+   "0. family: हैलो दीदी, सत्ताईस तारीख को बेटी की सगाई है। खाने की plate कितने की पड़ेगी?",
+   "1. supplier: हाँ जी, menu पे depend है। कितने लोग होंगे?",
+   "2. family: करीब अस्सी लोग आएँगे। अच्छा menu रखना है।",
+   "3. supplier: हाँ जी, उसका साढ़े छह सौ रुपये plate लगेगा।",
+   "4. family: साढ़े छह सौ ज़्यादा है दीदी, छह सौ लगा लो, सारा काम आपसे ही करवाएँगे।",
+   "5. supplier: चलिए ठीक है, छह सौ कर देती हूँ।",
+   "6. family: तो अस्सी लोगों का total कितना हुआ?",
+   "7. supplier: अस्सी लोगों का अड़तालीस हज़ार रुपये बनता है। चौबीस हज़ार advance देना होगा, बाकी काम होने के बाद।",
+   "8. family: ok जी, advance कल दे जाऊँगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00025",
+  "turns": [
+   "0. parent: अरे Kavita, बिजली का bill आया है, इस बार दो हज़ार चार सौ सोलह आया है।",
+   "1. family: चौबीस सौ सोलह? पिछली बार तो around one thousand four hundred rupees था बस!",
+   "2. parent: cooler पूरे दिन चला है तो बढ़ेगा ही। पाँच तारीख तक भरना है।",
+   "3. family: देखिए, ठीक है पापा, मैं app से pay कर देती हूँ।",
+   "4. parent: और cylinder भी book कर दे, पता है अब six hundred thirty seven का हो गया है।",
+   "5. family: छह सौ सैंतीस! सब कुछ महँगा हो गया है। book कर देती हूँ, कल तक आ जाएगा।",
+   "6. parent: delivery वाले को पचास रुपये ऊपर से माँगता है, खुले रख देना।",
+   "7. family: हाँ पापा, रख दूँगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00026",
+  "turns": [
+   "0. customer: हैलो भैया, वो three BHK वाले flat की listing देखी थी। Rate क्या बोल रहे हैं?",
+   "1. broker: देखिए madam, उस society में बारह हज़ार एक सौ per square feet चल रहा है। सब मिला के one point four five crore पड़ेगा।",
+   "2. customer: हाँ, बहुत ज़्यादा है भैया। मेरा budget one crore से एक करोड़ बीस लाख का है, उससे ज़्यादा मुश्किल है।",
+   "3. broker: एक करोड़ बीस लाख में तो मालिक नहीं मानेगा। पूछ के बताता हूँ, एक करोड़ तीस लाख रुपए तक करवा दूँगा।",
+   "4. customer: चलिए ठीक है, token कितना देना होगा?",
+   "5. broker: पाँच लाख रुपये बयाना दे दो, बाकी agreement के time पे। Loan का भी मैं करवा दूँगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00027",
+  "turns": [
+   "0. scammer: जी, नमस्ते, refund department से। आपका thirty five thousand five hundred processing charge मिल गया है, thank you।",
+   "1. customer: हाँ, तो पैसा कब मिलेगा? आपने बोला था आठ लाख सत्तर हज़ार रुपये आएँगे।",
+   "2. scammer: अच्छी खबर है जी, interest जुड़के आपका amount बढ़कर eleven lakh thirty thousand हो गया है। बस GST one lakh fifty seven thousand जमा करना है, वो refundable है, पैसे के साथ वापस आ जाएगा।",
+   "3. customer: अब ये क्या? पहले तो बोला था बस processing charge... इतना मेरे पास नहीं है।",
+   "4. scammer: चिंता मत कीजिए sir, अभी जितना हो सके भेज दीजिए, बाकी amount में से adjust कर देंगे।",
+   "5. customer: पैंसठ हज़ार तक है मेरे पास, FD तोड़नी पड़ेगी।",
+   "6. scammer: चलिए, पैंसठ हज़ार आज ही भेज दीजिए, QR भेज रहा हूँ।"
+  ]
+ },
+ {
+  "id": "conv_2026_00028",
+  "turns": [
+   "0. recovery_agent: sir, मैं Unity Credit Services से बोल रहा हूँ, आपके Axis Bank credit card के बारे में। Card four months से overdue है, total outstanding two lakh seventy six thousand... नहीं नहीं, दो लाख छियानवे हज़ार रुपए हो गया है।",
+   "1. customer: हाँ, पता है... job चली गई थी, इसलिए नहीं भर पाया। इतना तो मैं नहीं दे पाऊँगा।",
+   "2. recovery_agent: हाँ, इसीलिए call किया है sir। Bank आपको settlement offer दे रहा है, one point three five lakh में account close हो जाएगा, बाकी माफ़।",
+   "3. customer: एक लाख पैंतीस हज़ार? ना sir, इतना नहीं होगा। पैंतालीस हज़ार दे सकता हूँ, वो भी उधार लेकर।",
+   "4. recovery_agent: इतने में तो policy में नहीं आता sir। मैंने manager से बात की है, नब्बे हज़ार कर दीजिए, account settle हो जाएगा।",
+   "5. customer: नब्बे हज़ार भी ज़्यादा है... अड़सठ हज़ार कर दीजिए, इससे ऊपर नहीं।",
+   "6. recovery_agent: जी, ठीक है sir, अड़सठ हज़ार रुपये पे approval ले लेता हूँ।",
+   "7. customer: पर पूरा अभी नहीं हो पाएगा, two instalments में कर सकता हूँ?",
+   "8. recovery_agent: हो जाएगा। पहली किस्त पंद्रह तारीख तक चौंतीस हज़ार रुपए, और बाकी चौंतीस हज़ार अगले महीने।",
+   "9. customer: पर पहले settlement letter भेज दीजिए, letter के बाद ही payment करूँगा।",
+   "10. recovery_agent: हाँ जी, letter आज शाम तक आपकी email पे आ जाएगा। Payment के बाद NOC भी मिल जाएगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00029",
+  "turns": [
+   "0. agent: नमस्ते sir, मैं HDFC credit card department से बोल रही हूँ। क्या मेरी बात Ramesh जी से हो रही है?",
+   "1. customer: हाँ, मैं ही बोल रहा हूँ।",
+   "2. agent: जी, आपका इस महीने का statement generate हो गया है। Total due अट्ठाईस हज़ार सात सौ तिहत्तर है, और minimum due चौदह सौ उनतालीस है। Due date पच्चीस तारीख है।",
+   "3. customer: हैलो? कितना? फिर से बोलिए",
+   "4. agent: हाँ, twenty eight thousand seven hundred seventy three... सुनाई दिया?",
+   "5. customer: ओह, इतना हो गया? Minimum भर दूँ तो चलेगा ना?",
+   "6. agent: अच्छा, चलेगा sir, late fee नहीं लगेगी। पर बाकी amount पे three percent महीने का interest लगता है, तो अगले statement में around eight hundred twenty interest add हो जाएगा।",
+   "7. customer: मैं अभी साढ़े ग्यारह हज़ार कर देता हूँ, बाकी अगले हफ़्ते।",
+   "8. agent: ठीक है जी, उससे minimum cover हो जाएगा। बस बाकी सत्रह हज़ार दो सौ तिहत्तर पे interest लगेगा, वो ध्यान रखिए।",
+   "9. customer: हाँ, पता है, बाकी भी अगले हफ़्ते तक कर दूँगा।",
+   "10. agent: हाँ जी, Done sir, note कर लिया है। धन्यवाद, आपका दिन शुभ हो।"
+  ]
+ },
+ {
+  "id": "conv_2026_00030",
+  "turns": [
+   "0. staff: नमस्ते ma'am, मैं Sri Lakshmi Chits office से बोल रहा हूँ। कल का auction हो गया।",
+   "1. customer: अच्छा, bid कितने पे गई?",
+   "2. staff: ten lakh वाली chit ढाई लाख discount पे उठी। पाँच percent foreman commission काट के हर member को चार हज़ार रुपये dividend मिला।",
+   "3. customer: तो इस महीने मुझे कितना भरना है?",
+   "4. staff: बीस हज़ार रुपये की जगह सिर्फ़ सोलह हज़ार रुपये भरना है, बीस तारीख तक।",
+   "5. customer: ठीक है, UPI से दे दूँगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00031",
+  "turns": [
+   "0. agent: Good morning जी, मैं ICICI से बोल रही हूँ। क्या मेरी बात Mohit जी से हो रही है?",
+   "1. customer: जी, बोलो, क्या हुआ?",
+   "2. agent: अरे, sir, आपकी personal loan की इस महीने की EMI twenty two thousand eight hundred ninety rupees bounce हो गई है।",
+   "3. customer: account में पैसे कम थे शायद। अब कितना देना होगा?",
+   "4. agent: देखिए, EMI के ऊपर पाँच सौ cheque return charge plus GST है, तो total twenty three thousand three hundred ninety हुआ।",
+   "5. customer: ठीक है, मैं पाँच तारीख तक जमा कर दूँगा।",
+   "6. agent: Ok जी, मैं promise-to-pay note कर रही हूँ। धन्यवाद।"
+  ]
+ },
+ {
+  "id": "conv_2026_00032",
+  "turns": [
+   "0. scammer: Hello, मैं Central Narcotics Investigation Cell से Inspector बोल रहा हूँ। आपके Aadhaar से Delhi airport पे एक parcel पकड़ा गया है, उसमें नकली passports मिले हैं।",
+   "1. customer: क्या? मैंने कोई parcel नहीं भेजा, ज़रूर कोई गलती है।",
+   "2. scammer: आपके नाम पे money laundering का case दर्ज है। ये digital arrest है, call cut मत कीजिए, किसी को बताना नहीं। आपके account में कितना पैसा है? सबका RBI verification होगा।",
+   "3. customer: savings account में तकरीबन एक लाख सत्तर हज़ार होगा, और bank में एक FD है three lakh rupees की।",
+   "4. scammer: Verification के लिए पौने तीन लाख रुपए RBI के secure account में transfer करने होंगे, जाँच के बाद चौबीस घंटे में वापस आ जाएँगे।",
+   "5. customer: एक साथ कैसे होगा? UPI की limit है। आज सिर्फ़ fifty thousand भेज सकता हूँ।",
+   "6. scammer: हाँ जी, चलिए, आज पचास हज़ार भेजिए, बाकी सवा दो लाख रुपए कल FD तोड़ के। account number note कीजिए, zero eight three one nine zero one two seven one three।",
+   "7. customer: ok, ठीक है... fifty thousand rupees भेज दिए, UTR number भेज रहा हूँ।",
+   "8. scammer: ठीक है। कल सुबह दस बजे तक बाकी सवा दो लाख रुपये भी, नहीं तो arrest होगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00033",
+  "turns": [
+   "0. tenant: अरे, Hello जी, वो corner वाला flat आपने दिखाया था, उसका final rent कितना है?",
+   "1. broker: rent साढ़े तेईस हज़ार रुपए महीना, और deposit तीन महीने का लगेगा।",
+   "2. tenant: साढ़े तेईस हज़ार? ok?",
+   "3. broker: हाँ, सही",
+   "4. tenant: तीन महीने का deposit? मतलब seventy thousand five hundred rupees! इतना कौन देता है। rent साढ़े इक्कीस हज़ार कर दो और deposit दो महीने का।",
+   "5. broker: चलिए, इक्कीस हज़ार पाँच सौ रुपये पर owner को मना लूँगा। deposit दो महीने का, मतलब तैंतालीस हज़ार।",
+   "6. tenant: ok, एक तारीख को token भेज दूँगी, agreement ready रखिए।"
+  ]
+ },
+ {
+  "id": "conv_2026_00034",
+  "turns": [
+   "0. employer: भैया जी, घर में plaster का काम है, कितने दिन लगेंगे?",
+   "1. worker: जगह देख के... तीन दिन लगेंगे जी। मेरी दिहाड़ी सात सौ रुपये, और helper के साढ़े पाँच सौ रोज़।",
+   "2. employer: हम्म, सात सौ? ये तो ज़्यादा है, यहाँ तो सब साढ़े पाँच सौ में करते हैं।",
+   "3. worker: अच्छा, पाँच सौ पचास में नहीं पड़ेगा sir, काम पक्का करेंगे। सात सौ ही लगेगा।",
+   "4. employer: देखिए, ठीक है. मतलब तीन दिन का total पौने चार हज़ार बनेगा।",
+   "5. worker: हाँ sir. आने-जाने के लिए एक हज़ार रुपये advance दे दो अभी, बाकी काम के बाद।",
+   "6. employer: ठीक है, UPI कर देता हूँ। कल सुबह दस बजे आ जाना।",
+   "7. worker: हाँ जी, time पे पहुँच जाऊँगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00035",
+  "turns": [
+   "0. customer: जी, ये सफ़ेद वाली Splendor कितने की दोगे?",
+   "1. broker: दो साल पुरानी है, single owner, कागज़ सब clear हैं। छब्बीस हज़ार की है।",
+   "2. customer: ज़्यादा बोल रहे हो... मेरा budget तो पंद्रह से बीस हज़ार तक का था।",
+   "3. broker: नहीं आंटी, इतने में तो मुझे भी नहीं पड़ी। चौबीस हज़ार रुपये लगा दो, mechanic को दिखा लो।",
+   "4. customer: twenty four thousand नहीं... बाईस हज़ार रुपये फ़ाइनल करो, आज ही ले जाती हूँ।",
+   "5. broker: अच्छा ठीक है, बाईस हज़ार रुपये फ़ाइनल। पर RC transfer का आठ सौ रुपये आपको देना पड़ेगा।",
+   "6. customer: ठीक है, चलेगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00036",
+  "turns": [
+   "0. agent: uh, नमस्ते, Swiggy support से Manoj बोल रहा हूँ, बताइए sir?",
+   "1. customer: sir, मैंने अभी order किया था, तीन सौ अठारह का, उसमें raita आया ही नहीं।",
+   "2. agent: अरे, माफ़ी चाहते हैं जी. अपना registered number बता दीजिए?",
+   "3. customer: छह आठ double एक नौ ज़ीरो ज़ीरो चार छह सात।",
+   "4. agent: ok, Thank you. हाँ, दिख रहा है... raita का forty nine rupees था, वो मैं refund कर रहा हूँ।",
+   "5. customer: बस उनचास? delivery भी late थी, बीस रुपये delivery charge भी लिया था। कम से कम उनहत्तर वापस करो।",
+   "6. agent: sir, delivery fee refund नहीं हो सकती, लेकिन one hundred का coupon add कर देता हूँ next order के लिए।",
+   "7. customer: चलो ठीक है, refund account में चाहिए, wallet में नहीं।",
+   "8. agent: जी जी, उनचास original payment mode में five working days में आ जाएगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00037",
+  "turns": [
+   "0. family: हम्म, ma'am, दादी का discharge होना है, final bill बन गया?",
+   "1. staff: हाँ जी जी, चार दिन का admission था, कुल bill sixty thousand one hundred fifteen rupees बना है।",
+   "2. family: देखिए, साठ हज़ार एक सौ पंद्रह? बहुत ज़्यादा है! पहले advance जमा किया था, वो कटा?",
+   "3. staff: ten thousand rupees advance minus करके बाकी fifty thousand one hundred fifteen rupees बनता है।",
+   "4. family: हाँ, कुछ कम हो सकता है? इतने पैसे अभी नहीं हैं।",
+   "5. staff: अरे, sir से पूछ के one hundred fifteen का discount मिल गया है, अब पचास हज़ार रुपये देना है।",
+   "6. family: हाँ, ठीक है, card से दे देती हूँ। discharge कितने बजे तक होगा?",
+   "7. staff: summary बनते ही, चार बजे तक हो जाएगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00038",
+  "turns": [
+   "0. family: पापा, पड़ोस वाले के बेटे की शादी में shagun में कितना डालें? कल जाना है।",
+   "1. parent: देखिए, देखो बेटा, ऐसे में पाँच सौ एक से ग्यारह सौ तक सही रहेगा।",
+   "2. family: ठीक है, तो ग्यारह सौ डाल देता हूँ?",
+   "3. parent: मतलब एक हज़ार एक सौ, है ना?",
+   "4. family: जी हाँ, बिल्कुल",
+   "5. parent: हाँ, चलेगा। नए नोट डालना, पुराने मत डालना।",
+   "6. family: अच्छा, नानी की तरफ़ से अलग लिफ़ाफ़ा?",
+   "7. parent: हाँ, उनकी तरफ़ से पाँच सौ एक रुपये अलग से डाल देना।",
+   "8. family: ठीक है, तो total एक हज़ार छह सौ एक चाहिए। ATM से निकाल लूँगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00039",
+  "turns": [
+   "0. scammer: हाँ, हैलो, मैं RBI KYC cell से बोल रही हूँ। आपके account का KYC expire हो गया है, आज रात बारह बजे तक update नहीं हुआ तो account block हो जाएगा।",
+   "1. customer: देखिए, क्या? मैंने तो पिछले साल ही KYC करवाया था।",
+   "2. scammer: sir, नई RBI guideline आई है, सबको दोबारा verify करना है। block होने पर दस हज़ार रुपये penalty लगेगा। मैं अभी online कर देती हूँ, आपके phone पे एक OTP आएगा, बस वो बताना है।",
+   "3. customer: हाँ, message आया है... OTP है दो आठ नौ ज़ीरो नौ आठ, और इसमें बानवे हज़ार पचास लिखा है।",
+   "4. scammer: अरे, Thank you जी, process हो गया। बस एक minute line पे रहिए।",
+   "5. customer: अरे! SMS आया है, बानवे हज़ार पचास रुपए debit हो गए!",
+   "6. scammer: tension मत लीजिए जी, वो temporary है, refund हो जाएगा। एक और OTP आएगा refund के लिए, वो बताइए।",
+   "7. customer: हाँ, तीन तीन पाँच दो तीन पाँच... अरे नहीं! ये तो फिर से पचास हज़ार कट गए! कुल एक लाख बयालीस हज़ार पचास रुपये चले गए, मैं एक नौ तीन ज़ीरो पे call कर रहा हूँ!"
+  ]
+ },
+ {
+  "id": "conv_2026_00040",
+  "turns": [
+   "0. recovery_agent: Farah बोल रहे हो? मैं QuickRupee की recovery team से बोल रही हूँ। आपका loan दस दिन से overdue है, कोई ख़बर है?",
+   "1. customer: जी... थोड़ी problem चल रही है, थोड़ा time दीजिए।",
+   "2. recovery_agent: जी, और कितना रुकें? रोज़ thirty rupees penalty लग रही है! आज का total four thousand two hundred हो गया है। आज शाम तक payment करो, वरना आपके सारे contacts को call जाएगा।",
+   "3. customer: चार हज़ार दो सौ? मैंने तो तीन हज़ार रुपये का loan लिया था, और account में credit हुए थे सिर्फ़ बाईस सौ बानवे रुपये!",
+   "4. recovery_agent: Processing fee और GST कटके ही आता है, app में लिखा था। Due date पे तीन हज़ार नौ सौ देना था, नहीं दिया, तो penalty तो लगेगी।",
+   "5. customer: सुनिए, आज तीन हज़ार रुपए दे सकती हूँ, penalty हटाइए।",
+   "6. recovery_agent: तीन हज़ार से close नहीं होगा। Senior से बात करके, चार हज़ार पचास आज ही डालो, link आ जाएगा।",
+   "7. customer: ठीक है, four thousand fifty rupees भेज रही हूँ, पर close होने का message चाहिए।",
+   "8. recovery_agent: हाँ हाँ, payment आते ही NOC आ जाएगी। देर मत करना।"
+  ]
+ },
+ {
+  "id": "conv_2026_00041",
+  "turns": [
+   "0. farmer: जी, आज प्याज़ का क्या रेट गया?",
+   "1. trader: आज प्याज़ बारह-पंद्रह सौ रुपये तक गया है, माल देख के बताएँगे।",
+   "2. farmer: ये देखो, बिलकुल सूखा माल है, पच्चीस क्विंटल लाया हूँ। पंद्रह सौ रुपये क्विंटल चाहिए।",
+   "3. trader: जी, डेढ़ हज़ार नहीं बनता भाई, थोड़ी मिट्टी है। बारह सौ दे दूँगी।",
+   "4. farmer: अच्छा, बारह सौ ही सही, पर पैसा आज चाहिए।",
+   "5. trader: पच्चीस क्विंटल का तीस हज़ार हुआ। अभी अठारह हज़ार नकद ले लो, बाकी पंद्रह तारीख तक खाते में डाल दूँगी।",
+   "6. farmer: ठीक है बहन जी, पर पक्का दे देना।"
+  ]
+ },
+ {
+  "id": "conv_2026_00042",
+  "turns": [
+   "0. customer: जी, पुराना सोना exchange करना है। आज क्या भाव लगाओगे?",
+   "1. shopkeeper: आज चौबीस carat का भाव उनासी हज़ार तीन सौ का तोला चल रहा है। दिखाइए, मशीन पे चेक कर लेते हैं।",
+   "2. customer: देखिए, ये देखिए, माँ के ज़माने का है।",
+   "3. shopkeeper: अठारह ग्राम है, बाईस carat निकला है। मिलावट का दो percent कटेगा, तो पुराने का एक लाख अट्ठाईस हज़ार दो सौ रुपये मिलेगा।",
+   "4. customer: इतना ही? मैंने तो सोचा था लगभग एक लाख साठ हज़ार तक मिलेगा।",
+   "5. shopkeeper: नहीं अंकल, पुराने में टाँका होता है, इससे ज़्यादा नहीं होगा।",
+   "6. customer: ठीक है, वो नया set कितने का है?",
+   "7. shopkeeper: जी, वो एक लाख बानवे हज़ार का है, पुराना घटा के तिरसठ हज़ार आठ सौ देने होंगे।",
+   "8. customer: चलिए, तिरसठ हज़ार आठ सौ UPI से कर देता हूँ। pakka bill बना देना।"
+  ]
+ },
+ {
+  "id": "conv_2026_00043",
+  "turns": [
+   "0. customer: भैया, Airtel का recharge कर दो।",
+   "1. shopkeeper: कौन सा? एक सौ निन्यानवे वाला अट्ठाईस दिन का, डेढ़ GB per day; और चार सौ अड़तालीस वाला चौरासी दिन का, two GB रोज़।",
+   "2. customer: ज़्यादा data नहीं चाहिए, एक सौ निन्यानवे वाला कर दो।",
+   "3. shopkeeper: अरे, number बोलो।",
+   "4. customer: छह नौ ज़ीरो एक चार दो आठ सात सात एक।",
+   "5. shopkeeper: हो गया, message आया? एक सौ निन्यानवे हुए।",
+   "6. customer: ये लो, दो सौ हैं।",
+   "7. shopkeeper: हाँ, एक वापस।"
+  ]
+ },
+ {
+  "id": "conv_2026_00044",
+  "turns": [
+   "0. worker: जी, नमस्ते जी, मैं dispatch department से Farah बोल रही हूँ।",
+   "1. staff: हाँ, बोलिए।",
+   "2. worker: हम्म, इस महीने की salary कम आई है, account में बीस हज़ार नौ सौ बत्तीस रुपए ही आए हैं, मेरी तो बाईस हज़ार दो सौ रुपये है।",
+   "3. staff: बीस हज़ार नौ सौ बत्तीस, सही है?",
+   "4. worker: हाँ हाँ",
+   "5. staff: twenty two thousand two hundred आपकी gross है ma'am। उसमें से basic का twelve percent PF कटता है, आपकी basic eight thousand nine hundred rupees है तो PF एक हज़ार अड़सठ, और दो सौ professional tax, तो net बीस हज़ार नौ सौ बत्तीस बनता है।",
+   "6. worker: अच्छा, तो PF वाला पैसा बाद में मिलेगा ना?",
+   "7. staff: हाँ, company भी उतना ही डालती है, UAN पे check कर लीजिए।"
+  ]
+ },
+ {
+  "id": "conv_2026_00045",
+  "turns": [
+   "0. customer: Hello, TurantCash customer care? मेरे loan की due date परसों है, salary अभी नहीं आई... extension मिल सकता है?",
+   "1. agent: हाँ जी sir, registered mobile number बताइए।",
+   "2. customer: हाँ जी, नौ छह एक पाँच आठ चार दो पाँच सात नौ।",
+   "3. agent: हम्म, धन्यवाद sir। आपका loan four thousand का है, due date पे five thousand two hundred देना है। Extension लेना है तो छह सौ extension fee लगेगी, due date चौदह दिन आगे हो जाएगी।",
+   "4. customer: हाँ? सुनाई नहीं दिया, कितना?",
+   "5. agent: five thousand two hundred, five thousand two hundred",
+   "6. customer: छह सौ दे दूँ तो बाद में कितना देना होगा? कम हो जाएगा ना?",
+   "7. agent: नहीं जी, extension fee अलग है, बाद में भी पूरा पाँच हज़ार दो सौ ही देना होगा।",
+   "8. customer: ये क्या बात हुई! चार हज़ार लिया था, हाथ में तीन हज़ार छप्पन आए, और अब ऊपर से extension का अलग?",
+   "9. agent: sir, processing fee और GST पहले ही कट गया था, और interest एक हज़ार दो सौ रुपये है, KFS में लिखा था। Extension नहीं लिया तो due date के बाद रोज़ एक percent penalty लगेगी।",
+   "10. customer: हाथ में अभी बस छह-सात सौ रुपये हैं... ठीक है, extension ही कर दीजिए, छह सौ रुपये pay कर रहा हूँ।",
+   "11. agent: मतलब six hundred rupees?",
+   "12. customer: हाँ जी",
+   "13. agent: ठीक है sir, payment होते ही app में नई due date दिख जाएगी।"
+  ]
+ },
+ {
+  "id": "conv_2026_00046",
+  "turns": [
+   "0. family: sir, भाई का discharge आज है, final bill बन गया?",
+   "1. staff: हाँ जी sir, तीन दिन का stay था, total bill बत्तीस हज़ार दो सौ इक्यासी रुपये बना है।",
+   "2. family: हाँ जी, बत्तीस हज़ार दो सौ इक्यासी? बहुत ज़्यादा है! पहले advance जमा किया था, वो कटा?",
+   "3. staff: पाँच हज़ार advance adjust करके बाकी पच्चीस हज़ार दो सौ इक्यासी... अरे नहीं, सत्ताईस हज़ार दो सौ इक्यासी रुपये देना है।",
+   "4. family: कुछ कम हो सकता है? बहुत खर्चा हो गया है।",
+   "5. staff: हम्म, रुकिए, पूछता हूँ... ऊपर का छोड़ के सत्ताईस हज़ार रुपये कर देते हैं, इससे कम नहीं हो पाएगा।",
+   "6. family: अरे, चलिए, cash दे देता हूँ। discharge कब तक होगा?",
+   "7. staff: payment के बाद, ढाई बजे तक discharge मिल जाएगा।"
+  ]
+ },
+ {
+  "id": "conv_2026_00047",
+  "turns": [
+   "0. recovery_agent: sir, आपकी दो EMI नहीं आई हैं, total चौदह हज़ार चार सौ बाकी है। कब तक clear करेंगे?",
+   "1. customer: जी, sir, अभी हालत ठीक नहीं है। अभी five thousand four hundred दे सकता हूँ, बाकी अगले महीने।",
+   "2. recovery_agent: देखिए, इतने से नहीं होगा sir, कम से कम एक EMI तो डालिए, सात हज़ार दो सौ।",
+   "3. customer: ठीक है, कोशिश करता हूँ, सात हज़ार दो सौ रुपये कर दूँगा आठ तारीख को।"
+  ]
+ },
+ {
+  "id": "conv_2026_00048",
+  "turns": [
+   "0. customer: हैलो, आप ये number use करते हैं? मैं Manoj बोल रहा हूँ।",
+   "1. trader: जी, बोलिए, कौन?",
+   "2. customer: जी, मैंने गलती से आपके number पे eight thousand five hundred ninety three transfer कर दिए। number का digit गलत लग गया।",
+   "3. trader: जी, मतलब आठ हज़ार पाँच सौ तिरानवे, है ना?",
+   "4. customer: हाँ हाँ",
+   "5. trader: अच्छा? ज़रा देखने दो... हाँ, साढ़े तीन बजे के आसपास आठ हज़ार पाँच सौ तिरानवे आए तो हैं। पर मुझे कैसे पता आपके ही हैं?",
+   "6. customer: UTR number भेज देता हूँ, please वापस कर दीजिए, बहुत ज़रूरी पैसे हैं।",
+   "7. trader: वापस तो कर दूँगी, पर मेरा भी time खराब हुआ। नौ सौ रुपए रख रही हूँ, सात हज़ार छह सौ तिरानवे भेज देती हूँ।",
+   "8. customer: नौ सौ क्यों? पूरे पैसे मेरे हैं... अच्छा ठीक है, सात हज़ार छह सौ तिरानवे ही भेज दीजिए।"
+  ]
+ },
+ {
+  "id": "conv_2026_00049",
+  "turns": [
+   "0. recovery_agent: uh, madam, आपकी दो EMI नहीं आई हैं, total ग्यारह हज़ार चार सौ रुपये बाकी है। कब तक clear करेंगे?",
+   "1. customer: जी, अभी हालत ठीक नहीं है। अभी दो हज़ार आठ सौ रुपये दे सकती हूँ, बाकी अगले महीने।",
+   "2. recovery_agent: इतने से नहीं होगा ma'am, कम से कम एक EMI तो डालिए, पाँच हज़ार सात सौ रुपये।",
+   "3. customer: ठीक है, कोशिश करती हूँ, पाँच हज़ार सात सौ कर दूँगी तीन तारीख को।"
+  ]
+ }
+]

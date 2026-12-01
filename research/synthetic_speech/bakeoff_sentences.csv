@@ -1,0 +1,21 @@
+case_id,scenario,text,intended_amounts_inr
+T01,emi_reminder,"हाँ sir, आपका EMI इस month का चार हज़ार पाँच सौ रुपये due है।",4500
+T02,shop_bargain,"भैया, ये वाला कितने का है? अच्छा डेढ़ सौ का, last price बोलो ना।",150
+T03,refund,"Madam, refund का amount दो हज़ार चार सौ पचास है, वो पाँच से सात दिन में आ जाएगा।",2450
+T04,upi_complaint,"मैंने GPay पे बारह सौ रुपये भेजे थे, अभी तक credit नहीं हुआ।",1200
+T05,english_amount,"Total bill thirty six fifty हुआ, I mean three thousand six hundred fifty.",3650|3650
+T06,credit_card,"Sir आपका outstanding एक लाख बीस हज़ार है, minimum due साढ़े तीन हज़ार।",120000|3500
+T07,correction,"नहीं नहीं, पच्चीस सौ नहीं, पंद्रह सौ बोला मैंने।",2500|1500
+T08,recharge,"Recharge कितने का करूँ? दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला?",239|299
+T09,rent_english,"ok so the rent is fifteen thousand rupees, plus maintenance two thousand extra.",15000|2000
+T10,auto_fare,"भैया, आज का भाड़ा तीन सौ अस्सी रुपये हुआ, चलो साढ़े तीन सौ दे दो।",380|350
+T11,loan,"Loan amount पाँच लाख का approve हुआ है, processing fee ढाई हज़ार कटेगा।",500000|2500
+T12,fraud,"Card से नौ सौ निन्यानवे रुपये का transaction हुआ जो मैंने नहीं किया।",999
+T13,collections,"Sir, बस सवा दो हज़ार और pay कर दीजिए, फिर account clear।",2250
+T14,salary,"Salary इस बार अड़तीस हज़ार आई, last month चालीस हज़ार थी।",38000|40000
+T15,order_numbers,"Order number सात आठ दो नौ है, और amount छह सौ सत्तर रुपये।",670
+T16,cashback,"हाँ जी, cashback पचहत्तर रुपये का मिलेगा, within twenty four hours।",75
+T17,insurance,"Premium yearly अठारह हज़ार नौ सौ है, monthly लोगे तो पंद्रह सौ अस्सी।",18900|1580
+T18,cash_change,"भैया change नहीं है, पाँच सौ का note है, चार सौ बीस काट लो।",500|420
+T19,english_sms,"Bill payment of one thousand two hundred and forty rupees was successful.",1240
+T20,food_order,"अरे यार, पौने दो सौ का pizza और ऊपर से delivery चालीस रुपये।",175|40

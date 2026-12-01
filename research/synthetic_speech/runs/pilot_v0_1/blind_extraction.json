@@ -1,0 +1,1830 @@
+{
+ "conv_2026_00000": [
+  {
+   "turn": 1,
+   "text": "तीन सौ बाईस",
+   "value": 322
+  },
+  {
+   "turn": 1,
+   "text": "चार सौ इकतीस",
+   "value": 431
+  },
+  {
+   "turn": 4,
+   "text": "पचासी",
+   "value": 85
+  },
+  {
+   "turn": 4,
+   "text": "चौबीस",
+   "value": 24
+  },
+  {
+   "turn": 8,
+   "text": "चौबीस",
+   "value": 24
+  }
+ ],
+ "conv_2026_00001": [
+  {
+   "turn": 1,
+   "text": "बीस",
+   "value": 20
+  },
+  {
+   "turn": 2,
+   "text": "twenty",
+   "value": 20
+  },
+  {
+   "turn": 4,
+   "text": "बीस",
+   "value": 20
+  },
+  {
+   "turn": 4,
+   "text": "ten",
+   "value": 10
+  },
+  {
+   "turn": 5,
+   "text": "दस",
+   "value": 10
+  },
+  {
+   "turn": 5,
+   "text": "पंद्रह",
+   "value": 15
+  },
+  {
+   "turn": 7,
+   "text": "पैंतालीस",
+   "value": 45
+  },
+  {
+   "turn": 8,
+   "text": "पचास",
+   "value": 50
+  },
+  {
+   "turn": 9,
+   "text": "पाँच",
+   "value": 5
+  }
+ ],
+ "conv_2026_00002": [
+  {
+   "turn": 1,
+   "text": "दो हज़ार नब्बे",
+   "value": 2090
+  },
+  {
+   "turn": 3,
+   "text": "आठ सौ",
+   "value": 800
+  },
+  {
+   "turn": 3,
+   "text": "दो हज़ार आठ सौ नब्बे",
+   "value": 2890
+  },
+  {
+   "turn": 4,
+   "text": "बारह सौ",
+   "value": 1200
+  },
+  {
+   "turn": 5,
+   "text": "सोलह सौ नब्बे",
+   "value": 1690
+  }
+ ],
+ "conv_2026_00003": [
+  {
+   "turn": 1,
+   "text": "तीस",
+   "value": 30
+  },
+  {
+   "turn": 2,
+   "text": "तीस",
+   "value": 30
+  },
+  {
+   "turn": 2,
+   "text": "बीस",
+   "value": 20
+  },
+  {
+   "turn": 3,
+   "text": "तीस",
+   "value": 30
+  },
+  {
+   "turn": 5,
+   "text": "एक सौ अट्ठावन",
+   "value": 158
+  },
+  {
+   "turn": 5,
+   "text": "तीस",
+   "value": 30
+  },
+  {
+   "turn": 5,
+   "text": "एक सौ अट्ठानवे",
+   "value": 198
+  },
+  {
+   "turn": 5,
+   "text": "एक सौ अट्ठासी",
+   "value": 188
+  }
+ ],
+ "conv_2026_00004": [
+  {
+   "turn": 1,
+   "text": "नब्बे हज़ार",
+   "value": 90000
+  },
+  {
+   "turn": 1,
+   "text": "इक्कीस हज़ार",
+   "value": 21000
+  },
+  {
+   "turn": 1,
+   "text": "ग्यारह सौ इक्कीस",
+   "value": 1121
+  },
+  {
+   "turn": 2,
+   "text": "इक्कीस हज़ार",
+   "value": 21000
+  },
+  {
+   "turn": 5,
+   "text": "इक्कीस हज़ार",
+   "value": 21000
+  },
+  {
+   "turn": 7,
+   "text": "सड़सठ हज़ार आठ सौ उनासी",
+   "value": 67879
+  }
+ ],
+ "conv_2026_00005": [
+  {
+   "turn": 1,
+   "text": "one hundred eighteen",
+   "value": 118
+  },
+  {
+   "turn": 4,
+   "text": "तीन हज़ार",
+   "value": 3000
+  },
+  {
+   "turn": 4,
+   "text": "एक सौ",
+   "value": 100
+  },
+  {
+   "turn": 4,
+   "text": "एक सौ अठारह",
+   "value": 118
+  },
+  {
+   "turn": 5,
+   "text": "पंद्रह-बीस सौ",
+   "min": 1500,
+   "max": 2000
+  },
+  {
+   "turn": 6,
+   "text": "एक सौ अठारह",
+   "value": 118
+  },
+  {
+   "turn": 7,
+   "text": "तीन हज़ार",
+   "value": 3000
+  }
+ ],
+ "conv_2026_00006": [
+  {
+   "turn": 0,
+   "text": "two lakh",
+   "value": 200000
+  },
+  {
+   "turn": 2,
+   "text": "नौ हज़ार तीन सौ बाईस",
+   "value": 9322
+  },
+  {
+   "turn": 4,
+   "text": "four thousand",
+   "value": 4000
+  },
+  {
+   "turn": 6,
+   "text": "four thousand seven hundred twenty",
+   "value": 4720
+  },
+  {
+   "turn": 6,
+   "text": "एक लाख पंचानवे हज़ार दो सौ अस्सी",
+   "value": 195280
+  }
+ ],
+ "conv_2026_00007": [
+  {
+   "turn": 0,
+   "text": "एक हज़ार एक सौ निन्यानवे",
+   "value": 1199
+  },
+  {
+   "turn": 1,
+   "text": "ग्यारह सौ निन्यानवे",
+   "value": 1199
+  },
+  {
+   "turn": 1,
+   "text": "एक हज़ार एक सौ नवासी",
+   "value": 1189
+  },
+  {
+   "turn": 2,
+   "text": "दस",
+   "value": 10
+  },
+  {
+   "turn": 3,
+   "text": "डेढ़ हज़ार",
+   "value": 1500
+  },
+  {
+   "turn": 4,
+   "text": "तीन सौ एक",
+   "value": 301
+  }
+ ],
+ "conv_2026_00008": [
+  {
+   "turn": 3,
+   "text": "two lakh",
+   "value": 200000
+  },
+  {
+   "turn": 5,
+   "text": "ninety six thousand nine hundred eighty nine",
+   "value": 96989
+  },
+  {
+   "turn": 7,
+   "text": "ninety six thousand nine hundred eighty nine",
+   "value": 96989
+  },
+  {
+   "turn": 9,
+   "text": "three hundred seventy seven",
+   "value": 377
+  },
+  {
+   "turn": 9,
+   "text": "सत्तानवे हज़ार तीन सौ छियासठ",
+   "value": 97366
+  },
+  {
+   "turn": 10,
+   "text": "सत्तानवे हज़ार तीन सौ छियासठ",
+   "value": 97366
+  },
+  {
+   "turn": 12,
+   "text": "सत्तानवे हज़ार तीन सौ छियासठ",
+   "value": 97366
+  }
+ ],
+ "conv_2026_00009": [
+  {
+   "turn": 0,
+   "text": "पच्चीस हज़ार छह सौ",
+   "value": 25600
+  },
+  {
+   "turn": 1,
+   "text": "नौ हज़ार छह सौ",
+   "value": 9600
+  },
+  {
+   "turn": 2,
+   "text": "बारह हज़ार आठ सौ",
+   "value": 12800
+  },
+  {
+   "turn": 3,
+   "text": "बारह हज़ार आठ सौ",
+   "value": 12800
+  }
+ ],
+ "conv_2026_00010": [
+  {
+   "turn": 0,
+   "text": "अड़तीस सौ",
+   "value": 3800
+  },
+  {
+   "turn": 1,
+   "text": "हज़ार",
+   "value": 1000
+  },
+  {
+   "turn": 2,
+   "text": "पच्चीस सौ",
+   "value": 2500
+  },
+  {
+   "turn": 3,
+   "text": "ढाई हज़ार",
+   "value": 2500
+  },
+  {
+   "turn": 3,
+   "text": "दो हज़ार",
+   "value": 2000
+  },
+  {
+   "turn": 4,
+   "text": "अठारह सौ",
+   "value": 1800
+  }
+ ],
+ "conv_2026_00011": [
+  {
+   "turn": 0,
+   "text": "two lakh",
+   "value": 200000
+  },
+  {
+   "turn": 2,
+   "text": "सोलह हज़ार छह सौ सड़सठ",
+   "value": 16667
+  },
+  {
+   "turn": 3,
+   "text": "सोलह हज़ार छह सौ सड़सठ",
+   "value": 16667
+  },
+  {
+   "turn": 7,
+   "text": "आठ हज़ार पाँच सौ",
+   "value": 8500
+  },
+  {
+   "turn": 8,
+   "text": "साढ़े आठ हज़ार",
+   "value": 8500
+  },
+  {
+   "turn": 8,
+   "text": "साढ़े बारह हज़ार",
+   "value": 12500
+  },
+  {
+   "turn": 9,
+   "text": "साढ़े बारह हज़ार",
+   "value": 12500
+  },
+  {
+   "turn": 9,
+   "text": "साढ़े दस हज़ार",
+   "value": 10500
+  },
+  {
+   "turn": 10,
+   "text": "साढ़े दस हज़ार",
+   "value": 10500
+  }
+ ],
+ "conv_2026_00012": [
+  {
+   "turn": 3,
+   "text": "चौंतीस रुपये किलो",
+   "value": 34
+  },
+  {
+   "turn": 4,
+   "text": "अट्ठाईस",
+   "value": 28
+  },
+  {
+   "turn": 5,
+   "text": "पाँच सौ बहत्तर",
+   "value": 572
+  },
+  {
+   "turn": 5,
+   "text": "पाँच सौ बाईस",
+   "value": 522
+  },
+  {
+   "turn": 6,
+   "text": "दो रुपए",
+   "value": 2
+  },
+  {
+   "turn": 6,
+   "text": "पाँच सौ बीस",
+   "value": 520
+  }
+ ],
+ "conv_2026_00013": [
+  {
+   "turn": 0,
+   "text": "तीन हज़ार पाँच सौ",
+   "value": 3500
+  },
+  {
+   "turn": 1,
+   "text": "साढ़े तीन हज़ार",
+   "value": 3500
+  },
+  {
+   "turn": 1,
+   "text": "three thousand",
+   "value": 3000
+  },
+  {
+   "turn": 1,
+   "text": "तैंतीस सौ",
+   "value": 3300
+  },
+  {
+   "turn": 2,
+   "text": "तैंतीस सौ",
+   "value": 3300
+  },
+  {
+   "turn": 3,
+   "text": "तीन हज़ार तीन सौ",
+   "value": 3300
+  },
+  {
+   "turn": 4,
+   "text": "तीन हज़ार तीन सौ",
+   "value": 3300
+  },
+  {
+   "turn": 6,
+   "text": "एक हज़ार",
+   "value": 1000
+  },
+  {
+   "turn": 7,
+   "text": "पाँच सौ",
+   "value": 500
+  }
+ ],
+ "conv_2026_00014": [
+  {
+   "turn": 2,
+   "text": "सात सौ सोलह",
+   "value": 716
+  },
+  {
+   "turn": 2,
+   "text": "चौदह सौ बत्तीस",
+   "value": 1432
+  },
+  {
+   "turn": 3,
+   "text": "साढ़े तीन सौ",
+   "value": 350
+  },
+  {
+   "turn": 4,
+   "text": "seven hundred sixteen",
+   "value": 716
+  },
+  {
+   "turn": 5,
+   "text": "सात सौ सोलह",
+   "value": 716
+  }
+ ],
+ "conv_2026_00015": [
+  {
+   "turn": 3,
+   "text": "सात हज़ार चार सौ सत्तर",
+   "value": 7470
+  },
+  {
+   "turn": 3,
+   "text": "पचपन हज़ार",
+   "value": 55000
+  },
+  {
+   "turn": 4,
+   "text": "पचास हज़ार",
+   "value": 50000
+  },
+  {
+   "turn": 7,
+   "text": "पचास हज़ार",
+   "value": 50000
+  },
+  {
+   "turn": 7,
+   "text": "पाँच सौ",
+   "value": 500
+  },
+  {
+   "turn": 9,
+   "text": "पाँच सौ",
+   "value": 500
+  }
+ ],
+ "conv_2026_00016": [
+  {
+   "turn": 2,
+   "text": "fourteen thousand eighty nine",
+   "value": 14089
+  },
+  {
+   "turn": 3,
+   "text": "चौदह हज़ार नवासी",
+   "value": 14089
+  },
+  {
+   "turn": 5,
+   "text": "one thousand four hundred",
+   "value": 1400
+  },
+  {
+   "turn": 5,
+   "text": "बारह हज़ार छह सौ नवासी",
+   "value": 12689
+  },
+  {
+   "turn": 6,
+   "text": "fourteen hundred",
+   "value": 1400
+  },
+  {
+   "turn": 6,
+   "text": "बारह हज़ार छह सौ नवासी",
+   "value": 12689
+  }
+ ],
+ "conv_2026_00017": [
+  {
+   "turn": 1,
+   "text": "सोलह हज़ार",
+   "value": 16000
+  },
+  {
+   "turn": 2,
+   "text": "fifteen thousand five hundred forty three",
+   "value": 15543
+  },
+  {
+   "turn": 2,
+   "text": "डेढ़ करोड़",
+   "value": 15000000
+  },
+  {
+   "turn": 4,
+   "text": "तेरह-चौदह सौ",
+   "min": 1300,
+   "max": 1400
+  },
+  {
+   "turn": 4,
+   "text": "thirteen hundred forty seven",
+   "value": 1347
+  },
+  {
+   "turn": 5,
+   "text": "तेरह सौ सैंतालीस",
+   "value": 1347
+  }
+ ],
+ "conv_2026_00018": [
+  {
+   "turn": 1,
+   "text": "साढ़े सात हज़ार",
+   "value": 7500
+  },
+  {
+   "turn": 2,
+   "text": "साढ़े सात हज़ार",
+   "value": 7500
+  },
+  {
+   "turn": 6,
+   "text": "साढ़े सात हज़ार",
+   "value": 7500
+  },
+  {
+   "turn": 6,
+   "text": "seven thousand five hundred",
+   "value": 7500
+  },
+  {
+   "turn": 7,
+   "text": "बत्तीस सौ सत्तासी",
+   "value": 3287
+  },
+  {
+   "turn": 8,
+   "text": "one hundred",
+   "value": 100
+  }
+ ],
+ "conv_2026_00019": [
+  {
+   "turn": 1,
+   "text": "चौबीस सौ पचासी",
+   "value": 2485
+  },
+  {
+   "turn": 2,
+   "text": "चौबीस सौ पचासी",
+   "value": 2485
+  },
+  {
+   "turn": 2,
+   "text": "पच्चीस सौ पचासी",
+   "value": 2585
+  },
+  {
+   "turn": 3,
+   "text": "पच्चीस सौ पचासी",
+   "value": 2585
+  },
+  {
+   "turn": 5,
+   "text": "अड़तीस हज़ार सात सौ पचहत्तर",
+   "value": 38775
+  },
+  {
+   "turn": 7,
+   "text": "पंद्रह हज़ार",
+   "value": 15000
+  }
+ ],
+ "conv_2026_00020": [
+  {
+   "turn": 1,
+   "text": "सत्रह हज़ार पाँच सौ उनहत्तर",
+   "value": 17569
+  },
+  {
+   "turn": 2,
+   "text": "सत्रह हज़ार पाँच सौ उनहत्तर",
+   "value": 17569
+  },
+  {
+   "turn": 8,
+   "text": "सौ",
+   "value": 100
+  },
+  {
+   "turn": 8,
+   "text": "तीन सौ",
+   "value": 300
+  },
+  {
+   "turn": 9,
+   "text": "seventeen thousand five hundred sixty nine",
+   "value": 17569
+  },
+  {
+   "turn": 9,
+   "text": "three hundred",
+   "value": 300
+  },
+  {
+   "turn": 9,
+   "text": "सत्रह हज़ार आठ सौ उनहत्तर",
+   "value": 17869
+  }
+ ],
+ "conv_2026_00021": [
+  {
+   "turn": 1,
+   "text": "पच्चीस हज़ार सात सौ",
+   "value": 25700
+  },
+  {
+   "turn": 5,
+   "text": "इक्यावन हज़ार चार सौ",
+   "value": 51400
+  },
+  {
+   "turn": 5,
+   "text": "पाँच हज़ार एक सौ चालीस",
+   "value": 5140
+  },
+  {
+   "turn": 5,
+   "text": "तिरपन हज़ार दो सौ छत्तीस",
+   "value": 53236
+  },
+  {
+   "turn": 5,
+   "text": "अट्ठावन हज़ार दो सौ छत्तीस",
+   "value": 58236
+  },
+  {
+   "turn": 7,
+   "text": "छप्पन हज़ार छह सौ",
+   "value": 56600
+  }
+ ],
+ "conv_2026_00022": [
+  {
+   "turn": 1,
+   "text": "sixty four thousand nineteen",
+   "value": 64019
+  },
+  {
+   "turn": 2,
+   "text": "पाँच-छह हज़ार",
+   "min": 5000,
+   "max": 6000
+  },
+  {
+   "turn": 3,
+   "text": "सैंतीस हज़ार",
+   "value": 37000
+  },
+  {
+   "turn": 5,
+   "text": "thirty k",
+   "value": 30000
+  },
+  {
+   "turn": 5,
+   "text": "thirty five thousand four hundred forty",
+   "value": 35440
+  },
+  {
+   "turn": 6,
+   "text": "thirty seven k",
+   "value": 37000
+  },
+  {
+   "turn": 6,
+   "text": "पैंतीस हज़ार चार सौ चालीस",
+   "value": 35440
+  },
+  {
+   "turn": 7,
+   "text": "सैंतीस हज़ार",
+   "value": 37000
+  }
+ ],
+ "conv_2026_00023": [
+  {
+   "turn": 3,
+   "text": "चार हज़ार चार सौ",
+   "value": 4400
+  },
+  {
+   "turn": 3,
+   "text": "तेरह हज़ार दो सौ",
+   "value": 13200
+  },
+  {
+   "turn": 5,
+   "text": "आठ हज़ार",
+   "value": 8000
+  },
+  {
+   "turn": 5,
+   "text": "पाँच हज़ार दो सौ",
+   "value": 5200
+  },
+  {
+   "turn": 5,
+   "text": "पचास",
+   "value": 50
+  },
+  {
+   "turn": 6,
+   "text": "आठ हज़ार",
+   "value": 8000
+  }
+ ],
+ "conv_2026_00024": [
+  {
+   "turn": 3,
+   "text": "साढ़े छह सौ",
+   "value": 650
+  },
+  {
+   "turn": 4,
+   "text": "साढ़े छह सौ",
+   "value": 650
+  },
+  {
+   "turn": 4,
+   "text": "छह सौ",
+   "value": 600
+  },
+  {
+   "turn": 5,
+   "text": "छह सौ",
+   "value": 600
+  },
+  {
+   "turn": 7,
+   "text": "अड़तालीस हज़ार",
+   "value": 48000
+  },
+  {
+   "turn": 7,
+   "text": "चौबीस हज़ार",
+   "value": 24000
+  }
+ ],
+ "conv_2026_00025": [
+  {
+   "turn": 0,
+   "text": "दो हज़ार चार सौ सोलह",
+   "value": 2416
+  },
+  {
+   "turn": 1,
+   "text": "चौबीस सौ सोलह",
+   "value": 2416
+  },
+  {
+   "turn": 1,
+   "text": "one thousand four hundred",
+   "value": 1400
+  },
+  {
+   "turn": 4,
+   "text": "six hundred thirty seven",
+   "value": 637
+  },
+  {
+   "turn": 5,
+   "text": "छह सौ सैंतीस",
+   "value": 637
+  },
+  {
+   "turn": 6,
+   "text": "पचास रुपये",
+   "value": 50
+  }
+ ],
+ "conv_2026_00026": [
+  {
+   "turn": 1,
+   "text": "बारह हज़ार एक सौ",
+   "value": 12100
+  },
+  {
+   "turn": 1,
+   "text": "one point four five crore",
+   "value": 14500000
+  },
+  {
+   "turn": 2,
+   "text": "one crore",
+   "value": 10000000
+  },
+  {
+   "turn": 2,
+   "text": "एक करोड़ बीस लाख",
+   "value": 12000000
+  },
+  {
+   "turn": 3,
+   "text": "एक करोड़ बीस लाख",
+   "value": 12000000
+  },
+  {
+   "turn": 3,
+   "text": "एक करोड़ तीस लाख",
+   "value": 13000000
+  },
+  {
+   "turn": 5,
+   "text": "पाँच लाख",
+   "value": 500000
+  }
+ ],
+ "conv_2026_00027": [
+  {
+   "turn": 0,
+   "text": "thirty five thousand five hundred",
+   "value": 35500
+  },
+  {
+   "turn": 1,
+   "text": "आठ लाख सत्तर हज़ार",
+   "value": 870000
+  },
+  {
+   "turn": 2,
+   "text": "eleven lakh thirty thousand",
+   "value": 1130000
+  },
+  {
+   "turn": 2,
+   "text": "one lakh fifty seven thousand",
+   "value": 157000
+  },
+  {
+   "turn": 5,
+   "text": "पैंसठ हज़ार",
+   "value": 65000
+  },
+  {
+   "turn": 6,
+   "text": "पैंसठ हज़ार",
+   "value": 65000
+  }
+ ],
+ "conv_2026_00028": [
+  {
+   "turn": 0,
+   "text": "two lakh seventy six thousand",
+   "value": 276000
+  },
+  {
+   "turn": 0,
+   "text": "दो लाख छियानवे हज़ार",
+   "value": 296000
+  },
+  {
+   "turn": 2,
+   "text": "one point three five lakh",
+   "value": 135000
+  },
+  {
+   "turn": 3,
+   "text": "एक लाख पैंतीस हज़ार",
+   "value": 135000
+  },
+  {
+   "turn": 3,
+   "text": "पैंतालीस हज़ार",
+   "value": 45000
+  },
+  {
+   "turn": 4,
+   "text": "नब्बे हज़ार",
+   "value": 90000
+  },
+  {
+   "turn": 5,
+   "text": "नब्बे हज़ार",
+   "value": 90000
+  },
+  {
+   "turn": 5,
+   "text": "अड़सठ हज़ार",
+   "value": 68000
+  },
+  {
+   "turn": 6,
+   "text": "अड़सठ हज़ार",
+   "value": 68000
+  },
+  {
+   "turn": 8,
+   "text": "चौंतीस हज़ार",
+   "value": 34000
+  },
+  {
+   "turn": 8,
+   "text": "चौंतीस हज़ार",
+   "value": 34000
+  }
+ ],
+ "conv_2026_00029": [
+  {
+   "turn": 2,
+   "text": "अट्ठाईस हज़ार सात सौ तिहत्तर",
+   "value": 28773
+  },
+  {
+   "turn": 2,
+   "text": "चौदह सौ उनतालीस",
+   "value": 1439
+  },
+  {
+   "turn": 4,
+   "text": "twenty eight thousand seven hundred seventy three",
+   "value": 28773
+  },
+  {
+   "turn": 6,
+   "text": "eight hundred twenty",
+   "value": 820
+  },
+  {
+   "turn": 7,
+   "text": "साढ़े ग्यारह हज़ार",
+   "value": 11500
+  },
+  {
+   "turn": 8,
+   "text": "सत्रह हज़ार दो सौ तिहत्तर",
+   "value": 17273
+  }
+ ],
+ "conv_2026_00030": [
+  {
+   "turn": 2,
+   "text": "ten lakh",
+   "value": 1000000
+  },
+  {
+   "turn": 2,
+   "text": "ढाई लाख",
+   "value": 250000
+  },
+  {
+   "turn": 2,
+   "text": "चार हज़ार",
+   "value": 4000
+  },
+  {
+   "turn": 4,
+   "text": "बीस हज़ार",
+   "value": 20000
+  },
+  {
+   "turn": 4,
+   "text": "सोलह हज़ार",
+   "value": 16000
+  }
+ ],
+ "conv_2026_00031": [
+  {
+   "turn": 2,
+   "text": "twenty two thousand eight hundred ninety",
+   "value": 22890
+  },
+  {
+   "turn": 4,
+   "text": "पाँच सौ",
+   "value": 500
+  },
+  {
+   "turn": 4,
+   "text": "twenty three thousand three hundred ninety",
+   "value": 23390
+  }
+ ],
+ "conv_2026_00032": [
+  {
+   "turn": 3,
+   "text": "एक लाख सत्तर हज़ार",
+   "value": 170000
+  },
+  {
+   "turn": 3,
+   "text": "three lakh",
+   "value": 300000
+  },
+  {
+   "turn": 4,
+   "text": "पौने तीन लाख",
+   "value": 275000
+  },
+  {
+   "turn": 5,
+   "text": "fifty thousand",
+   "value": 50000
+  },
+  {
+   "turn": 6,
+   "text": "पचास हज़ार",
+   "value": 50000
+  },
+  {
+   "turn": 6,
+   "text": "सवा दो लाख",
+   "value": 225000
+  },
+  {
+   "turn": 7,
+   "text": "fifty thousand",
+   "value": 50000
+  },
+  {
+   "turn": 8,
+   "text": "सवा दो लाख",
+   "value": 225000
+  }
+ ],
+ "conv_2026_00033": [
+  {
+   "turn": 1,
+   "text": "साढ़े तेईस हज़ार",
+   "value": 23500
+  },
+  {
+   "turn": 2,
+   "text": "साढ़े तेईस हज़ार",
+   "value": 23500
+  },
+  {
+   "turn": 4,
+   "text": "seventy thousand five hundred",
+   "value": 70500
+  },
+  {
+   "turn": 4,
+   "text": "साढ़े इक्कीस हज़ार",
+   "value": 21500
+  },
+  {
+   "turn": 5,
+   "text": "इक्कीस हज़ार पाँच सौ",
+   "value": 21500
+  },
+  {
+   "turn": 5,
+   "text": "तैंतालीस हज़ार",
+   "value": 43000
+  }
+ ],
+ "conv_2026_00034": [
+  {
+   "turn": 1,
+   "text": "सात सौ",
+   "value": 700
+  },
+  {
+   "turn": 1,
+   "text": "साढ़े पाँच सौ",
+   "value": 550
+  },
+  {
+   "turn": 2,
+   "text": "सात सौ",
+   "value": 700
+  },
+  {
+   "turn": 2,
+   "text": "साढ़े पाँच सौ",
+   "value": 550
+  },
+  {
+   "turn": 3,
+   "text": "पाँच सौ पचास",
+   "value": 550
+  },
+  {
+   "turn": 3,
+   "text": "सात सौ",
+   "value": 700
+  },
+  {
+   "turn": 4,
+   "text": "पौने चार हज़ार",
+   "value": 3750
+  },
+  {
+   "turn": 5,
+   "text": "एक हज़ार",
+   "value": 1000
+  }
+ ],
+ "conv_2026_00035": [
+  {
+   "turn": 1,
+   "text": "छब्बीस हज़ार",
+   "value": 26000
+  },
+  {
+   "turn": 2,
+   "text": "पंद्रह से बीस हज़ार",
+   "min": 15000,
+   "max": 20000
+  },
+  {
+   "turn": 3,
+   "text": "चौबीस हज़ार",
+   "value": 24000
+  },
+  {
+   "turn": 4,
+   "text": "twenty four thousand",
+   "value": 24000
+  },
+  {
+   "turn": 4,
+   "text": "बाईस हज़ार",
+   "value": 22000
+  },
+  {
+   "turn": 5,
+   "text": "बाईस हज़ार",
+   "value": 22000
+  },
+  {
+   "turn": 5,
+   "text": "आठ सौ",
+   "value": 800
+  }
+ ],
+ "conv_2026_00036": [
+  {
+   "turn": 1,
+   "text": "तीन सौ अठारह",
+   "value": 318
+  },
+  {
+   "turn": 4,
+   "text": "forty nine",
+   "value": 49
+  },
+  {
+   "turn": 5,
+   "text": "उनचास",
+   "value": 49
+  },
+  {
+   "turn": 5,
+   "text": "बीस रुपये",
+   "value": 20
+  },
+  {
+   "turn": 5,
+   "text": "उनहत्तर",
+   "value": 69
+  },
+  {
+   "turn": 6,
+   "text": "one hundred",
+   "value": 100
+  },
+  {
+   "turn": 8,
+   "text": "उनचास",
+   "value": 49
+  }
+ ],
+ "conv_2026_00037": [
+  {
+   "turn": 1,
+   "text": "sixty thousand one hundred fifteen",
+   "value": 60115
+  },
+  {
+   "turn": 2,
+   "text": "साठ हज़ार एक सौ पंद्रह",
+   "value": 60115
+  },
+  {
+   "turn": 3,
+   "text": "ten thousand",
+   "value": 10000
+  },
+  {
+   "turn": 3,
+   "text": "fifty thousand one hundred fifteen",
+   "value": 50115
+  },
+  {
+   "turn": 5,
+   "text": "one hundred fifteen",
+   "value": 115
+  },
+  {
+   "turn": 5,
+   "text": "पचास हज़ार",
+   "value": 50000
+  }
+ ],
+ "conv_2026_00038": [
+  {
+   "turn": 1,
+   "text": "पाँच सौ एक से ग्यारह सौ",
+   "min": 501,
+   "max": 1100
+  },
+  {
+   "turn": 2,
+   "text": "ग्यारह सौ",
+   "value": 1100
+  },
+  {
+   "turn": 3,
+   "text": "एक हज़ार एक सौ",
+   "value": 1100
+  },
+  {
+   "turn": 7,
+   "text": "पाँच सौ एक",
+   "value": 501
+  },
+  {
+   "turn": 8,
+   "text": "एक हज़ार छह सौ एक",
+   "value": 1601
+  }
+ ],
+ "conv_2026_00039": [
+  {
+   "turn": 2,
+   "text": "दस हज़ार",
+   "value": 10000
+  },
+  {
+   "turn": 3,
+   "text": "बानवे हज़ार पचास",
+   "value": 92050
+  },
+  {
+   "turn": 5,
+   "text": "बानवे हज़ार पचास",
+   "value": 92050
+  },
+  {
+   "turn": 7,
+   "text": "पचास हज़ार",
+   "value": 50000
+  },
+  {
+   "turn": 7,
+   "text": "एक लाख बयालीस हज़ार पचास",
+   "value": 142050
+  }
+ ],
+ "conv_2026_00040": [
+  {
+   "turn": 2,
+   "text": "thirty rupees",
+   "value": 30
+  },
+  {
+   "turn": 2,
+   "text": "four thousand two hundred",
+   "value": 4200
+  },
+  {
+   "turn": 3,
+   "text": "चार हज़ार दो सौ",
+   "value": 4200
+  },
+  {
+   "turn": 3,
+   "text": "तीन हज़ार",
+   "value": 3000
+  },
+  {
+   "turn": 3,
+   "text": "बाईस सौ बानवे",
+   "value": 2292
+  },
+  {
+   "turn": 4,
+   "text": "तीन हज़ार नौ सौ",
+   "value": 3900
+  },
+  {
+   "turn": 5,
+   "text": "तीन हज़ार",
+   "value": 3000
+  },
+  {
+   "turn": 6,
+   "text": "तीन हज़ार",
+   "value": 3000
+  },
+  {
+   "turn": 6,
+   "text": "चार हज़ार पचास",
+   "value": 4050
+  },
+  {
+   "turn": 7,
+   "text": "four thousand fifty",
+   "value": 4050
+  }
+ ],
+ "conv_2026_00041": [
+  {
+   "turn": 1,
+   "text": "बारह-पंद्रह सौ",
+   "min": 1200,
+   "max": 1500
+  },
+  {
+   "turn": 2,
+   "text": "पंद्रह सौ",
+   "value": 1500
+  },
+  {
+   "turn": 3,
+   "text": "डेढ़ हज़ार",
+   "value": 1500
+  },
+  {
+   "turn": 3,
+   "text": "बारह सौ",
+   "value": 1200
+  },
+  {
+   "turn": 4,
+   "text": "बारह सौ",
+   "value": 1200
+  },
+  {
+   "turn": 5,
+   "text": "तीस हज़ार",
+   "value": 30000
+  },
+  {
+   "turn": 5,
+   "text": "अठारह हज़ार",
+   "value": 18000
+  }
+ ],
+ "conv_2026_00042": [
+  {
+   "turn": 1,
+   "text": "उनासी हज़ार तीन सौ",
+   "value": 79300
+  },
+  {
+   "turn": 3,
+   "text": "एक लाख अट्ठाईस हज़ार दो सौ",
+   "value": 128200
+  },
+  {
+   "turn": 4,
+   "text": "एक लाख साठ हज़ार",
+   "value": 160000
+  },
+  {
+   "turn": 7,
+   "text": "एक लाख बानवे हज़ार",
+   "value": 192000
+  },
+  {
+   "turn": 7,
+   "text": "तिरसठ हज़ार आठ सौ",
+   "value": 63800
+  },
+  {
+   "turn": 8,
+   "text": "तिरसठ हज़ार आठ सौ",
+   "value": 63800
+  }
+ ],
+ "conv_2026_00043": [
+  {
+   "turn": 1,
+   "text": "एक सौ निन्यानवे",
+   "value": 199
+  },
+  {
+   "turn": 1,
+   "text": "चार सौ अड़तालीस",
+   "value": 448
+  },
+  {
+   "turn": 2,
+   "text": "एक सौ निन्यानवे",
+   "value": 199
+  },
+  {
+   "turn": 5,
+   "text": "एक सौ निन्यानवे",
+   "value": 199
+  },
+  {
+   "turn": 6,
+   "text": "दो सौ",
+   "value": 200
+  },
+  {
+   "turn": 7,
+   "text": "एक",
+   "value": 1
+  }
+ ],
+ "conv_2026_00044": [
+  {
+   "turn": 2,
+   "text": "बीस हज़ार नौ सौ बत्तीस",
+   "value": 20932
+  },
+  {
+   "turn": 2,
+   "text": "बाईस हज़ार दो सौ",
+   "value": 22200
+  },
+  {
+   "turn": 3,
+   "text": "बीस हज़ार नौ सौ बत्तीस",
+   "value": 20932
+  },
+  {
+   "turn": 5,
+   "text": "twenty two thousand two hundred",
+   "value": 22200
+  },
+  {
+   "turn": 5,
+   "text": "eight thousand nine hundred",
+   "value": 8900
+  },
+  {
+   "turn": 5,
+   "text": "एक हज़ार अड़सठ",
+   "value": 1068
+  },
+  {
+   "turn": 5,
+   "text": "दो सौ",
+   "value": 200
+  },
+  {
+   "turn": 5,
+   "text": "बीस हज़ार नौ सौ बत्तीस",
+   "value": 20932
+  }
+ ],
+ "conv_2026_00045": [
+  {
+   "turn": 3,
+   "text": "four thousand",
+   "value": 4000
+  },
+  {
+   "turn": 3,
+   "text": "five thousand two hundred",
+   "value": 5200
+  },
+  {
+   "turn": 3,
+   "text": "छह सौ",
+   "value": 600
+  },
+  {
+   "turn": 5,
+   "text": "five thousand two hundred",
+   "value": 5200
+  },
+  {
+   "turn": 5,
+   "text": "five thousand two hundred",
+   "value": 5200
+  },
+  {
+   "turn": 6,
+   "text": "छह सौ",
+   "value": 600
+  },
+  {
+   "turn": 7,
+   "text": "पाँच हज़ार दो सौ",
+   "value": 5200
+  },
+  {
+   "turn": 8,
+   "text": "चार हज़ार",
+   "value": 4000
+  },
+  {
+   "turn": 8,
+   "text": "तीन हज़ार छप्पन",
+   "value": 3056
+  },
+  {
+   "turn": 9,
+   "text": "एक हज़ार दो सौ",
+   "value": 1200
+  },
+  {
+   "turn": 10,
+   "text": "छह-सात सौ",
+   "min": 600,
+   "max": 700
+  },
+  {
+   "turn": 10,
+   "text": "छह सौ",
+   "value": 600
+  },
+  {
+   "turn": 11,
+   "text": "six hundred",
+   "value": 600
+  }
+ ],
+ "conv_2026_00046": [
+  {
+   "turn": 1,
+   "text": "बत्तीस हज़ार दो सौ इक्यासी",
+   "value": 32281
+  },
+  {
+   "turn": 2,
+   "text": "बत्तीस हज़ार दो सौ इक्यासी",
+   "value": 32281
+  },
+  {
+   "turn": 3,
+   "text": "पाँच हज़ार",
+   "value": 5000
+  },
+  {
+   "turn": 3,
+   "text": "पच्चीस हज़ार दो सौ इक्यासी",
+   "value": 25281
+  },
+  {
+   "turn": 3,
+   "text": "सत्ताईस हज़ार दो सौ इक्यासी",
+   "value": 27281
+  },
+  {
+   "turn": 5,
+   "text": "सत्ताईस हज़ार",
+   "value": 27000
+  }
+ ],
+ "conv_2026_00047": [
+  {
+   "turn": 0,
+   "text": "चौदह हज़ार चार सौ",
+   "value": 14400
+  },
+  {
+   "turn": 1,
+   "text": "five thousand four hundred",
+   "value": 5400
+  },
+  {
+   "turn": 2,
+   "text": "सात हज़ार दो सौ",
+   "value": 7200
+  },
+  {
+   "turn": 3,
+   "text": "सात हज़ार दो सौ",
+   "value": 7200
+  }
+ ],
+ "conv_2026_00048": [
+  {
+   "turn": 2,
+   "text": "eight thousand five hundred ninety three",
+   "value": 8593
+  },
+  {
+   "turn": 3,
+   "text": "आठ हज़ार पाँच सौ तिरानवे",
+   "value": 8593
+  },
+  {
+   "turn": 5,
+   "text": "आठ हज़ार पाँच सौ तिरानवे",
+   "value": 8593
+  },
+  {
+   "turn": 7,
+   "text": "नौ सौ",
+   "value": 900
+  },
+  {
+   "turn": 7,
+   "text": "सात हज़ार छह सौ तिरानवे",
+   "value": 7693
+  },
+  {
+   "turn": 8,
+   "text": "नौ सौ",
+   "value": 900
+  },
+  {
+   "turn": 8,
+   "text": "सात हज़ार छह सौ तिरानवे",
+   "value": 7693
+  }
+ ],
+ "conv_2026_00049": [
+  {
+   "turn": 0,
+   "text": "ग्यारह हज़ार चार सौ",
+   "value": 11400
+  },
+  {
+   "turn": 1,
+   "text": "दो हज़ार आठ सौ",
+   "value": 2800
+  },
+  {
+   "turn": 2,
+   "text": "पाँच हज़ार सात सौ",
+   "value": 5700
+  },
+  {
+   "turn": 3,
+   "text": "पाँच हज़ार सात सौ",
+   "value": 5700
+  }
+ ],
+ "_unsure": [
+  {
+   "conv_id": "conv_2026_00006",
+   "turn": 0,
+   "text": "two lakh",
+   "why": "loan limit; counted as money"
+  },
+  {
+   "conv_id": "conv_2026_00011",
+   "turn": 0,
+   "text": "two lakh",
+   "why": "loan size; counted as money"
+  },
+  {
+   "conv_id": "conv_2026_00008",
+   "turn": 3,
+   "text": "two lakh",
+   "why": "original loan size; counted"
+  },
+  {
+   "conv_id": "conv_2026_00015",
+   "turn": 3,
+   "text": "सात हज़ार चार सौ सत्तर",
+   "why": "per-gram gold rate; counted as money"
+  },
+  {
+   "conv_id": "conv_2026_00021",
+   "turn": 1,
+   "text": "पच्चीस हज़ार सात सौ",
+   "why": "gold rate per 10g; counted"
+  },
+  {
+   "conv_id": "conv_2026_00026",
+   "turn": 1,
+   "text": "बारह हज़ार एक सौ",
+   "why": "rate per sq ft; counted"
+  },
+  {
+   "conv_id": "conv_2026_00042",
+   "turn": 1,
+   "text": "उनासी हज़ार तीन सौ",
+   "why": "gold rate per tola; counted"
+  },
+  {
+   "conv_id": "conv_2026_00017",
+   "turn": 2,
+   "text": "डेढ़ करोड़",
+   "why": "insurance cover amount; counted"
+  },
+  {
+   "conv_id": "conv_2026_00030",
+   "turn": 2,
+   "text": "ढाई लाख",
+   "why": "chit discount; counted"
+  },
+  {
+   "conv_id": "conv_2026_00036",
+   "turn": 6,
+   "text": "one hundred",
+   "why": "coupon value; counted"
+  },
+  {
+   "conv_id": "conv_2026_00043",
+   "turn": 7,
+   "text": "एक",
+   "why": "one rupee change; counted"
+  },
+  {
+   "conv_id": "conv_2026_00022",
+   "turn": 2,
+   "text": "पाँच-छह हज़ार",
+   "why": "range, monthly TDS"
+  },
+  {
+   "conv_id": "conv_2026_00026",
+   "turn": 3,
+   "text": "एक करोड़ बीस लाख",
+   "why": "corrected-away budget/offer, counted both"
+  },
+  {
+   "conv_id": "conv_2026_00045",
+   "turn": 5,
+   "text": "five thousand two hundred",
+   "why": "repeated twice in turn, listed twice"
+  }
+ ]
+}

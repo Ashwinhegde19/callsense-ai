@@ -1,0 +1,402 @@
+[
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T01",
+  "path": "/out/voxcpm/T01_male30.wav",
+  "seconds": 3.45,
+  "error": null,
+  "asr_tara": "हाँ sir आपका EMI इस month का चार हज़ार पाँच सौ रुपये due है।",
+  "asr_nemotron": "हाँ, सर, आपका ई एम आई इस मंथ का चार हज़ार पाँच सौ रुपये ड्यू है।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T02",
+  "path": "/out/voxcpm/T02_male30.wav",
+  "seconds": 3.44,
+  "error": null,
+  "asr_tara": "भैया ये वाला कितने का है अच्छा डेढ़ सौ का last price बोलो ना",
+  "asr_nemotron": "भैया, ये वाला कितने का है?  अच्छा डेढ़ सौ का लास्ट प्राइस बोलो ना?"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T03",
+  "path": "/out/voxcpm/T03_male30.wav",
+  "seconds": 4.35,
+  "error": null,
+  "asr_tara": "Madam refund का amount दो हज़ार चार सौ पचास है वो पाँच से सात दिन में आ जाएगा।",
+  "asr_nemotron": "मैडम रिफंड का अमाउंट दो हज़ार चार सौ पचास है, वो पाँच से सात दिन में आ जाएगा।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T04",
+  "path": "/out/voxcpm/T04_male30.wav",
+  "seconds": 3.55,
+  "error": null,
+  "asr_tara": "हमने GPay पे बारह सौ रुपये भेजे थे अभी तक credit नहीं हुआ हाँ",
+  "asr_nemotron": "जी पे पे बारह सौ रुपये भेजे थे।  अभी तक क्रेडिट नहीं हुआ।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T05",
+  "path": "/out/voxcpm/T05_male30.wav",
+  "seconds": 2.76,
+  "error": null,
+  "asr_tara": "total bill thirty six fifty हुआ I mean three thousand six hundred fifty",
+  "asr_nemotron": "टोटल बिल थर्टी सिक्स फिफ्टी हुआ।  आई मीन थ्री थाउजेंड सिक्स हंड्रेड फिफ्टी।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T06",
+  "path": "/out/voxcpm/T06_male30.wav",
+  "seconds": 2.53,
+  "error": null,
+  "asr_tara": "sir आपका outstanding एक लाख बीस हज़ार है minimum due साढ़े तीन हज़ार।",
+  "asr_nemotron": "सर, आपका आउटस्टैंडिंग एक लाख बीस हजार है, मिनिमम ड्यू साढ़े तीन हज़ार।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T07",
+  "path": "/out/voxcpm/T07_male30.wav",
+  "seconds": 1.17,
+  "error": null,
+  "asr_tara": "नहीं नहीं पच्चीस सौ नहीं पंद्रह सौ बोला मैंने।",
+  "asr_nemotron": "मेनी पच्चीस सौ नहीं, पंद्रह सौ बोला मैंने।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T08",
+  "path": "/out/voxcpm/T08_male30.wav",
+  "seconds": 2.64,
+  "error": null,
+  "asr_tara": "recharge कितने का करूँ दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला",
+  "asr_nemotron": "रिचार्ज कितने का करूँ, दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T09",
+  "path": "/out/voxcpm/T09_male30.wav",
+  "seconds": 4.21,
+  "error": null,
+  "asr_tara": "सो the rent is fifteen thousand rupees plus maintenance two thousand extra।",
+  "asr_nemotron": "सो द रेंट इस फिफ्टीन थाउजेंड रूपीस प्लस मेंटेनेंस टू थाउजेंड एक्स्ट्रा।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T10",
+  "path": "/out/voxcpm/T10_male30.wav",
+  "seconds": 4.92,
+  "error": null,
+  "asr_tara": "रेठिया आज का भाड़ा तीन सौ अस्सी रुपये हुआ चलो साढ़े तीन सौ दे दो",
+  "asr_nemotron": "आज का भाड़ा तीन सौ अस्सी रुपये हुआ, चलो साढ़े तीन सौ दे दो।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T11",
+  "path": "/out/voxcpm/T11_male30.wav",
+  "seconds": 3.31,
+  "error": null,
+  "asr_tara": "loan amount पाँच लाख का approve हुआ है processing fee ढाई हज़ार कटेगा।",
+  "asr_nemotron": "लोन अमाउंट पांच लाख का अप्रूव हुआ है।  प्रोसेसिंग फी ढाई हजार कटेगा।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T12",
+  "path": "/out/voxcpm/T12_male30.wav",
+  "seconds": 2.52,
+  "error": null,
+  "asr_tara": "card से नौ सौ निन्यानवे रुपए का transaction हुआ जो मैंने नहीं किया",
+  "asr_nemotron": "कार्ड से नौ सौ निन्यानवे रुपये का ट्रांजेक्शन हुआ, जो मैंने नहीं किया।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T13",
+  "path": "/out/voxcpm/T13_male30.wav",
+  "seconds": 2.31,
+  "error": null,
+  "asr_tara": "sir बस सवा दो हज़ार और pay कर दीजिए फिर account clear।",
+  "asr_nemotron": "सर, बस सवा दो हजार और पे कर दीजिए, फिर अकाउंट क्लियर।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T14",
+  "path": "/out/voxcpm/T14_male30.wav",
+  "seconds": 2.98,
+  "error": null,
+  "asr_tara": "salary इस बार अड़तीस हज़ार आई last month चालीस हज़ार थी।",
+  "asr_nemotron": "सैलरी इस बार अड़तीस हज़ार आई लास्ट मंथ चालीस हज़ार थी।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T15",
+  "path": "/out/voxcpm/T15_male30.wav",
+  "seconds": 2.75,
+  "error": null,
+  "asr_tara": "order number सात आठ दो नौ है और amount छह सौ सत्तर रुपये।",
+  "asr_nemotron": "ऑर्डर नंबर सात आठ दो नौ है और अमाउंट छः सौ सत्तर रुपये।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T16",
+  "path": "/out/voxcpm/T16_male30.wav",
+  "seconds": 2.53,
+  "error": null,
+  "asr_tara": "हाँ जी cashback पचहत्तर रुपये का मिलेगा within twenty four hours।",
+  "asr_nemotron": "हाँ जी, कैशबैक पचहत्तर रुपये का मिलेगा विदिन ट्वेंटी फोर अवर्स।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T17",
+  "path": "/out/voxcpm/T17_male30.wav",
+  "seconds": 3.43,
+  "error": null,
+  "asr_tara": "premium yearly अठारह हज़ार नौ सौ है monthly लोगे तो पंद्रह सौ अस्सी",
+  "asr_nemotron": "प्रीमियम ईयरली अठारह हज़ार नौ सौ है।  मंथली लोगे तो पंद्रह सौ अस्सी।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T18",
+  "path": "/out/voxcpm/T18_male30.wav",
+  "seconds": 2.75,
+  "error": null,
+  "asr_tara": "या change नहीं है पाँच सौ का note है चार सौ बीस काट लो।",
+  "asr_nemotron": "ये चेंज नहीं है, पाँच सौ का नोट है, चार सौ बीस काट लो।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T19",
+  "path": "/out/voxcpm/T19_male30.wav",
+  "seconds": 3.55,
+  "error": null,
+  "asr_tara": "bill payment of one thousand two hundred and forty rupees was successful।",
+  "asr_nemotron": "बिल पेमेंट ऑफ वन थाउजेंड टू हंड्रेड एंड फोर्टी रूपीस वास सक्सेसफुल"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "male30",
+  "case_id": "T20",
+  "path": "/out/voxcpm/T20_male30.wav",
+  "seconds": 2.31,
+  "error": null,
+  "asr_tara": "अरे यार पौने दो सौ का pizza और ऊपर से delivery चालीस रुपए।",
+  "asr_nemotron": "अरे यार पौने दो सौ का पिज्जा और ऊपर से डिलीवरी चालीस रुपये।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T01",
+  "path": "/out/voxcpm/T01_female25.wav",
+  "seconds": 2.76,
+  "error": null,
+  "asr_tara": "हाँ sir आपका EMI इस month का चार हज़ार पाँच सौ रुपये due है।",
+  "asr_nemotron": "हाँ, सर, आपका ई एम आई इस मंथ का चार हज़ार पाँच सौ रुपये ड्यू है।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T02",
+  "path": "/out/voxcpm/T02_female25.wav",
+  "seconds": 2.87,
+  "error": null,
+  "asr_tara": "भैया ये वाला कितने का है अच्छा डेढ़ सौ का last price बोलो ना",
+  "asr_nemotron": "या ये वाला कितने का है?  अच्छा डेढ़ सौ का लास्ट प्राइस बोलो ना?"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T03",
+  "path": "/out/voxcpm/T03_female25.wav",
+  "seconds": 3.1,
+  "error": null,
+  "asr_tara": "Madam refund का amount दो हज़ार चार सौ पचास है वो पाँच से सात दिन में आ जाएगा।",
+  "asr_nemotron": "मैडम रिफंड का अमाउंट दो हज़ार चार सौ पचास है, वो पांच से सात दिन में आ जाएगा।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T04",
+  "path": "/out/voxcpm/T04_female25.wav",
+  "seconds": 2.87,
+  "error": null,
+  "asr_tara": "मैंने ये रुपए बारह सौ रुपए भेजे थे अभी तक credit नहीं हुआ",
+  "asr_nemotron": "गिर पे बारह सौ रुपये भेजे थे।  अभी तक क्रेडिट नहीं हुआ।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T05",
+  "path": "/out/voxcpm/T05_female25.wav",
+  "seconds": 2.42,
+  "error": null,
+  "asr_tara": "thirty six fifty हुआ I mean three thousand six hundred fifty",
+  "asr_nemotron": "थर्टी सिक्स फिफ्टी हुआ, आई मीन थ्री थाउजेंड सिक्स हंड्रेड फिफ्टी दिस"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T06",
+  "path": "/out/voxcpm/T06_female25.wav",
+  "seconds": 3.44,
+  "error": null,
+  "asr_tara": "sir आपका outstanding एक लाख बीस हज़ार है minimum due साढ़े तीन हज़ार।",
+  "asr_nemotron": "सर, आपका आउटस्टैंडिंग एक लाख बीस हज़ार है, मिनिमम ड्यू साढ़े तीन हज़ार।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T07",
+  "path": "/out/voxcpm/T07_female25.wav",
+  "seconds": 1.75,
+  "error": null,
+  "asr_tara": "नहीं पच्चीस सौ नहीं पंद्रह सौ बोला मैंने",
+  "asr_nemotron": "नहीं थे, पच्चीस सौ नहीं, पंद्रह सौ बोला मैंने।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T08",
+  "path": "/out/voxcpm/T08_female25.wav",
+  "seconds": 2.76,
+  "error": null,
+  "asr_tara": "recharge कितने का करूँ दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला",
+  "asr_nemotron": "रिचार्ज कितने का करूँ?  दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T09",
+  "path": "/out/voxcpm/T09_female25.wav",
+  "seconds": 3.89,
+  "error": null,
+  "asr_tara": "okay so the rent is fifteen thousand rupees plus maintenance two thousand extra",
+  "asr_nemotron": "ओके सो द रेंट इस फिफ्टीन थाउजेंड रूपीस प्लस मेंटेनेंस टू थाउजेंड एक्स्ट्रा"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T10",
+  "path": "/out/voxcpm/T10_female25.wav",
+  "seconds": 3.1,
+  "error": null,
+  "asr_tara": "भैया आज का भाड़ा तीन सौ अस्सी रुपए हुआ चलो साढ़े तीन सौ दे दो",
+  "asr_nemotron": "भैया, आज का भाड़ा तीन सौ अस्सी रुपये हुआ, चलो साढ़े तीन सौ दे दो।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T11",
+  "path": "/out/voxcpm/T11_female25.wav",
+  "seconds": 2.87,
+  "error": null,
+  "asr_tara": "loan amount पाँच लाख का approve हुआ है processing fee ढाई हज़ार कटेगा।",
+  "asr_nemotron": "लोन अमाउंट पाँच लाख का अप्रूव हुआ है।  प्रोसेसिंग फीड आई हजार कटेगा।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T12",
+  "path": "/out/voxcpm/T12_female25.wav",
+  "seconds": 2.87,
+  "error": null,
+  "asr_tara": "फर्ज़ नौ सौ निन्यानवे रुपए का transaction हुआ जो मैंने नहीं किया।",
+  "asr_nemotron": "जिनौ सौ निन्यानवे रुपये का ट्रांजेक्शन हुआ, जो मैंने नहीं किया।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T13",
+  "path": "/out/voxcpm/T13_female25.wav",
+  "seconds": 2.76,
+  "error": null,
+  "asr_tara": "sir बस सवा दो हज़ार और pay कर दीजिए फिर account clear।",
+  "asr_nemotron": "सर, बस सवा दो हजार और पे कर दीजिए।  फिर अकाउंट क्लियर।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T14",
+  "path": "/out/voxcpm/T14_female25.wav",
+  "seconds": 2.88,
+  "error": null,
+  "asr_tara": "salary इस बार अड़तीस हज़ार आई last month चालीस हज़ार थी और",
+  "asr_nemotron": "सैलरीज बार अड़तीस हज़ार आई लास्ट मंथ चालीस हज़ार थी।  ओके।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T15",
+  "path": "/out/voxcpm/T15_female25.wav",
+  "seconds": 2.87,
+  "error": null,
+  "asr_tara": "order number 7829 है और amount छे सौ सत्तर रुपये।",
+  "asr_nemotron": "ऑर्डर नंबर सात आठ दो नौ है, और अमाउंट छः सौ सत्तर रुपये।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T16",
+  "path": "/out/voxcpm/T16_female25.wav",
+  "seconds": 2.99,
+  "error": null,
+  "asr_tara": "हाँ जी cashback पचहत्तर रुपये का मिलेगा within twenty four hours।",
+  "asr_nemotron": "हाँ जी, कैशबैक पचहत्तर रुपये का मिलेगा विदिन ट्वेंटी फोर अवर्स।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T17",
+  "path": "/out/voxcpm/T17_female25.wav",
+  "seconds": 3.79,
+  "error": null,
+  "asr_tara": "premium yearly अठारह हज़ार नौ सौ है monthly लोगे तो पंद्रह सौ अस्सी",
+  "asr_nemotron": "प्रीमियम ईयरली अठारह हज़ार नौ सौ है मंथली लोगे तो पंद्रह सौ अस्सी"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T18",
+  "path": "/out/voxcpm/T18_female25.wav",
+  "seconds": 2.53,
+  "error": null,
+  "asr_tara": "यह range नहीं है पाँच सौ का note है चार सौ बीस काट लो।",
+  "asr_nemotron": "ये चेंज नहीं है, पाँच सौ का नोट है, चार सौ बीस का लो।"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T19",
+  "path": "/out/voxcpm/T19_female25.wav",
+  "seconds": 3.58,
+  "error": null,
+  "asr_tara": "bill payment of one thousand two hundred and forty rupees was successful।",
+  "asr_nemotron": "बिल पेमेंट ऑफ वन थाउजेंड टू हंड्रेड एंड फॉर्टी रूपीस वास सक्सेसफुल"
+ },
+ {
+  "model": "voxcpm",
+  "voice": "female25",
+  "case_id": "T20",
+  "path": "/out/voxcpm/T20_female25.wav",
+  "seconds": 3.22,
+  "error": null,
+  "asr_tara": "अरे यार पौने दो सौ का pizza और ऊपर से delivery चालीस रुपए।",
+  "asr_nemotron": "अरे यार पौने दो सौ का पिज्जा और ऊपर से डिलीवरी चालीस रुपये।"
+ }
+]

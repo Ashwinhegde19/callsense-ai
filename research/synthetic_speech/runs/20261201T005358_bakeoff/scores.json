@@ -1,0 +1,1187 @@
+{
+ "summary": {
+  "voxcpm/male30": {
+   "clips": 20,
+   "amounts": 31,
+   "tara_strict": 31,
+   "tara_lenient": 31,
+   "nemotron_strict": 30,
+   "nemotron_lenient": 30,
+   "both_pass": 19,
+   "tts_failed": 0
+  },
+  "voxcpm/female25": {
+   "clips": 20,
+   "amounts": 31,
+   "tara_strict": 31,
+   "tara_lenient": 31,
+   "nemotron_strict": 28,
+   "nemotron_lenient": 28,
+   "both_pass": 17,
+   "tts_failed": 0
+  }
+ },
+ "rows": [
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T01",
+   "asr": "tara",
+   "ref": [
+    4500
+   ],
+   "found": [
+    4500
+   ],
+   "text": "हाँ sir आपका EMI इस month का चार हज़ार पाँच सौ रुपये due है।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T01",
+   "asr": "nemotron",
+   "ref": [
+    4500
+   ],
+   "found": [
+    4500
+   ],
+   "text": "हाँ, सर, आपका ई एम आई इस मंथ का चार हज़ार पाँच सौ रुपये ड्यू है।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T02",
+   "asr": "tara",
+   "ref": [
+    150
+   ],
+   "found": [
+    150
+   ],
+   "text": "भैया ये वाला कितने का है अच्छा डेढ़ सौ का last price बोलो ना"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T02",
+   "asr": "nemotron",
+   "ref": [
+    150
+   ],
+   "found": [
+    150
+   ],
+   "text": "भैया, ये वाला कितने का है?  अच्छा डेढ़ सौ का लास्ट प्राइस बोलो ना?"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T03",
+   "asr": "tara",
+   "ref": [
+    2450
+   ],
+   "found": [
+    2450,
+    5,
+    7
+   ],
+   "text": "Madam refund का amount दो हज़ार चार सौ पचास है वो पाँच से सात दिन में आ जाएगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T03",
+   "asr": "nemotron",
+   "ref": [
+    2450
+   ],
+   "found": [
+    2450,
+    5,
+    7
+   ],
+   "text": "मैडम रिफंड का अमाउंट दो हज़ार चार सौ पचास है, वो पाँच से सात दिन में आ जाएगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T04",
+   "asr": "tara",
+   "ref": [
+    1200
+   ],
+   "found": [
+    1200
+   ],
+   "text": "हमने GPay पे बारह सौ रुपये भेजे थे अभी तक credit नहीं हुआ हाँ"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T04",
+   "asr": "nemotron",
+   "ref": [
+    1200
+   ],
+   "found": [
+    1200
+   ],
+   "text": "जी पे पे बारह सौ रुपये भेजे थे।  अभी तक क्रेडिट नहीं हुआ।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T05",
+   "asr": "tara",
+   "ref": [
+    3650,
+    3650
+   ],
+   "found": [
+    3650,
+    3650
+   ],
+   "text": "total bill thirty six fifty हुआ I mean three thousand six hundred fifty"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T05",
+   "asr": "nemotron",
+   "ref": [
+    3650,
+    3650
+   ],
+   "found": [
+    3650,
+    3650
+   ],
+   "text": "टोटल बिल थर्टी सिक्स फिफ्टी हुआ।  आई मीन थ्री थाउजेंड सिक्स हंड्रेड फिफ्टी।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T06",
+   "asr": "tara",
+   "ref": [
+    120000,
+    3500
+   ],
+   "found": [
+    120000,
+    3500
+   ],
+   "text": "sir आपका outstanding एक लाख बीस हज़ार है minimum due साढ़े तीन हज़ार।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T06",
+   "asr": "nemotron",
+   "ref": [
+    120000,
+    3500
+   ],
+   "found": [
+    120000,
+    3500
+   ],
+   "text": "सर, आपका आउटस्टैंडिंग एक लाख बीस हजार है, मिनिमम ड्यू साढ़े तीन हज़ार।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T07",
+   "asr": "tara",
+   "ref": [
+    2500,
+    1500
+   ],
+   "found": [
+    2500,
+    1500
+   ],
+   "text": "नहीं नहीं पच्चीस सौ नहीं पंद्रह सौ बोला मैंने।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T07",
+   "asr": "nemotron",
+   "ref": [
+    2500,
+    1500
+   ],
+   "found": [
+    2500,
+    1500
+   ],
+   "text": "मेनी पच्चीस सौ नहीं, पंद्रह सौ बोला मैंने।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T08",
+   "asr": "tara",
+   "ref": [
+    239,
+    299
+   ],
+   "found": [
+    239,
+    299
+   ],
+   "text": "recharge कितने का करूँ दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T08",
+   "asr": "nemotron",
+   "ref": [
+    239,
+    299
+   ],
+   "found": [
+    239,
+    299
+   ],
+   "text": "रिचार्ज कितने का करूँ, दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T09",
+   "asr": "tara",
+   "ref": [
+    15000,
+    2000
+   ],
+   "found": [
+    100,
+    15000,
+    2000
+   ],
+   "text": "सो the rent is fifteen thousand rupees plus maintenance two thousand extra।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T09",
+   "asr": "nemotron",
+   "ref": [
+    15000,
+    2000
+   ],
+   "found": [
+    100,
+    15000,
+    2000
+   ],
+   "text": "सो द रेंट इस फिफ्टीन थाउजेंड रूपीस प्लस मेंटेनेंस टू थाउजेंड एक्स्ट्रा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T10",
+   "asr": "tara",
+   "ref": [
+    380,
+    350
+   ],
+   "found": [
+    380,
+    350,
+    2
+   ],
+   "text": "रेठिया आज का भाड़ा तीन सौ अस्सी रुपये हुआ चलो साढ़े तीन सौ दे दो"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T10",
+   "asr": "nemotron",
+   "ref": [
+    380,
+    350
+   ],
+   "found": [
+    380,
+    350,
+    2
+   ],
+   "text": "आज का भाड़ा तीन सौ अस्सी रुपये हुआ, चलो साढ़े तीन सौ दे दो।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T11",
+   "asr": "tara",
+   "ref": [
+    500000,
+    2500
+   ],
+   "found": [
+    500000,
+    2500
+   ],
+   "text": "loan amount पाँच लाख का approve हुआ है processing fee ढाई हज़ार कटेगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T11",
+   "asr": "nemotron",
+   "ref": [
+    500000,
+    2500
+   ],
+   "found": [
+    500000,
+    2500
+   ],
+   "text": "लोन अमाउंट पांच लाख का अप्रूव हुआ है।  प्रोसेसिंग फी ढाई हजार कटेगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T12",
+   "asr": "tara",
+   "ref": [
+    999
+   ],
+   "found": [
+    999
+   ],
+   "text": "card से नौ सौ निन्यानवे रुपए का transaction हुआ जो मैंने नहीं किया"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T12",
+   "asr": "nemotron",
+   "ref": [
+    999
+   ],
+   "found": [
+    999
+   ],
+   "text": "कार्ड से नौ सौ निन्यानवे रुपये का ट्रांजेक्शन हुआ, जो मैंने नहीं किया।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T13",
+   "asr": "tara",
+   "ref": [
+    2250
+   ],
+   "found": [
+    2250
+   ],
+   "text": "sir बस सवा दो हज़ार और pay कर दीजिए फिर account clear।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T13",
+   "asr": "nemotron",
+   "ref": [
+    2250
+   ],
+   "found": [
+    2250
+   ],
+   "text": "सर, बस सवा दो हजार और पे कर दीजिए, फिर अकाउंट क्लियर।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T14",
+   "asr": "tara",
+   "ref": [
+    38000,
+    40000
+   ],
+   "found": [
+    38000,
+    40000
+   ],
+   "text": "salary इस बार अड़तीस हज़ार आई last month चालीस हज़ार थी।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T14",
+   "asr": "nemotron",
+   "ref": [
+    38000,
+    40000
+   ],
+   "found": [
+    38000,
+    40000
+   ],
+   "text": "सैलरी इस बार अड़तीस हज़ार आई लास्ट मंथ चालीस हज़ार थी।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T15",
+   "asr": "tara",
+   "ref": [
+    670
+   ],
+   "found": [
+    7,
+    8,
+    2,
+    9,
+    670
+   ],
+   "text": "order number सात आठ दो नौ है और amount छह सौ सत्तर रुपये।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T15",
+   "asr": "nemotron",
+   "ref": [
+    670
+   ],
+   "found": [
+    7,
+    8,
+    2,
+    9,
+    670
+   ],
+   "text": "ऑर्डर नंबर सात आठ दो नौ है और अमाउंट छः सौ सत्तर रुपये।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T16",
+   "asr": "tara",
+   "ref": [
+    75
+   ],
+   "found": [
+    75,
+    24
+   ],
+   "text": "हाँ जी cashback पचहत्तर रुपये का मिलेगा within twenty four hours।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T16",
+   "asr": "nemotron",
+   "ref": [
+    75
+   ],
+   "found": [
+    75,
+    24
+   ],
+   "text": "हाँ जी, कैशबैक पचहत्तर रुपये का मिलेगा विदिन ट्वेंटी फोर अवर्स।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T17",
+   "asr": "tara",
+   "ref": [
+    18900,
+    1580
+   ],
+   "found": [
+    18900,
+    1580
+   ],
+   "text": "premium yearly अठारह हज़ार नौ सौ है monthly लोगे तो पंद्रह सौ अस्सी"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T17",
+   "asr": "nemotron",
+   "ref": [
+    18900,
+    1580
+   ],
+   "found": [
+    18900,
+    1580
+   ],
+   "text": "प्रीमियम ईयरली अठारह हज़ार नौ सौ है।  मंथली लोगे तो पंद्रह सौ अस्सी।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T18",
+   "asr": "tara",
+   "ref": [
+    500,
+    420
+   ],
+   "found": [
+    500,
+    420
+   ],
+   "text": "या change नहीं है पाँच सौ का note है चार सौ बीस काट लो।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T18",
+   "asr": "nemotron",
+   "ref": [
+    500,
+    420
+   ],
+   "found": [
+    500,
+    420
+   ],
+   "text": "ये चेंज नहीं है, पाँच सौ का नोट है, चार सौ बीस काट लो।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T19",
+   "asr": "tara",
+   "ref": [
+    1240
+   ],
+   "found": [
+    1240
+   ],
+   "text": "bill payment of one thousand two hundred and forty rupees was successful।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T19",
+   "asr": "nemotron",
+   "ref": [
+    1240
+   ],
+   "found": [
+    1200,
+    40
+   ],
+   "text": "बिल पेमेंट ऑफ वन थाउजेंड टू हंड्रेड एंड फोर्टी रूपीस वास सक्सेसफुल"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T20",
+   "asr": "tara",
+   "ref": [
+    175,
+    40
+   ],
+   "found": [
+    175,
+    40
+   ],
+   "text": "अरे यार पौने दो सौ का pizza और ऊपर से delivery चालीस रुपए।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "male30",
+   "case_id": "T20",
+   "asr": "nemotron",
+   "ref": [
+    175,
+    40
+   ],
+   "found": [
+    175,
+    40
+   ],
+   "text": "अरे यार पौने दो सौ का पिज्जा और ऊपर से डिलीवरी चालीस रुपये।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T01",
+   "asr": "tara",
+   "ref": [
+    4500
+   ],
+   "found": [
+    4500
+   ],
+   "text": "हाँ sir आपका EMI इस month का चार हज़ार पाँच सौ रुपये due है।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T01",
+   "asr": "nemotron",
+   "ref": [
+    4500
+   ],
+   "found": [
+    4500
+   ],
+   "text": "हाँ, सर, आपका ई एम आई इस मंथ का चार हज़ार पाँच सौ रुपये ड्यू है।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T02",
+   "asr": "tara",
+   "ref": [
+    150
+   ],
+   "found": [
+    150
+   ],
+   "text": "भैया ये वाला कितने का है अच्छा डेढ़ सौ का last price बोलो ना"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T02",
+   "asr": "nemotron",
+   "ref": [
+    150
+   ],
+   "found": [
+    150
+   ],
+   "text": "या ये वाला कितने का है?  अच्छा डेढ़ सौ का लास्ट प्राइस बोलो ना?"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T03",
+   "asr": "tara",
+   "ref": [
+    2450
+   ],
+   "found": [
+    2450,
+    5,
+    7
+   ],
+   "text": "Madam refund का amount दो हज़ार चार सौ पचास है वो पाँच से सात दिन में आ जाएगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T03",
+   "asr": "nemotron",
+   "ref": [
+    2450
+   ],
+   "found": [
+    2450,
+    5,
+    7
+   ],
+   "text": "मैडम रिफंड का अमाउंट दो हज़ार चार सौ पचास है, वो पांच से सात दिन में आ जाएगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T04",
+   "asr": "tara",
+   "ref": [
+    1200
+   ],
+   "found": [
+    1200
+   ],
+   "text": "मैंने ये रुपए बारह सौ रुपए भेजे थे अभी तक credit नहीं हुआ"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T04",
+   "asr": "nemotron",
+   "ref": [
+    1200
+   ],
+   "found": [
+    1200
+   ],
+   "text": "गिर पे बारह सौ रुपये भेजे थे।  अभी तक क्रेडिट नहीं हुआ।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T05",
+   "asr": "tara",
+   "ref": [
+    3650,
+    3650
+   ],
+   "found": [
+    3650,
+    3650
+   ],
+   "text": "thirty six fifty हुआ I mean three thousand six hundred fifty"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T05",
+   "asr": "nemotron",
+   "ref": [
+    3650,
+    3650
+   ],
+   "found": [
+    3650,
+    3650
+   ],
+   "text": "थर्टी सिक्स फिफ्टी हुआ, आई मीन थ्री थाउजेंड सिक्स हंड्रेड फिफ्टी दिस"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T06",
+   "asr": "tara",
+   "ref": [
+    120000,
+    3500
+   ],
+   "found": [
+    120000,
+    3500
+   ],
+   "text": "sir आपका outstanding एक लाख बीस हज़ार है minimum due साढ़े तीन हज़ार।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T06",
+   "asr": "nemotron",
+   "ref": [
+    120000,
+    3500
+   ],
+   "found": [
+    120000,
+    3500
+   ],
+   "text": "सर, आपका आउटस्टैंडिंग एक लाख बीस हज़ार है, मिनिमम ड्यू साढ़े तीन हज़ार।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T07",
+   "asr": "tara",
+   "ref": [
+    2500,
+    1500
+   ],
+   "found": [
+    2500,
+    1500
+   ],
+   "text": "नहीं पच्चीस सौ नहीं पंद्रह सौ बोला मैंने"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T07",
+   "asr": "nemotron",
+   "ref": [
+    2500,
+    1500
+   ],
+   "found": [
+    2500,
+    1500
+   ],
+   "text": "नहीं थे, पच्चीस सौ नहीं, पंद्रह सौ बोला मैंने।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T08",
+   "asr": "tara",
+   "ref": [
+    239,
+    299
+   ],
+   "found": [
+    239,
+    299
+   ],
+   "text": "recharge कितने का करूँ दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T08",
+   "asr": "nemotron",
+   "ref": [
+    239,
+    299
+   ],
+   "found": [
+    239,
+    299
+   ],
+   "text": "रिचार्ज कितने का करूँ?  दो सौ उनतालीस वाला या दो सौ निन्यानवे वाला।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T09",
+   "asr": "tara",
+   "ref": [
+    15000,
+    2000
+   ],
+   "found": [
+    15000,
+    2000
+   ],
+   "text": "okay so the rent is fifteen thousand rupees plus maintenance two thousand extra"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T09",
+   "asr": "nemotron",
+   "ref": [
+    15000,
+    2000
+   ],
+   "found": [
+    100,
+    15000,
+    2000
+   ],
+   "text": "ओके सो द रेंट इस फिफ्टीन थाउजेंड रूपीस प्लस मेंटेनेंस टू थाउजेंड एक्स्ट्रा"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T10",
+   "asr": "tara",
+   "ref": [
+    380,
+    350
+   ],
+   "found": [
+    380,
+    350,
+    2
+   ],
+   "text": "भैया आज का भाड़ा तीन सौ अस्सी रुपए हुआ चलो साढ़े तीन सौ दे दो"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T10",
+   "asr": "nemotron",
+   "ref": [
+    380,
+    350
+   ],
+   "found": [
+    380,
+    350,
+    2
+   ],
+   "text": "भैया, आज का भाड़ा तीन सौ अस्सी रुपये हुआ, चलो साढ़े तीन सौ दे दो।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T11",
+   "asr": "tara",
+   "ref": [
+    500000,
+    2500
+   ],
+   "found": [
+    500000,
+    2500
+   ],
+   "text": "loan amount पाँच लाख का approve हुआ है processing fee ढाई हज़ार कटेगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T11",
+   "asr": "nemotron",
+   "ref": [
+    500000,
+    2500
+   ],
+   "found": [
+    500000,
+    1000
+   ],
+   "text": "लोन अमाउंट पाँच लाख का अप्रूव हुआ है।  प्रोसेसिंग फीड आई हजार कटेगा।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T12",
+   "asr": "tara",
+   "ref": [
+    999
+   ],
+   "found": [
+    999
+   ],
+   "text": "फर्ज़ नौ सौ निन्यानवे रुपए का transaction हुआ जो मैंने नहीं किया।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T12",
+   "asr": "nemotron",
+   "ref": [
+    999
+   ],
+   "found": [
+    199
+   ],
+   "text": "जिनौ सौ निन्यानवे रुपये का ट्रांजेक्शन हुआ, जो मैंने नहीं किया।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T13",
+   "asr": "tara",
+   "ref": [
+    2250
+   ],
+   "found": [
+    2250
+   ],
+   "text": "sir बस सवा दो हज़ार और pay कर दीजिए फिर account clear।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T13",
+   "asr": "nemotron",
+   "ref": [
+    2250
+   ],
+   "found": [
+    2250
+   ],
+   "text": "सर, बस सवा दो हजार और पे कर दीजिए।  फिर अकाउंट क्लियर।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T14",
+   "asr": "tara",
+   "ref": [
+    38000,
+    40000
+   ],
+   "found": [
+    38000,
+    40000
+   ],
+   "text": "salary इस बार अड़तीस हज़ार आई last month चालीस हज़ार थी और"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T14",
+   "asr": "nemotron",
+   "ref": [
+    38000,
+    40000
+   ],
+   "found": [
+    38000,
+    40000
+   ],
+   "text": "सैलरीज बार अड़तीस हज़ार आई लास्ट मंथ चालीस हज़ार थी।  ओके।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T15",
+   "asr": "tara",
+   "ref": [
+    670
+   ],
+   "found": [
+    7829,
+    670
+   ],
+   "text": "order number 7829 है और amount छे सौ सत्तर रुपये।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T15",
+   "asr": "nemotron",
+   "ref": [
+    670
+   ],
+   "found": [
+    7,
+    8,
+    2,
+    9,
+    670
+   ],
+   "text": "ऑर्डर नंबर सात आठ दो नौ है, और अमाउंट छः सौ सत्तर रुपये।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T16",
+   "asr": "tara",
+   "ref": [
+    75
+   ],
+   "found": [
+    75,
+    24
+   ],
+   "text": "हाँ जी cashback पचहत्तर रुपये का मिलेगा within twenty four hours।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T16",
+   "asr": "nemotron",
+   "ref": [
+    75
+   ],
+   "found": [
+    75,
+    24
+   ],
+   "text": "हाँ जी, कैशबैक पचहत्तर रुपये का मिलेगा विदिन ट्वेंटी फोर अवर्स।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T17",
+   "asr": "tara",
+   "ref": [
+    18900,
+    1580
+   ],
+   "found": [
+    18900,
+    1580
+   ],
+   "text": "premium yearly अठारह हज़ार नौ सौ है monthly लोगे तो पंद्रह सौ अस्सी"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T17",
+   "asr": "nemotron",
+   "ref": [
+    18900,
+    1580
+   ],
+   "found": [
+    18900,
+    1580
+   ],
+   "text": "प्रीमियम ईयरली अठारह हज़ार नौ सौ है मंथली लोगे तो पंद्रह सौ अस्सी"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T18",
+   "asr": "tara",
+   "ref": [
+    500,
+    420
+   ],
+   "found": [
+    500,
+    420
+   ],
+   "text": "यह range नहीं है पाँच सौ का note है चार सौ बीस काट लो।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T18",
+   "asr": "nemotron",
+   "ref": [
+    500,
+    420
+   ],
+   "found": [
+    500,
+    420
+   ],
+   "text": "ये चेंज नहीं है, पाँच सौ का नोट है, चार सौ बीस का लो।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T19",
+   "asr": "tara",
+   "ref": [
+    1240
+   ],
+   "found": [
+    1240
+   ],
+   "text": "bill payment of one thousand two hundred and forty rupees was successful।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T19",
+   "asr": "nemotron",
+   "ref": [
+    1240
+   ],
+   "found": [
+    1200
+   ],
+   "text": "बिल पेमेंट ऑफ वन थाउजेंड टू हंड्रेड एंड फॉर्टी रूपीस वास सक्सेसफुल"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T20",
+   "asr": "tara",
+   "ref": [
+    175,
+    40
+   ],
+   "found": [
+    175,
+    40
+   ],
+   "text": "अरे यार पौने दो सौ का pizza और ऊपर से delivery चालीस रुपए।"
+  },
+  {
+   "model": "voxcpm",
+   "voice": "female25",
+   "case_id": "T20",
+   "asr": "nemotron",
+   "ref": [
+    175,
+    40
+   ],
+   "found": [
+    175,
+    40
+   ],
+   "text": "अरे यार पौने दो सौ का पिज्जा और ऊपर से डिलीवरी चालीस रुपये।"
+  }
+ ]
+}
