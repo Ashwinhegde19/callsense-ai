@@ -27,29 +27,40 @@ Sarvam is reported in all three output modes because the mode decides which scri
 
 107 reference words. A listener confirmed each of these transcripts.
 
-| System | Raw WER | Normalized WER | Raw CER | Normalized CER | Substitutions / deletions / insertions | WER without script and spelling |
-| --- | --- | --- | --- | --- | --- | --- |
-| Sarvam Saaras v4, `codemix` | 21.5% | 9.3% | 11.4% | 8.7% | 10 / 0 / 0 | 0.0% |
-| Sarvam Saaras v4, `transcribe` | 38.3% | 30.8% | 34.9% | 33.2% | 33 / 0 / 0 | 1.9% |
-| Sarvam Saaras v4, `verbatim` | 33.6% | 30.8% | 33.9% | 33.2% | 33 / 0 / 0 | 0.9% |
-| Whisper large-v3 | 44.9% | 32.7% | 27.9% | 24.9% | 35 / 0 / 0 | 19.6% |
+| System | Raw WER | Normalized WER | Raw CER | Normalized CER | Substitutions / deletions / insertions |
+| --- | --- | --- | --- | --- | --- |
+| Sarvam Saaras v4, `codemix` | 21.5% | 9.3% | 11.4% | 8.7% | 10 / 0 / 0 |
+| Sarvam Saaras v4, `transcribe` | 38.3% | 30.8% | 34.9% | 33.2% | 33 / 0 / 0 |
+| Sarvam Saaras v4, `verbatim` | 33.6% | 30.8% | 33.9% | 33.2% | 33 / 0 / 0 |
+| Whisper large-v3 | 44.9% | 32.7% | 27.9% | 24.9% | 35 / 0 / 0 |
 
-- The substitution, deletion and insertion counts are for normalized WER.
-- "WER without script and spelling" is a diagnostic, not the protocol's score. It leaves out errors labelled `script`, `spelling` and `word_boundary`.
-- Whisper's 19.6% includes one clip written entirely in Urdu script (13 words). Without that clip's words it has 8 remaining errors.
+The substitution, deletion and insertion counts are for normalized WER. These are the protocol's standard scores; the script diagnostic has its own section below.
 
 ## Machine-checked clips, reported separately
 
 102 reference words. No person listened to these 8 clips; Sarvam's `codemix` output agreed with the MUCS transcript, which is how they were accepted. That makes Sarvam's near-zero result on them close to automatic.
 
-| System | Raw WER | Normalized WER | Raw CER | Normalized CER | Substitutions / deletions / insertions | WER without script and spelling |
-| --- | --- | --- | --- | --- | --- | --- |
-| Sarvam Saaras v4, `codemix` | 35.3% | 12.7% | 15.4% | 10.7% | 13 / 0 / 0 | 0.0% |
-| Sarvam Saaras v4, `transcribe` | 48.0% | 38.2% | 41.2% | 39.2% | 39 / 0 / 0 | 0.0% |
-| Sarvam Saaras v4, `verbatim` | 41.2% | 38.2% | 40.1% | 39.2% | 39 / 0 / 0 | 0.0% |
-| Whisper large-v3 | 39.2% | 31.4% | 28.2% | 26.7% | 31 / 0 / 1 | 5.9% |
+| System | Raw WER | Normalized WER | Raw CER | Normalized CER | Substitutions / deletions / insertions |
+| --- | --- | --- | --- | --- | --- |
+| Sarvam Saaras v4, `codemix` | 35.3% | 12.7% | 15.4% | 10.7% | 13 / 0 / 0 |
+| Sarvam Saaras v4, `transcribe` | 48.0% | 38.2% | 41.2% | 39.2% | 39 / 0 / 0 |
+| Sarvam Saaras v4, `verbatim` | 41.2% | 38.2% | 40.1% | 39.2% | 39 / 0 / 0 |
+| Whisper large-v3 | 39.2% | 31.4% | 28.2% | 26.7% | 31 / 0 / 1 |
 
 The two groups are not added together anywhere in this document.
+
+## Diagnostic: errors left after script and spelling are set aside
+
+**This is not WER.** It is a diagnostic that depends on the rough error labels described in [evaluation_protocol.md](evaluation_protocol.md), and it is kept apart from the standard scores above. It counts the normalized word errors that are not labelled `script`, `spelling` or `word_boundary`.
+
+| System | Verified clips, of 107 words | Machine-checked clips, of 102 words |
+| --- | --- | --- |
+| Sarvam Saaras v4, `codemix` | 0 words (0.0%) | 0 words (0.0%) |
+| Sarvam Saaras v4, `transcribe` | 2 words (1.9%) | 0 words (0.0%) |
+| Sarvam Saaras v4, `verbatim` | 1 word (0.9%) | 0 words (0.0%) |
+| Whisper large-v3 | 21 words (19.6%) | 6 words (5.9%) |
+
+Whisper's 21 words on the verified clips include one clip written entirely in Urdu script (13 words). Without that clip's words it has 8.
 
 ## Script-related errors
 

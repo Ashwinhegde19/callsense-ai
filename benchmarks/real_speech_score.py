@@ -10,6 +10,10 @@ For each system it writes errors_<system>.json with every clip's scores and labe
 word errors, and one scores.json with corpus results. Human-verified and
 machine-checked clips are always reported separately. Standard library only.
 
+Standard scores and diagnostics are kept apart. In scores.json each group has a
+"standard" part, the WER and CER of scripts/text_scoring.py, and a "diagnostics" part,
+everything that depends on the error labels of scripts/error_analysis.py.
+
 Rows of the set that are not scored (unverified or rejected) are listed in scores.json.
 
 Usage, from the repository root: real_speech_score.py [--set N]      set 1 is the default
@@ -59,8 +63,9 @@ def main() -> None:
     references = {row["clip_id"]: row for row in in_set if row["verification_status"] in scoring.SCORED_STATUSES}
     not_scored = [{"clip_id": row["clip_id"], "verification_status": row["verification_status"]} for row in in_set if row["clip_id"] not in references]
     summary = {
-        "note": "Preliminary development results. Human-verified and machine-checked clips are reported separately.",
-        "clip_set": clip_set, "not_scored": not_scored, "systems": {},
+        "note": "Preliminary development results. Human-verified and machine-checked clips are reported separately. "
+        "'standard' holds WER and CER; 'diagnostics' depends on rough error labels and is not a score.",
+        "clip_set": clip_set, "normalization_version": scoring.NORMALIZATION_VERSION, "not_scored": not_scored, "systems": {},
     }
     disagreements: dict[tuple, list[str]] = {}
 
@@ -111,14 +116,16 @@ def main() -> None:
             written = {key: sum(clip["english_words_written_in"][key] for clip in group) for key in ("latin", "devanagari", "other", "missing")}
             reference_scripts = {key: sum(clip["english_reference_words_in"][key] for clip in group) for key in ("latin", "devanagari")}
             words = corpus["normalized"]["wer"]["reference_length"]
-            remaining = corpus["normalized"]["wer"]["errors"] - sum(labels.get(label, 0) for label in FORGIVEN)
+            remaining = corpus["normalized"]["wer"]["errors"] - sum(labels.get(label, 0) for label in FORGIVEN)  # diagnostic only
             system["by_status"][status] = {
-                **corpus,
-                "error_labels": labels,
-                "wer_without_script_and_spelling": {"errors": remaining, "reference_length": words, "rate": remaining / words},
-                "wrong_or_missing_reference_words": {lang: {"errors": wrong_by_language[lang], "words": words_by_language[lang]} for lang in ("english", "hindi")},
-                "english_words_written_in": written,
-                "english_reference_words_in": reference_scripts,
+                "standard": corpus,
+                "diagnostics": {
+                    "error_labels": labels,
+                    "wer_without_script_and_spelling": {"errors": remaining, "reference_length": words, "rate": remaining / words},
+                    "wrong_or_missing_reference_words": {lang: {"errors": wrong_by_language[lang], "words": words_by_language[lang]} for lang in ("english", "hindi")},
+                    "english_words_written_in": written,
+                    "english_reference_words_in": reference_scripts,
+                },
             }
         summary["systems"][name] = system
         stem = path.name.removeprefix("predictions_").removesuffix(".raw.json")
@@ -130,18 +137,21 @@ def main() -> None:
     (OUT / "scores.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     for status in ("verified", "machine_checked"):
-        print(f"\n== {status}")
-        print(f"{'system':52s} {'clips':5s} {'words':5s} {'raw WER':8s} {'norm WER':9s} {'raw CER':8s} {'norm CER':9s} {'S/D/I (norm)':13s} {'no-script WER':13s} labels")
-        for name, system in summary["systems"].items():
-            group = system["by_status"].get(status)
-            if not group:
-                continue
-            wer = group["normalized"]["wer"]
-            rest = group["wer_without_script_and_spelling"]
+        groups = [(name, system["by_status"][status]) for name, system in summary["systems"].items() if status in system["by_status"]]
+        print(f"\n== {status}: standard scores")
+        print(f"{'system':52s} {'clips':5s} {'words':5s} {'raw WER':8s} {'norm WER':9s} {'raw CER':8s} {'norm CER':9s} S/D/I (norm)")
+        for name, group in groups:
+            standard = group["standard"]
+            wer = standard["normalized"]["wer"]
             print(
-                f"{name[:50]:52s} {group['clips']:<5d} {wer['reference_length']:<5d} {percent(group['raw']['wer']):8s} {percent(wer):9s} {percent(group['raw']['cer']):8s} "
-                f"{percent(group['normalized']['cer']):9s} {wer['substitutions']}/{wer['deletions']}/{wer['insertions']:<9d} {100 * rest['rate']:5.1f}%        {group['error_labels']}"
+                f"{name[:50]:52s} {standard['clips']:<5d} {wer['reference_length']:<5d} {percent(standard['raw']['wer']):8s} {percent(wer):9s} {percent(standard['raw']['cer']):8s} "
+                f"{percent(standard['normalized']['cer']):9s} {wer['substitutions']}/{wer['deletions']}/{wer['insertions']}"
             )
+        print(f"\n== {status}: diagnostics (rough error labels, not a score)")
+        print(f"{'system':52s} {'words left after script, spelling, spacing':42s} labels")
+        for name, group in groups:
+            rest = group["diagnostics"]["wer_without_script_and_spelling"]
+            print(f"{name[:50]:52s} {rest['errors']:>3d} of {rest['reference_length']:<4d} ({100 * rest['rate']:4.1f}%){'':22s} {group['diagnostics']['error_labels']}")
     print("\nIn the set but not scored:", [(row["clip_id"], row["verification_status"]) for row in not_scored])
     print("\nSame disagreement with the reference from more than one system:")
     for item in summary["same_disagreement_from_more_than_one_system"]:

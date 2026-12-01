@@ -255,5 +255,45 @@ class ReferenceImplementationTests(unittest.TestCase):
             self.assertAlmostEqual(corpus[mode]["cer"]["rate"], jiwer.cer(references, hypotheses), places=12)
 
 
+class DocumentedNormalizationRulesTests(unittest.TestCase):
+    """One example per rule in the normalization table of docs/evaluation_protocol.md.
+
+    If a rule changes, change the table, this test and NORMALIZATION_VERSION together.
+    """
+
+    def test_version(self) -> None:
+        self.assertEqual(scoring.NORMALIZATION_VERSION, "1")
+
+    def test_rules_that_change_the_text(self) -> None:
+        changed = {
+            "N1": ("क\u093c", "क"),  # a letter and a separate nukta: composed first, then N6 applies
+            "N2": ("Click", "click"),
+            "N3": ("करें। आस-पास, Don't", "करें आस पास dont"),
+            "N4": ("२५५०", "2550"),
+            "N5": ("1,25,000", "125000"),
+            "N6": ("हज़ार", "हजार"),
+            "N7": ("बाएँ", "बाएं"),
+            "N8": ("  दो \t हज़ार\n", "दो हजार"),
+        }
+        for rule, (text, expected) in changed.items():
+            self.assertEqual(scoring.normalize_text(text), expected, rule)
+        self.assertEqual(scoring.normalize_text("क\u093cलम"), scoring.normalize_text("\u0958लम"), "N1")
+
+    def test_differences_that_are_kept(self) -> None:
+        kept = {
+            "K1": ("सात", "साठ"), "K1 vowel sign": ("में", "मैं"), "K1 anusvara": ("है", "हैं"),
+            "K2": ("2.5", "25"), "K3 percent": ("18%", "18"), "K3 currency": ("₹3000", "3000"),
+            "K4": ("tab", "टैब"), "K5": ("15", "पंद्रह"), "K6": ("tool bar", "toolbar"), "K7": ("जायेगा", "जाएगा"),
+        }
+        for rule, (first, second) in kept.items():
+            self.assertNotEqual(scoring.normalize_text(first), scoring.normalize_text(second), rule)
+
+    def test_reference_and_transcript_get_the_same_rules(self) -> None:
+        score = scoring.score_clip("Refund ₹2,550 दीजिए।", "refund ₹२५५० दीजिए")
+        self.assertEqual(score["normalized"]["wer"]["errors"], 0)
+        self.assertEqual(score["normalized"]["cer"]["errors"], 0)
+        self.assertGreater(score["raw"]["wer"]["errors"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

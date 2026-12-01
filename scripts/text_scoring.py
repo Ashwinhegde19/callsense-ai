@@ -27,6 +27,11 @@ _APOSTROPHES = "'’‘ʼ`"
 _ZERO_WIDTH = re.compile("[​-‍﻿]")
 _THOUSANDS_SEPARATOR = re.compile(r"(?<=\d),(?=\d)")
 
+# The rules in normalize_text are version 1 of the project's normalization, as listed in
+# docs/evaluation_protocol.md. Change this number whenever a rule changes, so that saved
+# scores say which rules produced them.
+NORMALIZATION_VERSION = "1"
+
 # Rows with any other status, such as "unverified" or "rejected", are never scored.
 SCORED_STATUSES = ("double_checked", "verified", "machine_checked")
 
@@ -35,6 +40,7 @@ def normalize_text(text: str) -> str:
     """Remove differences that are not recognition errors.
 
     Changed:
+    - The text is put in Unicode NFC form, so one letter is always one code point sequence.
     - Latin letters are lowercased.
     - Punctuation is removed, including the danda. A hyphen becomes a space and an
       apostrophe is dropped, so "don't" reads as "dont".

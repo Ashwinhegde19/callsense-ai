@@ -1,13 +1,15 @@
-# Evaluation protocol: manifest format
+# Evaluation protocol
 
-This document defines the format of the two manifests used to evaluate the research problem in [problem.md](problem.md). A manifest is a CSV file with one row per audio clip. It records where the clip came from, whether the project may use it, and the human-verified reference used for scoring.
+This document defines how the research problem in [problem.md](problem.md) is evaluated: the format of the two manifests, how transcripts are normalized and scored, how clips are selected, and how the final test is reserved and locked. A manifest is a CSV file with one row per audio clip. It records where the clip came from, whether the project may use it, and the human-verified reference used for scoring.
 
-**Status on 2026-12-01**
+**Status on 2026-12-01, end of Week 1**
 
-- The development manifest is being filled locally. One listener has verified 14 real speech clips and rejected one synthetic sentence. 14 more real clips are machine-checked; see [dev_dataset_real_speech.md](dev_dataset_real_speech.md). No row is `double_checked`, so none is scored officially.
-- The final test manifest contains only the header row.
+- **Development manifest:** filled locally with 117 rows. One listener has verified 14 real speech clips. 14 more real clips and 40 synthetic clips are machine-checked. No row is `double_checked`, so no result is official. Counts are in [baseline_week1.md](baseline_week1.md).
+- **Final test manifest:** header row only, 0 clips.
+- **Final test sources:** reserved by name, from published metadata only. Nothing from them has been downloaded, listened to, or read. See [Reserved sources](#reserved-sources).
+- **The final test is not locked.** Verification, licensing, and several rules are still open. See [What still blocks locking](#what-still-blocks-locking).
 - No recordings of real people have been collected for this project.
-- The final test is **not locked**. See [Locking the final test](#locking-the-final-test).
+- Baseline results so far are summarised in [baseline_week1.md](baseline_week1.md). All are preliminary.
 
 ## The two manifests
 
@@ -206,25 +208,11 @@ Every clip is scored twice.
 | Score | Text used |
 | --- | --- |
 | Raw | Exactly as written. Case, punctuation, and digit style all count. |
-| Normalized | After the changes listed below. |
-
-Normalization changes only what is not a recognition error:
-
-- Latin letters are lowercased, and punctuation is removed. A hyphen becomes a space and an apostrophe is dropped.
-- Devanagari digits become ASCII digits, and grouping commas inside a number are dropped: "२,५५०" and "2,550" both read as "2550".
-- The nukta is dropped and chandrabindu becomes anusvara, so हज़ार and हजार read the same.
-- Zero-width characters are dropped, and runs of whitespace become one space.
-
-Normalization keeps every other Hindi character, every digit, a decimal point between digits ("2.5" stays different from "25"), the percent sign, and currency symbols.
-
-Two differences are not normalized and count as errors in both scores:
-
-- The same English word in two scripts, such as "tab" and "टैब".
-- The same number as digits and as words, such as "15" and "पंद्रह".
+| Normalized | After the rules under [Transcript normalization](#transcript-normalization). |
 
 **Reporting by verification status.** Results are reported separately for each `verification_status` and are never merged into one figure. Human-verified clips (`verified`, `double_checked`) and `machine_checked` clips each get their own corpus score. Rows that are `unverified` or `rejected` are not scored.
 
-**Error labels.** WER and CER say how much differs, not why. `scripts/error_analysis.py` labels each word error left after normalization:
+**Error labels.** WER and CER say how much differs, not why. `scripts/error_analysis.py` labels each word error left after normalization. The labels are diagnostics, kept apart from the scores; see [Standard scores and diagnostics](#standard-scores-and-diagnostics).
 
 | Label | Meaning |
 | --- | --- |
@@ -238,11 +226,124 @@ Two differences are not normalized and count as errors in both scores:
 
 - The labels are a diagnosis, not a score. WER and CER stay as defined above.
 - "The same word" is decided by a rough comparison of consonant sounds. It can be wrong in both directions, most easily for very short words, so labelled errors are saved for inspection.
-- A "WER without script and spelling" figure may be reported beside the normalized WER. It leaves out the first three labels and is marked as a diagnostic wherever it appears.
+- A count of "word errors left after script and spelling are set aside" may be reported. It leaves out the first three labels. It is a diagnostic and is reported in its own table or section, never in a WER or CER table.
 
 **Cross-check.** The unit tests compare this scorer with the `jiwer` library on over 400 English, Hindi, and mixed cases. The number of errors and the rates match exactly, per clip and per corpus. The split between substitutions and deletion-insertion pairs can differ where alignments tie.
 
 A result is official only for rows that are `cleared` and `double_checked`. Until then both scores are preliminary, including results on `machine_checked` rows.
+
+## Transcript normalization
+
+These are the project's normalization rules for Hindi-English transcripts, **version 1**, fixed for development on 2026-12-01. They are implemented in `normalize_text` in `scripts/text_scoring.py`, which carries the version number, and the unit tests hold one example per rule.
+
+**How the rules are applied**
+
+- The same rules are applied to the reference and to the system's transcript. No system gets its own normalizer.
+- They are used only for normalized WER and CER. Raw scores use the text as written.
+- The amount scorer does not use them. It reads numbers from the transcript as written, under the rules in [Scoring](#scoring).
+- A rule changes only by editing this table, the code, the tests, and the version number together. Saved score files record the version.
+
+**Rules that change the text.** Each removes a difference that is not a recognition error.
+
+| Rule | What it does | Example |
+| --- | --- | --- |
+| N1 | Unicode text is put in composed (NFC) form. | A letter typed with a separate nukta and the single-character form become the same. |
+| N2 | Latin letters are lowercased. | "Click" becomes "click". |
+| N3 | Punctuation is removed, including the danda. A hyphen becomes a space. An apostrophe is dropped. | "करें।" becomes "करें"; "आस-पास" becomes "आस पास"; "Don't" becomes "dont". |
+| N4 | Devanagari digits become ASCII digits. | "२५५०" becomes "2550". |
+| N5 | Grouping commas inside a number are dropped. | "2,550" becomes "2550"; "1,25,000" becomes "125000". |
+| N6 | The nukta is dropped. | "हज़ार" becomes "हजार". |
+| N7 | Chandrabindu becomes anusvara. | "बाएँ" becomes "बाएं". |
+| N8 | Zero-width characters are dropped, and runs of whitespace become one space. | |
+
+**Differences that are kept.** Each counts as an error in both raw and normalized scores.
+
+| Rule | What is kept | Example of two texts that stay different |
+| --- | --- | --- |
+| K1 | Every other Hindi character: vowel signs, anusvara, visarga, virama, and the letters themselves. | "सात" and "साठ"; "में" and "मैं"; "है" and "हैं". |
+| K2 | Every digit, and a decimal point between digits. | "2.5" and "25"; "2550" and "2450". |
+| K3 | The percent sign and currency symbols. | "18%" and "18"; "₹3000" and "3000". |
+| K4 | The script a word is written in. | "tab" and "टैब". |
+| K5 | Whether a number is written in digits or in words. | "15" and "पंद्रह". |
+| K6 | Word boundaries. | "tool bar" and "toolbar". |
+| K7 | Spelling variants of one word. | "जायेगा" and "जाएगा". |
+
+K4 to K7 are not recognition errors in the usual sense, and they are the largest part of the measured error so far. They are kept on purpose: removing them needs judgement about which words are "the same", and that judgement belongs in a diagnostic, not in the standard score. See the next section.
+
+**How reference transcripts are written.** Normalization cannot make references consistent, so the references follow a convention too.
+
+- **R1.** A transcript taken from a source dataset is kept as published, including its choice of script and its way of writing numbers. It is corrected only where a listener found a word wrong.
+- **R2.** A transcript or correction written by this project puts Hindi words in Devanagari and English words in Latin letters, including English words used inside a Hindi sentence.
+- **R3.** A transcript or correction written by this project writes numbers as they were spoken, in words, in the language spoken. The numeric value of an amount goes in `spoken_amounts_inr`, not in the transcript.
+- **R4.** Case and punctuation in a reference are free, because N2 and N3 remove them.
+
+MUCS references do not follow R2: they write some English words in Devanagari. Under R1 they are left as they are, and the script diagnostics report the effect.
+
+**Not handled yet**
+
+- Speaker tags such as `[S1]` in a transcript. No scored clip has them. They must be removed before scoring, and that rule is to be added before any two-speaker clip is scored.
+- A script-neutral comparison. See [Not yet decided](#not-yet-decided).
+
+## Standard scores and diagnostics
+
+Two kinds of figures are reported, and they are never mixed.
+
+**Standard scores.** Only these are called WER, CER, or amount match rate.
+
+| Score | Defined in | Code |
+| --- | --- | --- |
+| Exact amount match rate, strict. The primary measure. | [Scoring](#scoring) and [problem.md](problem.md) | `scripts/amount_scoring.py` |
+| Exact amount match rate, lenient. Secondary. | [Scoring](#scoring) | `scripts/amount_scoring.py` |
+| WER, raw and normalized | [Scoring](#scoring) and [Transcript normalization](#transcript-normalization) | `scripts/text_scoring.py` |
+| CER, raw and normalized | The same | `scripts/text_scoring.py` |
+
+**Diagnostics.** These explain the standard scores. They depend on the error labels of `scripts/error_analysis.py`, which rest on a rough comparison of sounds.
+
+- Counts of word errors by label: `script`, `spelling`, `word_boundary`, `number_format`, `third_script`, `different_word`, `deletion`, `insertion`.
+- Word errors left after script and spelling are set aside.
+- How each system wrote the English words: in Latin letters, in Devanagari, or otherwise.
+- Wrong or missing words split by the language of the reference word.
+
+**Rules that keep them apart**
+
+1. A diagnostic is never shown in a WER or CER table. It gets its own table or section, headed as a diagnostic.
+2. A diagnostic is never called "WER" or "CER" without the words that say what was left out.
+3. Systems are compared, and the hypothesis is tested, on standard scores. Diagnostics may explain a difference; they do not decide it.
+4. The scoring code cannot be changed by the labels: `scripts/text_scoring.py` does not use `scripts/error_analysis.py`.
+5. Saved score files keep the two under separate keys, `standard` and `diagnostics`.
+6. If a script-neutral WER is ever added, it will be a new score with its own name and written rules, added before the final test is locked. A diagnostic is not renamed into a score.
+
+## Dataset selection policy
+
+This section records how clips are chosen. It applies from 2026-12-01.
+
+**Rules for every clip**
+
+- A clip is used only from a source whose role in [data_inventory.md](data_inventory.md) allows it.
+- No clip is dropped because a system scored badly on it. A clip is left out of a score only by its `verification_status` or `permission_status`, and every clip left out is reported with the reason.
+- No reference is changed because of a system's output. A transcript is corrected only when a listener confirms what was said.
+- No recording and no speaker appears in both manifests.
+
+**Development clips**
+
+- **Sources:** MUCS Hindi-English, synthetic clips generated by this project, and recordings made for this project with consent. On `main`, only the MUCS test archive has been used; the train and blind test archives have not been downloaded.
+- **Fresh recordings.** A MUCS recording counts as used once any clip from it appears in any branch or working copy of this project. A set described as fresh draws only from unused recordings. 18 of the 30 test recordings are used so far.
+- **Model-free preparation,** for any set meant to compare systems: the source's text and times are kept unchanged, clips are filtered using the audio and the source metadata only, the filter is written down before the wording is looked at, and the clips are drawn at random with a fixed seed. The method and the seed are recorded with the set.
+- **Model-assisted preparation** is allowed for development. The set is labelled as such, the system that helped is named, and its results on that set are not treated as independent evidence.
+- **Verification.** A listener's check gives `verified`. Agreement with a system gives `machine_checked` at most, and those clips are always reported separately.
+
+**Final test clips**
+
+- **Sources:** only those listed under [Reserved sources](#reserved-sources).
+- **Nothing is opened before the lock commit.** Until the protocol and scoring code commit is recorded in the [Lock record](#lock-record), reserved data is not downloaded, listened to, or read.
+- **Selection is fixed in advance.** The rule for drawing clips from each reserved source is written into this document before that source is opened. It uses the source's published metadata and a fixed random seed. It does not use any system's output or any listening.
+- **Removal after the draw** is allowed only for reasons written down in advance: the clip is not cleared for use, the audio cannot be read, the speech is not Hindi or Hindi-English, or two listeners cannot establish what was said. Each removal is recorded with its reason. A clip is never removed for how a system performs on it.
+- **Verification.** A final test clip is scored only when it is `cleared` and `double_checked`.
+
+**Not decided**
+
+- Which reserved sources will be used, and how many clips from each.
+- How clips with spoken monetary amounts will be found in a reserved source. Any search of reserved transcripts would have to be automatic, written down before the source is opened, and run once.
 
 ## Locking the final test
 
@@ -260,6 +361,34 @@ Until step 2 is complete, reserved datasets are not downloaded, listened to, or 
 
 If a locked manifest has to change, for example because a clip turns out not to be cleared, the change is recorded here with its reason, and a new checksum replaces the old one.
 
+### Reserved sources
+
+Reserved on 2026-11-19 and confirmed on 2026-12-01. **Reserved does not mean locked.** It means the source is set aside for the final test and kept out of development.
+
+Everything in this table comes from published pages: dataset cards, repository metadata, and publisher pages, as recorded in [data_inventory.md](data_inventory.md). No file, dataset viewer, audio clip, or transcript from these sources has been opened, and none is stored in this project's folders.
+
+| Source | Manifest slug | Published split and size | License as published | Access | Role | Open before use |
+| --- | --- | --- | --- | --- | --- | --- |
+| CoSHE-Eval | `coshe-eval` | `eval`: 1,985 clips, about 30 hours | CC BY-NC 4.0 on the dataset card; stricter wording on the publisher's blog | Public, not gated | Reserved. Candidate for the final test. | Which license text governs, and rights to the underlying audio. |
+| Vaani Benchmark V1.0, Hindi | `vaani-benchmark-v1` | `test`: 5,050 segments, about 10.9 hours, 1,062 speakers | CC BY 4.0 | Gated; conditions not read | Reserved. Candidate for the final test. | The access conditions, and the variable sample rate. |
+| IndicVoices | None assigned | Hindi configuration with `train` and `valid` splits; no published test split found | CC BY 4.0 | Gated; conditions not read | Reserved. Whether it takes part is not decided. | Whether it is used at all. |
+| Vaani main corpus | None assigned | Not applicable | CC BY 4.0 | Gated; conditions not read | Unassigned and unused. | Possible speaker overlap with the Vaani Benchmark. |
+
+- Third-party subsets and repackagings of a reserved source are reserved too.
+- Every MUCS partition is development data. None of it is part of the final test.
+- A reserved source keeps `permission_status` `pending` until its open items in [data_inventory.md](data_inventory.md) are resolved.
+
+### What still blocks locking
+
+The final test cannot be locked yet. Each item below is open on 2026-12-01.
+
+1. **Scoring rules are not final.** The number-reading rules are a first version, speaker tags are not handled, and the treatment of the same word in two scripts is undecided.
+2. **No development result is official.** No development clip is `double_checked`, and every MUCS row is `pending` on a licensing question.
+3. **No real speech with monetary amounts has been scored.** The primary measure has only been run on synthetic speech.
+4. **Reserved sources are not cleared.** CoSHE-Eval has open license and rights questions, and the gated conditions of the others have not been read.
+5. **The final selection rule is not written.** See [Dataset selection policy](#dataset-selection-policy).
+6. **No lock commit is recorded.** Steps 2 to 4 above have not been started.
+
 ### Lock record
 
 | Field | Value |
@@ -273,9 +402,10 @@ If a locked manifest has to change, for example because a clip turns out not to 
 
 ## Not yet decided
 
-- Script convention for the transcript: Devanagari for Hindi with Latin for English, or fully romanized.
+- Whether transcripts written by this project should ever be fully romanized. For now they follow R2 under [Transcript normalization](#transcript-normalization): Devanagari for Hindi, Latin letters for English.
 - The number-reading rules in `scripts/amount_scoring.py` are a first version and are not frozen. Not handled yet: digit shorthand such as "36-50" for 3,650, and approximate amounts.
-- How to treat the same English word written in Latin and in Devanagari letters (`tab` and `टैब`). WER and CER count it as an error today, which penalises a model for its choice of script. A script-neutral comparison would need a transliteration step that does not exist yet.
-- Which reserved sources will make up the final test. The licensing and rights questions for CoSHE-Eval in [data_inventory.md](data_inventory.md) must be resolved before any of its clips can be `cleared`.
+- How to treat the same English word written in Latin and in Devanagari letters (`tab` and `टैब`). WER and CER count it as an error today (rule K4), which penalises a model for its choice of script. A script-neutral comparison would need a transliteration step that does not exist yet. Until then the effect is shown only by diagnostics.
+- How to remove speaker tags before scoring.
+- Which reserved sources will make up the final test, how many clips, and how clips with amounts are found. The licensing and rights questions for CoSHE-Eval in [data_inventory.md](data_inventory.md) must be resolved before any of its clips can be `cleared`.
 - How development clips containing spoken monetary amounts will be obtained, since no reviewed dataset documents them.
 - Whether per-mention details, such as which speaker said each amount, need a second file. The current format records values and order only.

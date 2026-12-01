@@ -52,4 +52,11 @@ Keep local recordings, dataset manifests, model weights, credentials, and genera
 
 ## Status
 
-Audio inspection and transcript scoring are available. First results on synthetic clips are in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); a first benchmark on 16 real clips is in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md). A second benchmark, on real clips prepared without any speech model, is in [docs/results_real_speech_benchmark2.md](docs/results_real_speech_benchmark2.md). All are preliminary. Streaming is not implemented yet.
+End of Week 1, 2026-12-01. The evaluation setup is in place and a first baseline exists. Everything is preliminary.
+
+- **Summary:** [docs/baseline_week1.md](docs/baseline_week1.md) gives the baseline results, their limits, and the state of the manifests.
+- **Rules:** [docs/evaluation_protocol.md](docs/evaluation_protocol.md) defines the manifests, transcript normalization, scoring, dataset selection, and the final test.
+- **Results:** amount accuracy on synthetic speech in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); WER and CER on real speech in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md) and [docs/results_real_speech_benchmark2.md](docs/results_real_speech_benchmark2.md).
+- **Not done yet:** no real speech with monetary amounts has been scored, so the project's hypothesis is untested. No result is official, because no clip has been checked by two listeners.
+- **Final test:** its sources are reserved and unopened. It is not locked.
+- Streaming is not implemented yet.

@@ -2,7 +2,9 @@
 
 This document lists public speech datasets that CallSense AI may use for the research problem in [problem.md](problem.md): transcription of spoken monetary amounts in natural two-speaker Hindi-English conversations.
 
-**Status.** This is a desk review of official web pages, dataset cards, and papers, last checked on 2026-11-19. No audio was downloaded, no dataset was loaded, and no evaluation examples were opened. Nothing here has been confirmed by listening to or reading the data.
+**Status.** This is a desk review of official web pages, dataset cards, and papers, last checked on 2026-11-19. For the reserved and unassigned datasets it is still only that: no audio was downloaded, no dataset was loaded, and no evaluation examples were opened.
+
+**Update on 2026-12-01.** MUCS is now in use for development, and its test archive has been downloaded and partly listened to. What was found is under "Found in use" in section 1. Nothing else in this inventory has been opened. The reservation of the final test sources is recorded in [evaluation_protocol.md](evaluation_protocol.md#reserved-sources).
 
 **Marking.** "Needs verification" means the point could not be confirmed from an official source during this review, or official sources disagree. Statements under "Suitability" are this project's assessment, not claims made by the dataset authors.
 
@@ -10,7 +12,7 @@ This document lists public speech datasets that CallSense AI may use for the res
 
 | Dataset | Role | Rule |
 | --- | --- | --- |
-| MUCS 2021 / OpenSLR 104, Hindi-English | May be considered for development | No decision to use it has been made yet. |
+| MUCS 2021 / OpenSLR 104, Hindi-English | In use for development since 2026-11-30 | Test archive only. The clips are listed in [dev_dataset_real_speech.md](dev_dataset_real_speech.md). |
 | CoSHE-Eval | Reserved for final evaluation only | Do not download, listen to, read, or tune on it before the evaluation protocol is fixed. |
 | Vaani Benchmark V1.0 | Reserved for final evaluation only | Same rule as CoSHE-Eval. |
 | Vaani main corpus (non-benchmark) | Not assigned | Stays unassigned, and unused, until possible speaker and recording overlap with the Vaani Benchmark is independently clarified. See section 3b. |
@@ -72,6 +74,17 @@ SLR104 holds two language pairs, Hindi-English and Bengali-English. Only Hindi-E
 - The label noise in the train and test sets means a mismatch between a model amount and the reference may be a reference error. Any amount reference taken from MUCS would need human verification first.
 - The corpus has been public since 2021, so a pretrained model may already have been trained on it. Whether a given model was: Needs verification per model.
 - All MUCS partitions, including the blind test, would be development data for this project. None is a final evaluation set.
+
+**Found in use**
+
+These points come from the Hindi-English test archive, which this project downloaded and used for development. The train and blind test archives have not been downloaded.
+
+- **Speaker IDs exist.** The test archive gives a speaker ID for every utterance: 30 IDs for 30 recordings. This agrees with the paper's assumption of one speaker per tutorial.
+- **No money words.** None of the 3,136 test transcripts contains a rupee, price, or other money word. This was found by searching the transcript text, not by listening.
+- **Misaligned timestamps are common.** All three clips first cut at the source times were misaligned, each differently. In 17 of 22 recordings checked by audio loudness, fewer than half of the segments start and end inside a pause. That does not prove a segment is misaligned, but it risks a cut word.
+- **Reference errors exist.** A listener found a wrong word or phrase in 5 of the 14 transcripts that are now verified.
+- **Single-speaker narration.** Every verified clip, 14 in all, is one narrator. No dialogue has been heard.
+- **License status unchanged.** The question about this project's own annotations is still open, so every MUCS row in the manifest is `pending`.
 
 ## 2. CoSHE-Eval
 
@@ -245,7 +258,7 @@ Hindi configuration, the one relevant to this project. Each value is shown as st
 4. Vaani and IndicVoices: read the full gated access conditions after login, and decide whether to accept them and share the requested account details.
 5. IndicVoices: confirm Hindi hours, the conversational share, the test set location, and the sampling rate.
 6. MUCS: confirm whether published annotations of the audio must be released under CC BY-SA 4.0.
-7. All datasets: none documents the presence of monetary amounts. MUCS is the only development candidate and is a weak match for the task, so decide how development data with spoken amounts will be obtained if MUCS contains too few.
+7. All datasets: none documents the presence of monetary amounts. The MUCS test transcripts contain no money words, so decide how development data with spoken amounts will be obtained.
 8. Decide whether IndicVoices takes part in the final evaluation or stays unused.
 
 ## Sources reviewed
