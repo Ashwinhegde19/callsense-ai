@@ -1,18 +1,21 @@
 """Transcribe the real speech development clips with one system and save raw predictions.
 
-The clips are the MUCS rows of manifests/dev_eval.csv whose verification status is
-scored (verified, double_checked, machine_checked). Each audio file is checked against
-its recorded SHA-256 first. The reference transcript is never given to a model and is
+The clips are the MUCS rows of manifests/dev_eval.csv that belong to the chosen clip
+set and whose verification status is scored (verified, double_checked,
+machine_checked). Set 1 is clips 0005 to 0020 and set 2 is clips 0021 to 0033; see
+docs/dev_dataset_real_speech.md. Each audio file is checked against its recorded
+SHA-256 first. The reference transcript is never given to a model and is
 not written to the predictions file. No prompt and no language hint are given.
 
-Usage, from the repository root:
-    real_speech_transcribe.py sarvam MODE      MODE is transcribe, codemix or verbatim
-    real_speech_transcribe.py whisper          Whisper large-v3 run locally
-    real_speech_transcribe.py groq             Whisper large-v3 hosted by Groq
+Usage, from the repository root. "--set 2" picks the second clip set; set 1 is the default:
+    real_speech_transcribe.py [--set N] sarvam MODE      MODE is transcribe, codemix or verbatim
+    real_speech_transcribe.py [--set N] whisper          Whisper large-v3 run locally
+    real_speech_transcribe.py [--set N] groq             Whisper large-v3 hosted by Groq
 
 Sarvam needs SARVAM_API_KEY and Groq needs GROQ_API_KEY in the environment; both need
 the requests package. The local run needs the faster-whisper and numpy packages.
-Predictions go to outputs/real_speech_benchmark1/, which is not tracked.
+Predictions go to outputs/real_speech_benchmark1/ or outputs/real_speech_benchmark2/,
+which are not tracked.
 """
 
 import csv
@@ -25,7 +28,8 @@ import wave
 from pathlib import Path
 
 ROOT = Path.cwd()
-OUT = ROOT / "outputs" / "real_speech_benchmark1"
+CLIP_SETS = {"1": ("real_speech_benchmark1", 5, 20), "2": ("real_speech_benchmark2", 21, 33)}  # folder, first and last clip number
+CLIP_SET = "1"
 SCORED_STATUSES = ("double_checked", "verified", "machine_checked")
 SARVAM_URL = "https://api.sarvam.ai/speech-to-text"
 SARVAM_MODEL = "saaras:v4"
@@ -36,7 +40,11 @@ GROQ_MODEL = "whisper-large-v3"
 
 def clips() -> list[dict]:
     rows = csv.DictReader((ROOT / "manifests" / "dev_eval.csv").open(encoding="utf-8", newline=""))
-    chosen = [row for row in rows if row["source_dataset"] == "mucs-slr104" and row["verification_status"] in SCORED_STATUSES]
+    _, first, last = CLIP_SETS[CLIP_SET]
+    chosen = [
+        row for row in rows
+        if row["source_dataset"] == "mucs-slr104" and row["verification_status"] in SCORED_STATUSES and first <= int(row["clip_id"].rsplit("-", 1)[1]) <= last
+    ]
     for row in chosen:
         digest = hashlib.sha256((ROOT / row["audio_path"]).read_bytes()).hexdigest()
         if digest != row["audio_sha256"]:
@@ -141,18 +149,23 @@ def run_whisper() -> dict:
 
 
 def main() -> None:
-    system = sys.argv[1] if len(sys.argv) > 1 else ""
-    if system == "sarvam" and len(sys.argv) == 3 and sys.argv[2] in ("transcribe", "codemix", "verbatim"):
-        output, name = run_sarvam(sys.argv[2]), f"predictions_sarvam_saaras_v4_{sys.argv[2]}.raw.json"
-    elif system == "whisper" and len(sys.argv) == 2:
+    global CLIP_SET
+    args = sys.argv[1:]
+    if args[:1] == ["--set"] and len(args) >= 2 and args[1] in CLIP_SETS:
+        CLIP_SET, args = args[1], args[2:]
+    system = args[0] if args else ""
+    if system == "sarvam" and len(args) == 2 and args[1] in ("transcribe", "codemix", "verbatim"):
+        output, name = run_sarvam(args[1]), f"predictions_sarvam_saaras_v4_{args[1]}.raw.json"
+    elif system == "whisper" and len(args) == 1:
         output, name = run_whisper(), "predictions_whisper_large_v3_local_int8.raw.json"
-    elif system == "groq" and len(sys.argv) == 2:
+    elif system == "groq" and len(args) == 1:
         output, name = run_groq(), "predictions_whisper_large_v3_groq.raw.json"
     else:
         raise SystemExit(__doc__)
-    output.update(reference_given=False, prompt_given=False, language_hint_given=False, run_on=time.strftime("%Y-%m-%d"), clips=len(output["results"]))
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.update(clip_set=CLIP_SET, reference_given=False, prompt_given=False, language_hint_given=False, run_on=time.strftime("%Y-%m-%d"), clips=len(output["results"]))
+    out = ROOT / "outputs" / CLIP_SETS[CLIP_SET][0]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / name).write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("saved", name, "with", output["clips"], "clips")
 
 

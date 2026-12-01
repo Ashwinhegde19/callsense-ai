@@ -5,7 +5,7 @@ This document records the real speech clips prepared for development, and which 
 **Status on 2026-12-01:** 29 clips prepared, in two sets. 14 are verified by one listener. 14 are machine-checked: one model agreed with the MUCS transcript, and no person has listened. 1 is unverified and not scored.
 
 - **First set, 16 clips.** Their boundaries were found with the help of a speech model. The first benchmark on them is in [results_real_speech_benchmark1.md](results_real_speech_benchmark1.md).
-- **Second set, 13 fresh clips.** Chosen and cut without any speech model; see [Second set](#second-set-fresh-clips-prepared-without-speech-models). No benchmark has been run on them.
+- **Second set, 13 fresh clips.** Chosen and cut without any speech model; see [Second set](#second-set-fresh-clips-prepared-without-speech-models). The benchmark on them is in [results_real_speech_benchmark2.md](results_real_speech_benchmark2.md).
 
 ## Purpose and limits
 
@@ -109,10 +109,10 @@ Limits of this method:
 
 - **The six verified clips are the model-free part of this set.** When the listener checked them, no speech model had heard them.
 - **Sarvam heard `0021` to `0023` afterwards,** at the project owner's request. It wrote the same words for two clips. For `0022` it wrote a different first word. The listener was not sure which is right, so the MUCS transcript stands. A second listener would settle it.
-- **No speech model has heard `0024` to `0026`.**
+- **No speech model heard `0024` to `0026` before the benchmark.**
 - **The six machine-checked clips favour Sarvam.** The project owner decided on 2026-12-01 to accept Sarvam's agreement for the clips not yet heard, under the rule for real speech in [evaluation_protocol.md](evaluation_protocol.md). Agreement was judged from the error labels and by reading the two texts. The differences were script, the spelling of one Hindi word, and words joined or split ("toolbar" and "tool bar").
 - **Clip `0028` shows the bias.** It is the clip Sarvam did not match, and it is the one left out. Its transcript was not changed.
-- **Whisper has not heard any clip in this set.**
+- **Whisper first heard these clips in the benchmark,** which was run after all the checks above. Clip `0028` was not sent to any system in it.
 
 ## Human verification
 

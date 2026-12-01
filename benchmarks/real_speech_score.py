@@ -1,31 +1,40 @@
 """Score the saved predictions for the real speech development clips.
 
-Reads every predictions_*.raw.json in outputs/real_speech_benchmark1/ and the reference
-transcripts from manifests/dev_eval.csv. Reference transcripts are only read. Nothing
+Reads every predictions_*.raw.json in the chosen clip set's output folder and the
+reference transcripts from manifests/dev_eval.csv. Set 1 is clips 0005 to 0020 in
+outputs/real_speech_benchmark1/; set 2 is clips 0021 to 0033 in
+outputs/real_speech_benchmark2/. Reference transcripts are only read. Nothing
 in the manifest is changed.
 
 For each system it writes errors_<system>.json with every clip's scores and labelled
 word errors, and one scores.json with corpus results. Human-verified and
 machine-checked clips are always reported separately. Standard library only.
 
-Usage, from the repository root: real_speech_score.py
+Rows of the set that are not scored (unverified or rejected) are listed in scores.json.
+
+Usage, from the repository root: real_speech_score.py [--set N]      set 1 is the default
 """
 
 import csv
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path.cwd()
-OUT = ROOT / "outputs" / "real_speech_benchmark1"
+CLIP_SETS = {"1": ("real_speech_benchmark1", 5, 20), "2": ("real_speech_benchmark2", 21, 33)}  # folder, first and last clip number
 SPEC = importlib.util.spec_from_file_location("error_analysis", ROOT / "scripts" / "error_analysis.py")
 analysis = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(analysis)
 scoring = analysis.text_scoring
 
-# English words that the MUCS references write in Devanagari. Hand-listed from the 16
-# reference transcripts by the project, so that errors can be split by spoken language.
-ENGLISH_IN_DEVANAGARI = {"आइकन", "इनबॉक्स", "क्लिक", "टैब", "डायलॉग", "बॉक्स", "पैन", "लेआउट", "पैनल"}
+# English words that the MUCS references write in Devanagari. Hand-listed from the
+# reference transcripts of both clip sets by the project, so that errors can be split by
+# spoken language. The second line was added for set 2.
+ENGLISH_IN_DEVANAGARI = {
+    "आइकन", "इनबॉक्स", "क्लिक", "टैब", "डायलॉग", "बॉक्स", "पैन", "लेआउट", "पैनल",
+    "पेज", "सेव", "स्टाइल", "प्रिव्यू",
+}
 FORGIVEN = ("script", "spelling", "word_boundary")  # not recognition errors
 
 
@@ -40,9 +49,19 @@ def percent(measure: dict) -> str:
 
 
 def main() -> None:
+    clip_set = sys.argv[2] if len(sys.argv) == 3 and sys.argv[1] == "--set" else "1"
+    if clip_set not in CLIP_SETS or len(sys.argv) not in (1, 3):
+        raise SystemExit(__doc__)
+    folder, first, last = CLIP_SETS[clip_set]
+    OUT = ROOT / "outputs" / folder
     rows = csv.DictReader((ROOT / "manifests" / "dev_eval.csv").open(encoding="utf-8", newline=""))
-    references = {row["clip_id"]: row for row in rows if row["source_dataset"] == "mucs-slr104" and row["verification_status"] in scoring.SCORED_STATUSES}
-    summary = {"note": "Preliminary development results. Human-verified and machine-checked clips are reported separately.", "systems": {}}
+    in_set = [row for row in rows if row["source_dataset"] == "mucs-slr104" and first <= int(row["clip_id"].rsplit("-", 1)[1]) <= last]
+    references = {row["clip_id"]: row for row in in_set if row["verification_status"] in scoring.SCORED_STATUSES}
+    not_scored = [{"clip_id": row["clip_id"], "verification_status": row["verification_status"]} for row in in_set if row["clip_id"] not in references]
+    summary = {
+        "note": "Preliminary development results. Human-verified and machine-checked clips are reported separately.",
+        "clip_set": clip_set, "not_scored": not_scored, "systems": {},
+    }
     disagreements: dict[tuple, list[str]] = {}
 
     for path in sorted(OUT.glob("predictions_*.raw.json")):
@@ -123,6 +142,7 @@ def main() -> None:
                 f"{name[:50]:52s} {group['clips']:<5d} {wer['reference_length']:<5d} {percent(group['raw']['wer']):8s} {percent(wer):9s} {percent(group['raw']['cer']):8s} "
                 f"{percent(group['normalized']['cer']):9s} {wer['substitutions']}/{wer['deletions']}/{wer['insertions']:<9d} {100 * rest['rate']:5.1f}%        {group['error_labels']}"
             )
+    print("\nIn the set but not scored:", [(row["clip_id"], row["verification_status"]) for row in not_scored])
     print("\nSame disagreement with the reference from more than one system:")
     for item in summary["same_disagreement_from_more_than_one_system"]:
         print("  ", item["clip_id"], item["reference"], "->", item["hypothesis"], "|", len(item["systems"]), "systems")

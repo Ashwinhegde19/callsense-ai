@@ -125,7 +125,7 @@ No reference transcript was changed because of a model's output in this benchmar
 
 **Needed for a fair comparison**
 
-- Clips whose boundaries and transcripts were prepared without either system, and checked by listeners.
+- Clips whose boundaries and transcripts were prepared without either system, and checked by listeners. A first small set of this kind is scored in [results_real_speech_benchmark2.md](results_real_speech_benchmark2.md).
 - A fixed rule for the script of English words, or a script-neutral comparison.
 
 ## Files
