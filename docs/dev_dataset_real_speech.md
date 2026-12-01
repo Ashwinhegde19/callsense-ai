@@ -2,7 +2,7 @@
 
 This document records the real speech clips prepared for development, and which of them a person has checked. The manifest format and status values are defined in [evaluation_protocol.md](evaluation_protocol.md).
 
-**Status on 2026-11-30:** 16 clips prepared. 8 are verified by one listener. 8 are machine-checked: one model agreed with the MUCS transcript, and no person has listened. No speech recognition benchmark has been run on any of them.
+**Status on 2026-11-30:** 16 clips prepared. 8 are verified by one listener. 8 are machine-checked: one model agreed with the MUCS transcript, and no person has listened. The first benchmark on them is in [results_real_speech_benchmark1.md](results_real_speech_benchmark1.md).
 
 ## Purpose and limits
 

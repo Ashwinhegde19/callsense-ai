@@ -28,6 +28,9 @@ Two scorers compare a model's transcript with a reference. Both use the standard
 
 - `scripts/amount_scoring.py` reads the numbers in a transcript and reports the exact amount match rate, strict and lenient.
 - `scripts/text_scoring.py` reports word error rate and character error rate, raw and normalized, with substitutions, deletions, and insertions, per clip and per corpus.
+- `scripts/error_analysis.py` labels each word error by cause, for example the same word written in the other script.
+
+The `benchmarks/` folder holds the scripts that ran speech recognition systems on the development clips and scored them. They need local audio, a local manifest, and in one case an API key, none of which are in this repository.
 
 ## Run tests
 
@@ -49,4 +52,4 @@ Keep local recordings, dataset manifests, model weights, credentials, and genera
 
 ## Status
 
-Audio inspection and transcript scoring are available. First results on synthetic clips are in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); they are preliminary. No benchmark on real speech has been run, and streaming is not implemented yet.
+Audio inspection and transcript scoring are available. First results on synthetic clips are in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); a first benchmark on 16 real clips is in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md). Both are preliminary. Streaming is not implemented yet.

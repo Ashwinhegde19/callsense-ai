@@ -224,6 +224,22 @@ Two differences are not normalized and count as errors in both scores:
 
 **Reporting by verification status.** Results are reported separately for each `verification_status` and are never merged into one figure. Human-verified clips (`verified`, `double_checked`) and `machine_checked` clips each get their own corpus score. Rows that are `unverified` or `rejected` are not scored.
 
+**Error labels.** WER and CER say how much differs, not why. `scripts/error_analysis.py` labels each word error left after normalization:
+
+| Label | Meaning |
+| --- | --- |
+| `script` | The same word in the other script, such as "tab" and "टैब". |
+| `spelling` | An accepted spelling variant in the same script, such as जायेगा and जाएगा. |
+| `word_boundary` | One word written as two, or two as one. |
+| `number_format` | A number in digits on one side only. |
+| `third_script` | A transcript word in Arabic script, as when Hindi speech is written as Urdu. It stays an error. |
+| `different_word` | A substitution that is none of the above. |
+| `deletion`, `insertion` | A word missing from, or added to, the transcript. |
+
+- The labels are a diagnosis, not a score. WER and CER stay as defined above.
+- "The same word" is decided by a rough comparison of consonant sounds. It can be wrong in both directions, most easily for very short words, so labelled errors are saved for inspection.
+- A "WER without script and spelling" figure may be reported beside the normalized WER. It leaves out the first three labels and is marked as a diagnostic wherever it appears.
+
 **Cross-check.** The unit tests compare this scorer with the `jiwer` library on over 400 English, Hindi, and mixed cases. The number of errors and the rates match exactly, per clip and per corpus. The split between substitutions and deletion-insertion pairs can differ where alignments tie.
 
 A result is official only for rows that are `cleared` and `double_checked`. Until then both scores are preliminary, including results on `machine_checked` rows.

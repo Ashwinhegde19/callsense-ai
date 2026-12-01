@@ -108,6 +108,44 @@ def count_errors(reference: list[str], hypothesis: list[str]) -> dict:
     return _measure(rows, columns, hits, substitutions, deletions, insertions)
 
 
+def align(reference: list[str], hypothesis: list[str]) -> list[tuple[str, str | None, str | None]]:
+    """List the edits behind count_errors, in order.
+
+    Each item is (kind, reference item, hypothesis item), where kind is "hit",
+    "substitution", "deletion" or "insertion". The missing side of a deletion or an
+    insertion is None. The alignment follows the same rule as count_errors.
+    """
+    rows, columns = len(reference), len(hypothesis)
+    table = [[(j, 0) for j in range(columns + 1)]]
+    for i in range(1, rows + 1):
+        table.append([(i, 0)] + [(0, 0)] * columns)
+        for j in range(1, columns + 1):
+            same = reference[i - 1] == hypothesis[j - 1]
+            table[i][j] = min(_diagonal(table[i - 1][j - 1], same), _step(table[i - 1][j]), _step(table[i][j - 1]))
+    steps = []
+    i, j = rows, columns
+    while i > 0 or j > 0:
+        if i > 0 and j > 0 and table[i][j] == _diagonal(table[i - 1][j - 1], reference[i - 1] == hypothesis[j - 1]):
+            kind = "hit" if reference[i - 1] == hypothesis[j - 1] else "substitution"
+            steps.append((kind, reference[i - 1], hypothesis[j - 1]))
+            i, j = i - 1, j - 1
+        elif i > 0 and table[i][j] == _step(table[i - 1][j]):
+            steps.append(("deletion", reference[i - 1], None))
+            i -= 1
+        else:
+            steps.append(("insertion", None, hypothesis[j - 1]))
+            j -= 1
+    return steps[::-1]
+
+
+def _diagonal(cell: tuple[int, int], same: bool) -> tuple[int, int]:
+    return (cell[0], cell[1] - 1) if same else (cell[0] + 1, cell[1])
+
+
+def _step(cell: tuple[int, int]) -> tuple[int, int]:
+    return (cell[0] + 1, cell[1])
+
+
 def _measure(reference_length: int, hypothesis_length: int, hits: int, substitutions: int, deletions: int, insertions: int) -> dict:
     errors = substitutions + deletions + insertions
     return {
