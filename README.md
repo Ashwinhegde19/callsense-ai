@@ -32,13 +32,21 @@ Two scorers compare a model's transcript with a reference. Both use the standard
 
 The `benchmarks/` folder holds the scripts that ran speech recognition systems on the development clips and scored them. They need local audio, a local manifest, and in one case an API key, none of which are in this repository.
 
+## Simulate streaming
+
+```bash
+python scripts/stream_simulator.py path/to/recording.wav --delay-ms 150
+```
+
+The simulator emits a 16 kHz mono 16-bit WAV file as 20 ms chunks in real time, collects them into 100 ms blocks in a separate consumer thread, and waits a fixed time per block in place of a speech model. It logs processing time, real-time factor, buffer occupancy, backlog, and latency for every block. No model, server, or user interface is involved. First results are in [docs/streaming_simulator.md](docs/streaming_simulator.md).
+
 ## Run tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Tests generate audio in temporary directories. No example recordings or external datasets are needed.
+Tests generate audio in temporary directories. No example recordings or external datasets are needed. The streaming tests run in real time and take about two seconds.
 
 Two tests cross-check the WER and CER scorer against the `jiwer` library. They are skipped when `jiwer` is not installed. To run them:
 
@@ -59,4 +67,4 @@ End of Week 1, 2026-12-01. The evaluation setup is in place and a first baseline
 - **Results:** amount accuracy on synthetic speech in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); WER and CER on real speech in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md) and [docs/results_real_speech_benchmark2.md](docs/results_real_speech_benchmark2.md).
 - **Not done yet:** no real speech with monetary amounts has been scored, so the project's hypothesis is untested. No result is official, because no clip has been checked by two listeners.
 - **Final test:** its sources are reserved and unopened. It is not locked.
-- Streaming is not implemented yet.
+- **Streaming:** Week 2 has started with a streaming simulator that uses a fixed wait in place of a model; see [docs/streaming_simulator.md](docs/streaming_simulator.md). No speech model is connected to it yet.
