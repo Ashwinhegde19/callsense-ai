@@ -92,7 +92,7 @@ class Settings:
     per_template_daily_cap: int = 12
     paces: tuple[str, ...] = ("slow", "normal", "normal", "normal", "fast")  # Fish <slow>/<fast> scoped tags; chosen per turn
     # Quality control (first values; to be tuned on pilot data)
-    max_normalized_cer: float = 0.6
+    max_normalized_cer: float = 0.4  # on characters of non-number words, best of the two recognisers
     min_length_ratio: float = 0.4
     max_length_ratio: float = 1.8
     min_seconds_per_word: float = 0.15

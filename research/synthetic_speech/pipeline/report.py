@@ -21,7 +21,8 @@ def _amount_rates(samples: list[dict], key: str) -> dict:
     for mode, lenient in (("strict", False), ("lenient", True)):
         scores = []
         for s in samples:
-            text = s.get("asr_text" if key == "fish" else "local_asr_text")
+            from .qc import clean_asr
+            text = clean_asr(s.get("asr_text" if key == "fish" else "local_asr_text"))
             if text is not None and s["expected_amounts"]:
                 scores.append(amounts.score_transcript(scoring.expected_values(s["expected_amounts"]), text, lenient))
         out[mode] = {"mentions": sum(x["reference_count"] for x in scores), "matched": sum(x["matched_count"] for x in scores),
@@ -31,8 +32,9 @@ def _amount_rates(samples: list[dict], key: str) -> dict:
 
 def _corpus(samples: list[dict], key: str) -> dict | None:
     text = scoring.text()
-    clips = [text.score_clip(s["transcript"], s["asr_text" if key == "fish" else "local_asr_text"])
-             for s in samples if s.get("asr_text" if key == "fish" else "local_asr_text") is not None]
+    from .qc import clean_asr
+    field = "asr_text" if key == "fish" else "local_asr_text"
+    clips = [text.score_clip(s["transcript"], clean_asr(s[field])) for s in samples if s.get(field) is not None]
     if not clips:
         return None
     totals = text.corpus_scores(clips)

@@ -1,6 +1,6 @@
 # Daily synthetic speech pipeline
 
-Status 2026-12-03: **built and tested; pilot not run; daily generation off.** Both gateways were blocked before the first clip (see [Pilot status](#pilot-status)), and audio from the Fish Audio models is not cleared for training (see [Licensing](#licensing)).
+Status 2026-12-03: **built, tested, and piloted on OpenRouter: 19 clips at zero cost, 12 machine-checked, 7 quarantined.** Daily generation is off: audio from the Fish Audio models is not cleared for training (see [Licensing](#licensing)). Pilot results: [results_synthetic_pipeline_pilot.md](results_synthetic_pipeline_pilot.md).
 
 Code is in `research/synthetic_speech/pipeline/`; the text generator it uses is `research/synthetic_speech/gen/` (55 templates, 9 new in `templates/focus_e.py`). Audio, the progress database and manifests live under `data/synthetic-fish-s3-pro/`, which Git ignores. Keys are read from the environment and never stored.
 
@@ -47,7 +47,7 @@ Five voices (Sarah, Adrian, Polo, Selene, Ethan), two delivery directions per ro
 
 ## Quality control
 
-Per clip: the intended transcript is scored against the Fish recogniser and a local Whisper large-v3 with the project scorers unchanged (WER and CER raw and normalized, amounts strict and lenient). A clip is **quarantined** for an amount mismatch from either recogniser, high CER, a length or speech-rate outlier, silence, clipping, or a delivery direction read aloud. Its audio is kept; it gets no variants.
+Per clip: the intended transcript is scored against the Fish recogniser and a local Whisper large-v3 with the project scorers unchanged (WER and CER raw and normalized, amounts strict and lenient). A clip is **quarantined** for an amount mismatch from either recogniser, words neither recogniser writes closely (CER without number words above 0.40, after removing Fish's `<|speaker:N|>` tags), a length or speech-rate outlier, silence, clipping, or a delivery direction read aloud. Its audio is kept; it gets no variants.
 
 `machine_checked` follows the protocol: two recognisers from different developers each recover every amount, and nothing else failed. Otherwise `unverified`. The code cannot write `verified`, `double_checked` or `rejected`; a test checks it. Results on these clips are preliminary and favour the recognisers used.
 
@@ -69,12 +69,7 @@ Details and sources: `research/synthetic_speech/pipeline/LICENSING.md`. In short
 
 ## Pilot status
 
-Not run.
-
-- OpenRouter: `OPENROUTER_API_KEY` is not set. The catalogue shows both models free.
-- Vercel: the catalogue shows both models free, but the one canary request (2026-12-02 23:53 UTC) got HTTP 403 `customer_verification_required`: the free credit needs a credit card on the team. None was added. The credits endpoint reported `total_used` 0 and `balance` -0.015.
-
-To run the pilot: set `OPENROUTER_API_KEY` (or complete Vercel's card step yourself), run `check`, then `pilot --provider openrouter`, read the report, confirm zero cost on the dashboard, and `review-pilot`.
+Run on OpenRouter on 2026-12-03; see [results_synthetic_pipeline_pilot.md](results_synthetic_pipeline_pilot.md). The first key was refused audio recognition (HTTP 402: a key must be allowed to spend $0.50 for audio); the second, a free-tier key with 50 requests a day, worked. Vercel is disabled.
 
 ## Tests
 
@@ -82,4 +77,4 @@ To run the pilot: set `OPENROUTER_API_KEY` (or complete Vercel's card step yours
 .venv/bin/python -m unittest tests.test_synth_pipeline -v
 ```
 
-47 tests, no network: request shapes for both gateways, error handling and key redaction, budget pools and rate, resume without a repeated request, halt on 402, price changes, cost alerts, quarantine rules, leakage checks, protected manifests untouched, and the daily-run guards.
+50 tests, no network: request shapes for both gateways, error handling and key redaction, budget pools and rate, resume without a repeated request, halt on 402, price changes, cost alerts, quarantine rules, leakage checks, protected manifests untouched, and the daily-run guards.

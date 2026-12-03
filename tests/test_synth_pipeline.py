@@ -288,6 +288,22 @@ class QcTests(Base):
         _, reasons, _ = qc.evaluate(sample_row(local_asr_text="आपकी EMI पचास हज़ार रुपये है"), self.settings)
         self.assertEqual(reasons, ["local_asr_amount_mismatch"])
 
+    def test_speaker_tags_and_digits_do_not_quarantine_a_good_clip(self):
+        row = sample_row(transcript="ok, चौदह हज़ार सात सौ दस रुपये, ठीक है?", expected_amounts=[{"value_inr": 14710}],
+                         asr_text="<|speaker:0|> Okay, 14,710 रुपए, ठीक है?", local_asr_text="Okay, 14,710 रुपए, ठीक है?", duration_seconds=3.7)
+        metrics, reasons, status = qc.evaluate(row, self.settings)
+        self.assertEqual((reasons, status), ([], "machine_checked"))
+        self.assertNotIn(0, metrics["fish_asr"]["amounts_lenient"]["found"])  # the tag is not read as a number
+
+    def test_words_gate_takes_the_better_recogniser(self):
+        reference = "status में processed दिख रहा है, चौंतीस हज़ार credit हो जाएगा"
+        urdu = "status میں processed دیکھ رہا ہے, 34,000 credit ہو جائے گا"
+        row = sample_row(transcript=reference, expected_amounts=[{"value_inr": 34000}], asr_text=urdu,
+                         local_asr_text="status में processed दिख रहा है, 34,000 credit हो जाएगा", duration_seconds=4.5)
+        self.assertEqual(qc.evaluate(row, self.settings)[1], [])
+        row["local_asr_text"] = "something else entirely 34,000"
+        self.assertIn("words_not_recognised", qc.evaluate(row, self.settings)[1])
+
     def test_without_the_local_recogniser_the_clip_stays_unverified(self):
         metrics, reasons, status = qc.evaluate(sample_row(local_asr_text=None), self.settings)
         self.assertEqual((reasons, status), ([], "unverified"))
@@ -296,6 +312,7 @@ class QcTests(Base):
     def test_empty_garbage_and_silent_audio(self):
         self.assertIn("fish_asr_empty", qc.evaluate(sample_row(asr_text=""), self.settings)[1])
         self.assertIn("fish_asr_length_ratio", qc.evaluate(sample_row(asr_text="हाँ"), self.settings)[1])
+        self.assertIn("words_not_recognised", qc.evaluate(sample_row(asr_text="पच्चीस हज़ार कुछ नहीं", local_asr_text="पच्चीस हज़ार ये वो"), self.settings)[1])
         _, reasons, _ = qc.evaluate(sample_row(), self.settings, {"peak": 0.001, "clipped_fraction": 0.0})
         self.assertIn("audio_silent", reasons)
         _, reasons, _ = qc.evaluate(sample_row(duration_seconds=40.0), self.settings)

@@ -149,6 +149,29 @@ def cmd_variants(args, settings, store, licence) -> int:
     return 0
 
 
+def cmd_rescore(args, settings, store, licence) -> int:
+    """Re-run quality control on clips that already have both transcripts. No requests are made."""
+    from . import qc
+
+    changed = 0
+    for sample in store.samples(stages=("scored", "complete")):
+        metrics, reasons, status = qc.evaluate(sample, settings, (sample.get("metrics") or {}).get("audio"))
+        new = "quarantined" if reasons else "pass"
+        if new != sample["qc_status"] or reasons != sample["quarantine_reasons"]:
+            changed += 1
+            print(f"{sample['sample_id']}: {sample['qc_status']} {sample['quarantine_reasons']} -> {new} {reasons}")
+        store.update_sample(sample["sample_id"], metrics=metrics, quarantine_reasons=reasons, qc_status=new, verification_status=status)
+        if new == "pass" and sample["stage"] == "complete":
+            variants.make(store.sample(sample["sample_id"]), settings, store)
+        if new == "quarantined":
+            for variant in store.variants(sample["sample_id"]):  # a quarantined clip keeps no variants in the dataset
+                store.db.execute("DELETE FROM variants WHERE variant_id = ?", (variant["variant_id"],))
+    print(f"rescored; changed {changed}")
+    manifest.write(store, settings)
+    report.write(store, settings, licence)
+    return 0
+
+
 def cmd_requeue(args, settings, store, licence) -> int:
     for name in _names(args.provider):
         print(name, "requeued", _runner(settings, store, name, licence, False).requeue_failed())
@@ -193,6 +216,7 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--day", help="UTC day, YYYY-MM-DD")
     add("manifest", cmd_manifest, "rebuild the manifest and quarantine list", provider=False)
     add("variants", cmd_variants, "make missing telephone, noise and compression variants", provider=False)
+    add("rescore", cmd_rescore, "re-run quality control on scored clips (no requests)", provider=False)
     add("requeue-failed", cmd_requeue, "give failed samples another go", default="all")
     s = add("clear-halt", cmd_clear, "clear a halt or cost alert after a person has looked at it", default="openrouter")
     s.add_argument("--note", required=True)
