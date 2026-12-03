@@ -40,6 +40,10 @@ python scripts/stream_simulator.py path/to/recording.wav --delay-ms 150
 
 The simulator emits a 16 kHz mono 16-bit WAV file as 20 ms chunks in real time, collects them into 100 ms blocks in a separate consumer thread, and waits a fixed time per block in place of a speech model. It logs processing time, real-time factor, buffer occupancy, backlog, and latency for every block. No model, server, or user interface is involved. First results are in [docs/streaming_simulator.md](docs/streaming_simulator.md).
 
+## Generate synthetic speech
+
+`research/synthetic_speech/pipeline/` is a resumable pipeline that makes Hindi-English money-talk clips with free Fish Audio models through OpenRouter or Vercel AI Gateway, checks them with two recognisers, and keeps a manifest. It is built and tested but off: the licence does not clear training use, and no pilot has run. See [docs/synthetic_data_pipeline.md](docs/synthetic_data_pipeline.md).
+
 ## Run tests
 
 ```bash

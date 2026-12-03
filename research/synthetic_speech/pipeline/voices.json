@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "note": "Voices the pipeline may use. A voice belongs to exactly one split, so no voice is heard in both training and test audio. 'gender' decides which voice speaks a persona; it is taken from the voice's name and is unconfirmed until a person has listened (gender_confirmed). Add a voice only with evidence that it may be used.",
+  "voices": [
+    {"key": "sarah", "voice_id": "933563129e564b19a115bedd57b7406a", "gender": "f", "gender_confirmed": false, "split": "train", "permitted": true,
+     "evidence": "Listed by Vercel AI Gateway's playground for fish-audio/s3-pro-free on 2026-12-03 (https://vercel.com/ai-gateway/models/fish-audio/s3-pro-free)."},
+    {"key": "adrian", "voice_id": "bf322df2096a46f18c579d0baa36f41d", "gender": "m", "gender_confirmed": false, "split": "train", "permitted": true,
+     "evidence": "Listed by Vercel AI Gateway's playground for fish-audio/s3-pro-free on 2026-12-03."},
+    {"key": "polo", "voice_id": "f48d143a59a946ab87c0130fd081f349", "gender": "m", "gender_confirmed": false, "split": "dev", "permitted": true,
+     "evidence": "Listed by Vercel AI Gateway's playground for fish-audio/s3-pro-free on 2026-12-03."},
+    {"key": "selene", "voice_id": "b347db033a6549378b48d00acb0d06cd", "gender": "f", "gender_confirmed": false, "split": "test", "permitted": true,
+     "evidence": "Listed by Vercel AI Gateway's playground for fish-audio/s3-pro-free on 2026-12-03."},
+    {"key": "ethan", "voice_id": "536d3a5e000945adb7038665781a4aca", "gender": "m", "gender_confirmed": false, "split": "test", "permitted": true,
+     "evidence": "Listed by Vercel AI Gateway's playground for fish-audio/s3-pro-free on 2026-12-03."}
+  ],
+  "styles": {
+    "agent": ["calm, clear call-centre voice", "polite and brisk, as on a routine service call"],
+    "recovery_agent": ["firm and a little impatient", "flat and businesslike"],
+    "scammer": ["urgent and pressing", "smooth and over-friendly"],
+    "staff": ["helpful, speaking across a counter", "matter-of-fact office voice"],
+    "default": ["casual everyday conversation", "relaxed, slightly tired", "a little hurried, on the phone", "plain and unhurried"]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "note": "What the project may do with audio from each model. The pipeline refuses to generate for a use that is not 'cleared'. Statuses follow docs/evaluation_protocol.md: cleared, pending, not_cleared. Change an entry only with the evidence and the name of the person who decided.",
+  "license_label": "LicenseRef-FishAudio-Terms",
+  "checked_on": "2026-12-03",
+  "sources": [
+    {"url": "https://fish.audio/terms", "read": "Sections on permitted use, restrictions (a)-(q), 'Your Rights in the Services', 'Usage Data and Content', fees; found by searching the full text for train, output, commercial, compete, free, own."},
+    {"url": "https://openrouter.ai/terms", "read": "Last updated 2026-08-31. Section 5 (Model Terms) and section 6.1 (User Content, output ownership)."},
+    {"url": "https://openrouter.ai/api/v1/providers", "read": "Fish Audio entry: terms_of_service_url is https://fish.audio/terms."},
+    {"url": "https://vercel.com/legal/ai-product-terms", "read": "Last updated 2026-03-17. Sections 2, 3, 6 and 8 in full."},
+    {"url": "https://vercel.com/ai-gateway/models/fish-audio/s3-pro-free", "read": "Model page: 'Your use is subject to Fish Audio's Terms & Privacy Policies.'"},
+    {"url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits", "read": "s3-pro-free is 'for testing, prototyping, and development' under fair-use limits."}
+  ],
+  "findings": [
+    "Both gateways pass Fish Audio's terms down to the user. OpenRouter: 'Your ownership rights in the Output are set forth in the Model Terms'. Vercel: content received from a third-party provider 'is subject to the terms and conditions ... of the applicable third party'.",
+    "Fish Audio terms: without Paid Services the services are only for 'your own internal, personal, non-commercial use'.",
+    "Fish Audio terms forbid to 'use output from the Services to develop models that compete with Fish.Audio'. Fish Audio sells speech-to-text models (Transcribe 1, Transcribe 2 Pro), so a speech recognition model trained on this audio is plausibly a competing model.",
+    "Fish Audio terms give no explicit grant of ownership or of a licence in generated audio, and forbid storing 'Content' for any purpose other than using the Services without written permission.",
+    "No voice in Fish Audio's public voice library carries a licence statement that covers dataset use. The five voices in voices.json are the ones Vercel's own playground lists for this model."
+  ],
+  "uses": {
+    "pilot_test": {
+      "status": "cleared",
+      "meaning": "A small internal test of the service: does it work, what does it cost, how does it sound. No model is trained or tuned on the audio and nothing is published.",
+      "basis": "Fish Audio describes the free endpoint as for testing, prototyping and development. The project owner asked for a small pilot on 2026-12-03.",
+      "limits": "Internal and non-commercial only. At most 20 clips per pilot."
+    },
+    "asr_evaluation": {
+      "status": "pending",
+      "meaning": "Scoring speech recognition systems on the clips, as in manifests/dev_eval.csv.",
+      "basis": "Open: whether the project counts as non-commercial, and whether evaluating the project's own models counts as developing a competing model. The project owner decides."
+    },
+    "asr_training": {
+      "status": "not_cleared",
+      "meaning": "Training or fine-tuning a speech recognition model on the clips.",
+      "basis": "The competing-models clause and the non-commercial limit. Needs written permission from Fish Audio, or a different speech model; see LICENSING.md."
+    }
+  },
+  "models": {
+    "openrouter": ["fish-audio/s3-pro:free", "fish-audio/transcribe-2-pro:free"],
+    "vercel": ["fish-audio/s3-pro-free", "fish-audio/transcribe-2-pro"]
+  }
+}

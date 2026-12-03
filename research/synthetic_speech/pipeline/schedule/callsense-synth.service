@@ -1,0 +1,15 @@
+# NOT INSTALLED. Optional systemd user unit for the daily synthetic speech run.
+# Install (after the pilot review and `enable-daily`):
+#   mkdir -p ~/.config/systemd/user && cp callsense-synth.* ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now callsense-synth.timer
+# Keys: ~/.config/callsense-synth.env, mode 600, outside the repository. See callsense-synth.timer.
+[Unit]
+Description=CallSense synthetic speech daily run (free models only)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/callsense-ai
+EnvironmentFile=%h/.config/callsense-synth.env
+ExecStart=%h/Projects/callsense-ai/.venv/bin/python research/synthetic_speech/run_pipeline.py daily --provider all
+# Exit status 2 means a guard stopped the run (halt, cost alert, licence, not enabled): look at the report before retrying.
+Nice=10

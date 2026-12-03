@@ -1,0 +1,10 @@
+# NOT INSTALLED. Daily synthetic speech generation, optional.
+# Install only after: the pilot is reviewed (review-pilot), the licence for the intended use is cleared,
+# and `enable-daily` has been run. Until then `daily` refuses to start, so this line would only log a refusal.
+#
+# crontab -e, then add (times are the machine's local time; the request budget resets at 00:00 UTC):
+# Keys come from a file outside the repository: ~/.config/callsense-synth.env with lines like
+#   OPENROUTER_API_KEY=...   AI_GATEWAY_API_KEY=...   (mode 600, never committed)
+#
+# 06:30 every day, OpenRouter then Vercel, each with its own quota:
+30 6 * * *  cd "$HOME/Projects/callsense-ai" && set -a && . "$HOME/.config/callsense-synth.env" && set +a && .venv/bin/python research/synthetic_speech/run_pipeline.py daily --provider all >> "$HOME/.local/state/callsense-synth.log" 2>&1

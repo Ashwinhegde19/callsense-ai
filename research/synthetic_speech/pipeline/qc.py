@@ -1,0 +1,95 @@
+"""Quality control: score each clip against its intended transcript and decide pass or quarantine.
+
+Uses the project scorers unchanged (scoring.py). A clip is never called human-verified here.
+"machine_checked" follows docs/evaluation_protocol.md: two recognisers from different developers
+must each recover every intended amount under the lenient reading, and no other check may fail.
+The Fish Audio recogniser and the local Whisper model are different developers.
+"""
+
+from __future__ import annotations
+
+import re
+
+from . import scoring
+from .config import MACHINE_STATUSES, Settings
+
+STYLE_WORD = re.compile(r"[a-z]{5,}")
+
+
+def _asr_metrics(reference_text: str, expected: list, hypothesis: str | None) -> dict | None:
+    if hypothesis is None:
+        return None
+    amounts, text = scoring.amounts(), scoring.text()
+    strict = amounts.score_transcript(expected, hypothesis)
+    lenient = amounts.score_transcript(expected, hypothesis, lenient=True)
+    clip = text.score_clip(reference_text, hypothesis) if hypothesis.strip() else None
+    errors = scoring.errors()
+    labels = errors.summarize(errors.classify_errors(reference_text, hypothesis)) if hypothesis.strip() else {}
+    return {
+        "text": hypothesis,
+        "amounts_strict": {k: strict[k] for k in ("found", "matched_count", "reference_count", "extra_numbers")},
+        "amounts_lenient": {k: lenient[k] for k in ("found", "matched_count", "reference_count", "extra_numbers")},
+        "all_amounts_strict": strict["matched_count"] == strict["reference_count"],
+        "all_amounts_lenient": lenient["matched_count"] == lenient["reference_count"],
+        "wer_normalized": clip["normalized"]["wer"]["rate"] if clip else None,
+        "cer_normalized": clip["normalized"]["cer"]["rate"] if clip else None,
+        "wer_raw": clip["raw"]["wer"]["rate"] if clip else None,
+        "cer_raw": clip["raw"]["cer"]["rate"] if clip else None,
+        "error_labels_diagnostic": labels,
+        "words": len(text.words(hypothesis, True)),
+    }
+
+
+def evaluate(sample: dict, settings: Settings, audio_stats: dict | None = None) -> tuple[dict, list[str], str]:
+    """Return (metrics, quarantine reasons, verification status) for a sample that has both transcripts."""
+    expected = scoring.expected_values(sample["expected_amounts"])
+    reference = sample["transcript"]
+    fish = _asr_metrics(reference, expected, sample.get("asr_text"))
+    local = _asr_metrics(reference, expected, sample.get("local_asr_text"))
+    reference_words = max(1, len(scoring.text().words(reference, True)))
+    duration = sample.get("duration_seconds") or 0.0
+    metrics = {
+        "expected_amounts": expected, "reference_words": reference_words, "duration_seconds": duration,
+        "seconds_per_word": round(duration / reference_words, 3), "fish_asr": fish, "local_asr": local,
+        "audio": audio_stats or {},
+    }
+    reasons: list[str] = []
+
+    if fish is None or not (sample.get("asr_text") or "").strip():
+        reasons.append("fish_asr_empty")
+    else:
+        if not fish["all_amounts_lenient"]:
+            reasons.append("fish_asr_amount_mismatch")
+        if fish["cer_normalized"] is not None and fish["cer_normalized"] > settings.max_normalized_cer:
+            reasons.append("fish_asr_high_cer")
+        ratio = fish["words"] / reference_words
+        metrics["length_ratio"] = round(ratio, 3)
+        if not settings.min_length_ratio <= ratio <= settings.max_length_ratio:
+            reasons.append("fish_asr_length_ratio")
+        spoken = set(STYLE_WORD.findall(" ".join(t["style"] for t in sample["turns"] if t.get("style")).lower()))
+        leaked = sorted(w for w in spoken if w in sample["asr_text"].lower() and w not in reference.lower())
+        if leaked:
+            metrics["style_words_heard"] = leaked
+            reasons.append("style_direction_spoken")  # a [bracket] direction was read aloud instead of followed
+    if local is not None and not local["all_amounts_lenient"]:
+        reasons.append("local_asr_amount_mismatch")
+
+    per_word = metrics["seconds_per_word"]
+    if duration < 0.8:
+        reasons.append("audio_too_short")
+    if not settings.min_seconds_per_word <= per_word <= settings.max_seconds_per_word:
+        reasons.append("speech_rate_out_of_range")
+    audio = audio_stats or {}
+    if audio and audio["peak"] < settings.min_peak_amplitude:
+        reasons.append("audio_silent")
+    if audio and audio["clipped_fraction"] > 0.01:
+        reasons.append("audio_clipped")
+
+    status = "unverified"
+    if not reasons and expected and fish is not None and local is not None:
+        status = "machine_checked"
+    elif not reasons:
+        metrics["not_machine_checked_because"] = (
+            "no amounts to check" if not expected else "local ASR cross-check missing" if local is None else "unknown")
+    assert status in MACHINE_STATUSES
+    return metrics, reasons, status

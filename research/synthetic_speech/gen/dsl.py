@@ -60,7 +60,7 @@ class Money:
 
 @dataclass
 class Num:
-    """A number that is not money: date, time, otp, phone, percent, count, duration, account."""
+    """A number that is not money: date, time, otp, phone, percent, count, duration, account, id, pincode."""
     kind: str
     value: object
     noun: str = ""
@@ -238,7 +238,7 @@ class Conv:
                 text = {1: "डेढ़ बजे", 2: "ढाई बजे"}.get(h, f"साढ़े {V.HI[h]} बजे")
                 return text, f"{h}:30"
             return f"{V.HI[h]} बजे", f"{h}:00"
-        if k in ("otp", "phone", "account"):
+        if k in ("otp", "phone", "account", "id", "pincode"):
             return V.say_digits(str(v), rng, p.english), str(v)
         if k == "percent":
             if not isinstance(v, int) and (v * 2 != int(v * 2) or v < 1):  # 9.9 -> "nine point nine percent"

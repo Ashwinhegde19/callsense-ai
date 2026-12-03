@@ -1,0 +1,12 @@
+# NOT INSTALLED. Timer for callsense-synth.service. Persistent=true runs a missed day once after login;
+# the request counter is per UTC day, so a late run still stays inside the budget.
+[Unit]
+Description=Daily CallSense synthetic speech run
+
+[Timer]
+OnCalendar=*-*-* 06:30:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
