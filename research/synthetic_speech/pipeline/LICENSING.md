@@ -28,13 +28,4 @@ Fish Audio publishes no voice list for these endpoints. The five voices in [voic
 
 ## Licensed alternatives for training data
 
-These declare permissive licences on Hugging Face (checked 2026-12-03). The model cards' own use restrictions were not read.
-
-| Model | Declared licence | Project's earlier bake-off (`runs/*_bakeoff`) |
-|---|---|---|
-| openbmb/VoxCPM2 | Apache-2.0 | 19/20 and 17/20 clips pass both recognisers (two voices) |
-| ResembleAI/chatterbox | MIT | 17/20 and 17/20 |
-| ai4bharat/indic-parler-tts | Apache-2.0 | run exists, not summarised here |
-| kenpath/svara-tts-v1, maya-research/Veena | Apache-2.0 | not tried |
-
-They need a GPU. This machine has none, and the bake-off ran on Modal, which is paid compute. Choosing one is a project decision.
+Compared in [docs/tts_alternatives.md](../../../docs/tts_alternatives.md) (2026-12-03). In short: Indus Pocket TTS (CC BY 4.0), Indic Parler-TTS (Apache-2.0) and Kokoro (Apache-2.0) have no terms on outputs and run on this CPU. Llama-based models with better code-mixing (Indic-Speak, Veena) need a legal read and a GPU. No hosted API with a free tier allows training without written permission.

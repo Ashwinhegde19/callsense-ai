@@ -65,7 +65,7 @@ Details and sources: `research/synthetic_speech/pipeline/LICENSING.md`. In short
 
 - Fish Audio's terms limit unpaid use to internal, non-commercial use, bar using output to build models that compete with it, and grant no dataset rights. Both gateways defer to those terms.
 - `pilot_test` is cleared, with limits. `asr_evaluation` is pending. `asr_training` is **not cleared**, so `daily` and `enable-daily` refuse.
-- Permissively licensed alternatives exist (VoxCPM2 and Indic Parler-TTS, Apache-2.0; Chatterbox, MIT) but need a GPU, and a choice.
+- Licensed alternatives that run locally are compared in [tts_alternatives.md](tts_alternatives.md).
 
 ## Pilot status
 
