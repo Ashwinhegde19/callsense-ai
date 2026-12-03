@@ -42,7 +42,7 @@ The simulator emits a 16 kHz mono 16-bit WAV file as 20 ms chunks in real time, 
 
 ## Generate synthetic speech
 
-`research/synthetic_speech/pipeline/` is a resumable pipeline that makes Hindi-English money-talk clips with free Fish Audio models through OpenRouter or Vercel AI Gateway, checks them with two recognisers, and keeps a manifest. It is built and tested but off: the licence does not clear training use, and no pilot has run. See [docs/synthetic_data_pipeline.md](docs/synthetic_data_pipeline.md).
+`research/synthetic_speech/pipeline/` is a resumable pipeline that makes Hindi-English money-talk clips with free Fish Audio models through OpenRouter (Vercel AI Gateway support is kept but disabled), checks them with two recognisers, and keeps a manifest. It is built and tested but off: the licence does not clear training use, and no pilot has run. See [docs/synthetic_data_pipeline.md](docs/synthetic_data_pipeline.md).
 
 ## Run tests
 

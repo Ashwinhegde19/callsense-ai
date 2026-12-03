@@ -22,7 +22,7 @@ From the repository root, with the project's `.venv` (it has numpy, faster-whisp
 | `resume` | Finishes unfinished clips without planning new ones. |
 | `status`, `report`, `manifest`, `variants`, `requeue-failed`, `clear-halt` | Counters; summary; manifest rebuild; missing variants; retry failed clips; clear a halt after a person has looked. |
 
-`--provider` takes `openrouter`, `vercel`, a comma list, or `all`. Optional schedule examples (cron and systemd) are in `research/synthetic_speech/pipeline/schedule/`. Nothing is installed.
+`--provider` takes `openrouter` (the default; `all` means every enabled provider). Vercel is disabled: its free credit needs a credit card on the team, and the project owner dropped it on 2026-12-03. Its client and tests are kept, and `vercel` is refused until `enabled` is set again in `config.py`. Optional schedule examples (cron and systemd) are in `research/synthetic_speech/pipeline/schedule/`. Nothing is installed.
 
 ## Providers and budget
 

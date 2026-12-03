@@ -24,10 +24,12 @@ from .store import Store, utc_day, utc_now
 
 
 def _names(value: str) -> list[str]:
-    names = list(PROVIDERS) if value == "all" else [n.strip() for n in value.split(",")]
+    names = [n for n, c in PROVIDERS.items() if c.enabled] if value == "all" else [n.strip() for n in value.split(",")]
     for name in names:
         if name not in PROVIDERS:
             raise SystemExit(f"unknown provider {name!r}; choose from {sorted(PROVIDERS)} or 'all'")
+        if not PROVIDERS[name].enabled:
+            raise SystemExit(f"provider {name!r} is disabled: {PROVIDERS[name].disabled_reason}")
     return names
 
 

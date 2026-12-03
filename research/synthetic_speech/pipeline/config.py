@@ -61,11 +61,15 @@ class ProviderConfig:
     tts_model: str
     asr_model: str
     quota: Quota = field(default_factory=Quota)
+    enabled: bool = True
+    disabled_reason: str = ""
 
 
 PROVIDERS: dict[str, ProviderConfig] = {
     "openrouter": ProviderConfig("openrouter", "OPENROUTER_API_KEY", "fish-audio/s3-pro:free", "fish-audio/transcribe-2-pro:free"),
-    "vercel": ProviderConfig("vercel", "AI_GATEWAY_API_KEY", "fish-audio/s3-pro-free", "fish-audio/transcribe-2-pro"),
+    # Disabled 2026-12-03: Vercel's free credit needs a credit card on the team (HTTP 403 customer_verification_required).
+    "vercel": ProviderConfig("vercel", "AI_GATEWAY_API_KEY", "fish-audio/s3-pro-free", "fish-audio/transcribe-2-pro", enabled=False,
+                             disabled_reason="needs a credit card on the Vercel team; dropped by the project owner on 2026-12-03"),
 }
 
 

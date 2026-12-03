@@ -68,6 +68,8 @@ class Runner:
         if reason:
             raise Halt(reason)
         cfg = self.provider.config
+        if not cfg.enabled:
+            raise Halt(f"provider {self.name} is disabled: {cfg.disabled_reason}")
         for use in uses:
             licensing.require(self.licence, self.name, (cfg.tts_model, cfg.asr_model), use)
         free = self.provider.check_free()

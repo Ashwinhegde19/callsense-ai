@@ -520,6 +520,7 @@ class RunnerTests(Base):
 
     def test_both_providers_keep_separate_quotas(self):
         a, b = FakeProvider(self.store, "openrouter"), FakeProvider(self.store, "vercel")
+        b.config = dataclasses.replace(b.config, enabled=True)  # quota separation still holds if Vercel is ever re-enabled
         self.runner(a).run("pilot", max_new=2)
         day = report.utc_day(self.clock.time())
         before = self.store.requests_used("openrouter", day)
@@ -564,6 +565,20 @@ class ManifestTests(Base):
     def runner(self, provider):
         budget = Budget(self.store, provider.name, PROVIDERS[provider.name].quota, self.clock.time, self.clock.sleep)
         return Runner(self.settings, self.store, provider, budget, self.licence, FakeLocal(self.store), sleep=self.clock.sleep, log=lambda *_: None)
+
+
+class DisabledProviderTests(Base):
+    def test_vercel_is_disabled_and_refused(self):
+        from pipeline import cli
+        self.assertFalse(PROVIDERS["vercel"].enabled)
+        self.assertEqual(cli._names("all"), ["openrouter"])
+        with self.assertRaises(SystemExit):
+            cli._names("vercel")
+        provider = FakeProvider(self.store, "vercel")
+        provider.config = PROVIDERS["vercel"]
+        with self.assertRaises(Halt):
+            self.runner(provider).run("pilot", max_new=1)
+        self.assertEqual(provider.tts_calls, [])
 
 
 class CliTests(Base):
