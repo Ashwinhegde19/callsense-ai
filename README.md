@@ -40,13 +40,27 @@ python scripts/stream_simulator.py path/to/recording.wav --delay-ms 150
 
 The simulator emits a 16 kHz mono 16-bit WAV file as 20 ms chunks in real time, collects them into 100 ms blocks in a separate consumer thread, and waits a fixed time per block in place of a speech model. It logs processing time, real-time factor, buffer occupancy, backlog, and latency for every block. No model, server, or user interface is involved. First results are in [docs/streaming_simulator.md](docs/streaming_simulator.md).
 
+## Run the streaming server
+
+```bash
+python scripts/stream_clients.py --scenario all
+```
+
+This starts a local WebSocket server and streams two generated tones to it from two clients at the same time, under normal and overloaded conditions. Each client is its own session with a bounded queue and its own consumer. A full queue makes the server signal backpressure and stop reading that client; a session that falls too far behind is told so and closed, with an exact count of the audio that was accepted. No audio is dropped silently. To run the server on its own:
+
+```bash
+python scripts/stream_server.py --port 8765 --delay-ms 50
+```
+
+The server uses a fixed wait in place of a speech model, needs only the standard library, and listens on this machine only. The design, the message format, and results are in [docs/streaming_server.md](docs/streaming_server.md).
+
 ## Run tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-Tests generate audio in temporary directories. No example recordings or external datasets are needed. The streaming tests run in real time and take about two seconds.
+Tests generate audio in temporary directories. No example recordings or external datasets are needed. Some streaming tests run in real time, so the whole suite takes about 20 seconds.
 
 Two tests cross-check the WER and CER scorer against the `jiwer` library. They are skipped when `jiwer` is not installed. To run them:
 
@@ -67,4 +81,4 @@ End of Week 1, 2026-12-01. The evaluation setup is in place and a first baseline
 - **Results:** amount accuracy on synthetic speech in [docs/results_synthetic_batch1.md](docs/results_synthetic_batch1.md); WER and CER on real speech in [docs/results_real_speech_benchmark1.md](docs/results_real_speech_benchmark1.md) and [docs/results_real_speech_benchmark2.md](docs/results_real_speech_benchmark2.md).
 - **Not done yet:** no real speech with monetary amounts has been scored, so the project's hypothesis is untested. No result is official, because no clip has been checked by two listeners.
 - **Final test:** its sources are reserved and unopened. It is not locked.
-- **Streaming:** Week 2 has started with a streaming simulator that uses a fixed wait in place of a model; see [docs/streaming_simulator.md](docs/streaming_simulator.md). No speech model is connected to it yet.
+- **Streaming:** Week 2 so far has a streaming simulator ([docs/streaming_simulator.md](docs/streaming_simulator.md)) and a local WebSocket server with separate sessions, backpressure, and overload handling ([docs/streaming_server.md](docs/streaming_server.md)). Both use a fixed wait in place of a model. No speech model is connected yet.

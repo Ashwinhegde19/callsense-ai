@@ -94,7 +94,7 @@ How the 150 ms run fell behind, block by block:
 
 - **A wait is not a model.** The simulated delay is constant, uses no processor time, and does not compete with the producer. A real model's time varies from block to block and uses the processor heavily.
 - **The delay ignores block length.** The last, shorter block takes the full delay, so its RTF is higher (0.63 and 1.88).
-- **The buffer has no limit.** A real system must decide what to do when it falls behind: drop audio, process larger blocks, or slow the source. None of that is modelled.
+- **The buffer has no limit.** A real system must decide what to do when it falls behind: drop audio, process larger blocks, or slow the source. None of that is modelled here; the Day 2 server in [streaming_server.md](streaming_server.md) adds a queue limit, backpressure, and overload handling.
 - **Latency here starts when a block is complete.** The first sample of a block is up to 80 ms older than that, because the block has to fill first.
 - **Small test.** One clip of under seven seconds, three runs per delay, one quiet laptop. Timer accuracy differs on other systems.
 - **No recognition, no network.** There is no speech model, no partial results, no voice detection, no WebSocket server, and no user interface.
